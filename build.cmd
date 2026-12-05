@@ -23,6 +23,8 @@ where node >nul 2>nul
 if errorlevel 1 goto :no_node
 call node tools\assets.mjs
 if errorlevel 1 goto :fail_assets
+call node tools\check-vendor.mjs
+if errorlevel 1 goto :fail_vendor
 echo [3/5] الوسائط سليمة.
 goto :assets_ok
 :no_node
@@ -42,6 +44,12 @@ rem ذاكرة غير كافية: rustc بيقع على الأجهزة الصغ�
 findstr /i /c:"out of memory" /c:"signal: 9" /c:"memory allocation" /c:"Killed" "%LOGFILE%" >nul
 if errorlevel 1 goto :fail_assets
 echo [فشل] ملفات الوسائط ناقصة أو مغيّرة. شوف السطور اللي فوق: كل ملف ناقص أو مختلف مذكور باسمه.
+goto :stop
+:fail_assets
+echo [فشل] ملفات الوسائط مش مكتملة. شغّل node tools\assets.mjs لرؤية الملفات الناقصة.
+goto :stop
+:fail_vendor
+echo [فشل] نسخة vendor مش مطابقة لملف VENDORED.toml بتاعها. شغّل node tools\check-vendor.mjs لرؤية أي نسخة تغيّرت.
 goto :stop
 :fail_build
 echo.
