@@ -69,13 +69,13 @@ impl IfcClass {
         }
     }
 
-    /// The predefined type written, `.NOTDEFINED.` everywhere for now. IFC2X3's
-    /// `IfcBuildingElementProxy` has no predefined type at all (IFC4 added one), and doors and
-    /// windows in IFC2X3 are only valid filling an opening, which this writer does not yet
-    /// express, so both are written as proxies there.
+    /// The trailing enumeration written. IFC2X3's `IfcBuildingElementProxy` has a composition
+    /// type where IFC4 has a predefined type (IFC4 swapped them); everything else takes a
+    /// predefined type, `.NOTDEFINED.` here. Doors and windows in IFC2X3 are only valid filling
+    /// an opening, which this writer does not yet express, so both are written as proxies there.
     fn predefined(self, schema: Schema) -> Option<&'static str> {
         match (self, schema) {
-            (IfcClass::Proxy, Schema::Ifc2x3) => None,
+            (IfcClass::Proxy, Schema::Ifc2x3) => Some(".ELEMENT."),
             _ => Some(".NOTDEFINED."),
         }
     }
@@ -585,3 +585,91 @@ fn iso_time(secs: u64) -> String {
 
 #[cfg(test)]
 mod tests;
+
+/// A body as a storey mapping sees it: its name and its vertical extent in the file's unit.
+#[derive(Clone, Copy, Debug)]
+pub struct BodyExtent<'a> {
+    pub name: &'a str,
+    pub min_z: f64,
+    pub max_z: f64,
+}
+
+/// Infer storeys from where bodies sit: bodies whose bottom lands within `tolerance` of each
+/// other share a level, levels are numbered from the lowest, and each is named "Level 1" (its
+/// elevation the band's lowest bottom). Returns the storeys and, for each body, its storey index.
+///
+/// This is the floor a modeler without levels gets: SketchUp-style drawings have no storeys, so
+/// the export derives them from the geometry. A document with real levels assigns bodies to them
+/// instead (see [`Element::storey`]).
+pub fn infer_storeys(bodies: &[BodyExtent<'_>], tolerance: f64) -> (Vec<Storey>, Vec<usize>) {
+    let mut bottoms: Vec<f64> = bodies.iter().map(|b| b.min_z).collect();
+    bottoms.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let mut bands: Vec<f64> = Vec::new();
+    for z in bottoms {
+        if bands.last().is_none_or(|&last| (z - last).abs() > tolerance) {
+            bands.push(z);
+        }
+    }
+    let storeys: Vec<Storey> = bands
+        .iter()
+        .enumerate()
+        .map(|(i, &elevation)| Storey { name: format!("Level {}", i + 1), elevation })
+        .collect();
+    let index = bodies
+        .iter()
+        .map(|b| {
+            // The band the body's bottom sits in, or the nearest one below it.
+            let mut at = 0;
+            for (i, &band) in bands.iter().enumerate() {
+                if b.min_z + tolerance >= band {
+                    at = i;
+                }
+            }
+            at
+        })
+        .collect();
+    (storeys, index)
+}
+
+#[cfg(test)]
+mod storey_tests {
+    use super::*;
+
+    #[test]
+    fn bodies_on_the_same_floor_share_a_level() {
+        let bodies = [
+            BodyExtent { name: "wall", min_z: 0.0, max_z: 2800.0 },
+            BodyExtent { name: "slab", min_z: 0.0, max_z: 200.0 },
+            BodyExtent { name: "upper wall", min_z: 3000.0, max_z: 5800.0 },
+            BodyExtent { name: "roof", min_z: 3000.0, max_z: 3200.0 },
+        ];
+        let (storeys, index) = infer_storeys(&bodies, 50.0);
+        assert_eq!(storeys.len(), 2, "two floors");
+        assert_eq!(storeys[0].name, "Level 1");
+        assert_eq!(storeys[0].elevation, 0.0);
+        assert_eq!(storeys[1].elevation, 3000.0);
+        assert_eq!(index, [0, 0, 1, 1]);
+    }
+
+    #[test]
+    fn a_body_whose_bottom_is_between_floors_gets_its_own_level() {
+        // The rule is deterministic clustering of bottoms: a stair starting mid-floor is a level
+        // of its own. A document with real levels assigns bodies instead (Element::storey).
+        let bodies = [
+            BodyExtent { name: "floor", min_z: 0.0, max_z: 200.0 },
+            BodyExtent { name: "stair", min_z: 1500.0, max_z: 3000.0 },
+            BodyExtent { name: "upper", min_z: 3000.0, max_z: 3200.0 },
+        ];
+        let (storeys, index) = infer_storeys(&bodies, 50.0);
+        assert_eq!(storeys.len(), 3);
+        assert_eq!(index, [0, 1, 2]);
+    }
+
+    #[test]
+    fn one_floor_is_still_a_storey() {
+        let bodies = [BodyExtent { name: "box", min_z: 0.0, max_z: 600.0 }];
+        let (storeys, index) = infer_storeys(&bodies, 50.0);
+        assert_eq!(storeys.len(), 1);
+        assert_eq!(index, [0]);
+    }
+}
