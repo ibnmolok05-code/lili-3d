@@ -24,6 +24,8 @@ pub mod extend;
 pub mod make2d;
 pub mod section;
 pub mod stretch;
+#[cfg(test)]
+mod robustness;
 pub mod trowel;
 
 /// A 3D point or vector.

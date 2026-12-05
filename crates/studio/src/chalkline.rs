@@ -68,6 +68,19 @@ pub fn angled_line(plane: Plane, reference: Seg3, point: P3, angle: f64, length:
 /// `None` when the boundary is not a closed loop of three or more points, or when the offset would
 /// turn the loop inside out (a distance past the loop's own size).
 pub fn offset_loop(plane: Plane, boundary: &[P3], distance: f64) -> Option<Vec<P3>> {
+    // Repeated points are not corners. A boundary out of an imported model often carries them, and
+    // a zero-length edge has no direction to offset along, so the mitre would collapse the loop.
+    // Dropping them changes nothing about the shape the user drew.
+    let mut cleaned: Vec<P3> = Vec::with_capacity(boundary.len());
+    for &point in boundary {
+        if cleaned.last().map_or(true, |&last| crate::dist(point, last) > 1e-9) {
+            cleaned.push(point);
+        }
+    }
+    if cleaned.len() > 2 && crate::dist(cleaned[0], *cleaned.last()?) <= 1e-9 {
+        cleaned.pop();
+    }
+    let boundary = &cleaned[..];
     if boundary.len() < 3 {
         return None;
     }
