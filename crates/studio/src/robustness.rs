@@ -347,4 +347,29 @@ mod tests {
         let offset = chalkline::offset_line(plane, (point, point), 5.0, chalkline::Side::Left);
         assert!(finite(&[offset.0, offset.1]), "{offset:?}");
     }
+
+    #[test]
+    fn enable_offset_survives_the_boundary_it_is_given_in_the_wild() {
+        // The two fixes compose: an offset trowel on a boundary that repeats a corner, and on one
+        // carrying a bad number. The first must sweep the cleaned shape, the second must refuse.
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let repeated = vec![
+            [0.0, 0.0, 0.0],
+            [10.0, 0.0, 0.0],
+            [10.0, 0.0, 0.0],
+            [10.0, 10.0, 0.0],
+            [0.0, 10.0, 0.0],
+        ];
+        let swept = trowel::offset_trowel(plane, &repeated, -1.0, -20.0, trowel::Settings::default())
+            .expect("a boundary with a repeated corner still offsets and sweeps");
+        assert_eq!(swept.action, trowel::Action::Cut);
+        assert!(finite(&swept.solid.bottom), "{:?}", swept.solid.bottom);
+
+        let broken = vec![
+            [0.0, 0.0, 0.0],
+            [10.0, 0.0, 0.0],
+            [f64::NAN, 10.0, 0.0],
+        ];
+        assert_eq!(trowel::offset_trowel(plane, &broken, -1.0, -20.0, trowel::Settings::default()), None);
+    }
 }
