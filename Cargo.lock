@@ -2383,6 +2383,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "lili-ui-text"
+version = "0.1.0"
+dependencies = [
+ "unicode-bidi",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "linebender_resource_handle"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
