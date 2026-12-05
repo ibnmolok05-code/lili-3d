@@ -10,7 +10,7 @@
 //! and says so.
 
 use crate::stretch::Bounds;
-use crate::{add, dot, norm, sub, P3};
+use crate::{add, dot, norm, scale, sub, Plane, Seg3, P3};
 
 /// A rigid transform: a rotation (rows of the basis) and a translation, applied as `R * p + t`.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -278,6 +278,77 @@ pub fn corners(bounds: &Bounds) -> [P3; 8] {
     ]
 }
 
+/// The six faces of a box, each wound outwards, with an offset on each of its sides
+/// (`[x-, x+, y-, y+, z-, z+]`). This is the volume the Bounding Box tool subtracts with: it works
+/// on objects that are not solids, because a box always is one.
+pub fn box_faces(bounds: &Bounds, offsets: [f64; 6]) -> Vec<Vec<P3>> {
+    let [x0, y0, z0] = bounds.min;
+    let [x1, y1, z1] = bounds.max;
+    let (x0, x1) = (x0 - offsets[0], x1 + offsets[1]);
+    let (y0, y1) = (y0 - offsets[2], y1 + offsets[3]);
+    let (z0, z1) = (z0 - offsets[4], z1 + offsets[5]);
+    vec![
+        vec![[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]],
+        vec![[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]],
+        vec![[x0, y0, z0], [x0, y0, z1], [x1, y0, z1], [x1, y0, z0]],
+        vec![[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]],
+        vec![[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]],
+        vec![[x0, y0, z1], [x0, y1, z1], [x1, y1, z1], [x1, y0, z1]],
+    ]
+}
+
+/// Coplanar Intersection: the faces that lie in `plane` (within `tolerance`), so the caller can
+/// treat them and the face being troweled as one surface. Faces that merely cross the plane are
+/// not included.
+pub fn coplanar_faces(plane: Plane, faces: &[Vec<P3>], tolerance: f64) -> Vec<usize> {
+    faces
+        .iter()
+        .enumerate()
+        .filter(|(_, face)| {
+            face.len() >= 3 && face.iter().all(|&p| plane.signed_distance(p).abs() <= tolerance)
+        })
+        .map(|(index, _)| index)
+        .collect()
+}
+
+/// Slice Face: where `plane` cuts each face, one segment per face it crosses. Faces lying in the
+/// plane contribute nothing, since they are already part of the surface.
+pub fn slice(plane: Plane, faces: &[Vec<P3>]) -> Vec<Seg3> {
+    let mut out = Vec::new();
+    for face in faces {
+        if face.len() < 3 {
+            continue;
+        }
+        let mut crossings: Vec<P3> = Vec::new();
+        for i in 0..face.len() {
+            let a = face[i];
+            let b = face[(i + 1) % face.len()];
+            let da = plane.signed_distance(a);
+            let db = plane.signed_distance(b);
+            if da.abs() <= 1e-9 && db.abs() <= 1e-9 {
+                // The whole edge lies in the plane: it is the slice of this face.
+                crossings = vec![a, b];
+                break;
+            }
+            if da.abs() <= 1e-9 {
+                crossings.push(a);
+                continue;
+            }
+            if db.abs() <= 1e-9 {
+                continue; // counted when the loop reaches it as a start point
+            }
+            if (da < 0.0) != (db < 0.0) {
+                let t = da / (da - db);
+                crossings.push(add(a, scale(sub(b, a), t)));
+            }
+        }
+        if crossings.len() == 2 && crossings[0] != crossings[1] {
+            out.push((crossings[0], crossings[1]));
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -361,6 +432,44 @@ mod tests {
         assert_eq!(info(&nodes, 3).unwrap().levels, 1);
         assert!(is_below(&nodes, 3, 1));
         assert!(!is_below(&nodes, 1, 3));
+    }
+
+    #[test]
+    fn a_box_volume_carries_its_offsets_on_every_side() {
+        let bounds = Bounds { min: [0.0, 0.0, 0.0], max: [10.0, 10.0, 10.0] };
+        let faces = box_faces(&bounds, [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]);
+        assert_eq!(faces.len(), 6);
+        assert!(faces[0].iter().all(|p| p[0] == -1.0));
+        assert!(faces[1].iter().all(|p| p[0] == 12.0));
+        assert!(faces[2].iter().all(|p| p[1] == -3.0));
+        assert!(faces[3].iter().all(|p| p[1] == 14.0));
+        assert!(faces[4].iter().all(|p| p[2] == -5.0));
+        assert!(faces[5].iter().all(|p| p[2] == 16.0));
+    }
+
+    #[test]
+    fn coplanar_faces_are_the_ones_lying_in_the_plane() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let faces = vec![
+            vec![[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [10.0, 10.0, 0.0], [0.0, 10.0, 0.0]],
+            vec![[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [10.0, 0.0, 10.0], [0.0, 0.0, 10.0]],
+        ];
+        assert_eq!(coplanar_faces(plane, &faces, 1e-6), vec![0]);
+    }
+
+    #[test]
+    fn a_slice_returns_one_segment_per_face_the_plane_crosses() {
+        let plane = Plane::new([0.0, 0.0, 5.0], [0.0, 0.0, 1.0]);
+        // A box's four walls, as quads running up through z = 5.
+        let faces = vec![
+            vec![[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [10.0, 0.0, 10.0], [0.0, 0.0, 10.0]],
+            vec![[10.0, 0.0, 0.0], [10.0, 10.0, 0.0], [10.0, 10.0, 10.0], [10.0, 0.0, 10.0]],
+        ];
+        let segs = slice(plane, &faces);
+        assert_eq!(segs.len(), 2);
+        for (a, b) in segs {
+            assert!((a[2] - 5.0).abs() < 1e-9 && (b[2] - 5.0).abs() < 1e-9, "{a:?} {b:?}");
+        }
     }
 
     #[test]
