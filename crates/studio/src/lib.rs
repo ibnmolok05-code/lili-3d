@@ -1,6 +1,6 @@
 //! The geometry cores of Lili3D's Studio command set: our own implementations of the workflows
 //! Curic Studio made SketchUp users love — chalkline offsets, hierarchy-free stretch, extend to
-//! face, section cuts and make-2D projection. Written from the public behaviour of those tools,
+//! face, section cuts, make-2D projection, the Trowel push/pull and DIO 2's object picking. Written from the public behaviour of those tools,
 //! not their code.
 //!
 //! Everything here is pure geometry over plain arrays, so it checks and tests in seconds and the
@@ -9,10 +9,12 @@
 #![forbid(unsafe_code)]
 
 pub mod chalkline;
+pub mod dio2;
 pub mod extend;
 pub mod make2d;
 pub mod section;
 pub mod stretch;
+pub mod trowel;
 
 /// A 3D point or vector.
 pub type P3 = [f64; 3];

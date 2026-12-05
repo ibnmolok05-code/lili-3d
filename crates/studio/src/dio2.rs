@@ -1,0 +1,373 @@
+//! Draw In Object: which object a drawing lands in, and carrying geometry between contexts.
+//!
+//! Curic DIO 2 lets a user draw on and cut into an object without opening it, choosing the object
+//! from where the pointer is (or overriding that pick with CTRL + click), and transcribing geometry
+//! from one context into another. This module is the model side of that: a flat list of nodes with
+//! parent links and transforms, the pick that finds the deepest object under a point, and the
+//! conversions a command needs to write geometry into the right object's own coordinates.
+//!
+//! Written from the tool's public description. Where that leaves a case open, the choice is ours
+//! and says so.
+
+use crate::stretch::Bounds;
+use crate::{add, dot, norm, sub, P3};
+
+/// A rigid transform: a rotation (rows of the basis) and a translation, applied as `R * p + t`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Transform {
+    pub basis: [P3; 3],
+    pub translation: P3,
+}
+
+impl Default for Transform {
+    fn default() -> Self {
+        Transform::IDENTITY
+    }
+}
+
+impl Transform {
+    pub const IDENTITY: Transform =
+        Transform { basis: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], translation: [0.0, 0.0, 0.0] };
+
+    /// A pure translation, the common case for nested groups.
+    pub fn translation(t: P3) -> Transform {
+        Transform { translation: t, ..Transform::IDENTITY }
+    }
+
+    /// A rotation about `axis` (through the origin) by `radians`, then a translation.
+    pub fn rotation(axis: P3, radians: f64, translation: P3) -> Transform {
+        let (s, c) = radians.sin_cos();
+        let k = norm(axis);
+        let [x, y, z] = k;
+        let one = 1.0 - c;
+        Transform {
+            basis: [
+                [c + x * x * one, x * y * one - z * s, x * z * one + y * s],
+                [y * x * one + z * s, c + y * y * one, y * z * one - x * s],
+                [z * x * one - y * s, z * y * one + x * s, c + z * z * one],
+            ],
+            translation,
+        }
+    }
+
+    /// `self` applied to a point: each row of the basis dotted with the point.
+    pub fn point(&self, p: P3) -> P3 {
+        let r = self.direction(p);
+        add(r, self.translation)
+    }
+
+    /// `self` applied to a direction: no translation.
+    pub fn direction(&self, v: P3) -> P3 {
+        [dot(self.basis[0], v), dot(self.basis[1], v), dot(self.basis[2], v)]
+    }
+
+    /// The inverse, for a rigid transform (an orthonormal basis): transpose the rotation and undo
+    /// the translation.
+    pub fn inverse(&self) -> Transform {
+        let b = &self.basis;
+        let basis = [
+            [b[0][0], b[1][0], b[2][0]],
+            [b[0][1], b[1][1], b[2][1]],
+            [b[0][2], b[1][2], b[2][2]],
+        ];
+        let t = self.translation;
+        let translation = [
+            -dot(basis[0], t),
+            -dot(basis[1], t),
+            -dot(basis[2], t),
+        ];
+        Transform { basis, translation }
+    }
+
+    /// `self` after `inner`: the transform of a child placed in a parent.
+    pub fn then(&self, inner: &Transform) -> Transform {
+        let b = &self.basis;
+        let ib = &inner.basis;
+        let mut basis = [[0.0; 3]; 3];
+        for row in 0..3 {
+            for col in 0..3 {
+                basis[row][col] = b[row][0] * ib[0][col] + b[row][1] * ib[1][col] + b[row][2] * ib[2][col];
+            }
+        }
+        Transform { basis, translation: self.point(inner.translation) }
+    }
+}
+
+/// One object in the model: a group, a component instance, or raw geometry at the root.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Node {
+    pub id: u32,
+    pub parent: Option<u32>,
+    /// The node's own transform, relative to its parent.
+    pub transform: Transform,
+    /// The node's box in its own coordinates.
+    pub bounds: Bounds,
+    /// Shown in the object-info overlay; the layer and material live on the engine side.
+    pub name: String,
+}
+
+impl Node {
+    /// A node with axis-aligned bounds and no rotation.
+    pub fn new(id: u32, parent: Option<u32>, min: P3, max: P3) -> Node {
+        Node {
+            id,
+            parent,
+            transform: Transform::IDENTITY,
+            bounds: Bounds { min, max },
+            name: format!("Object#{id}"),
+        }
+    }
+
+    /// The same node placed by `transform`.
+    pub fn placed(mut self, transform: Transform) -> Node {
+        self.transform = transform;
+        self
+    }
+
+    pub fn named(mut self, name: &str) -> Node {
+        self.name = name.to_owned();
+        self
+    }
+}
+
+fn find(nodes: &[Node], id: u32) -> Option<&Node> {
+    nodes.iter().find(|node| node.id == id)
+}
+
+/// How many levels deep a node sits; the root is 0.
+pub fn depth(nodes: &[Node], id: u32) -> usize {
+    let mut levels = 0;
+    let mut current = find(nodes, id).and_then(|node| node.parent);
+    while let Some(parent) = current {
+        levels += 1;
+        current = find(nodes, parent).and_then(|node| node.parent);
+        if levels > nodes.len() {
+            break; // a broken parent chain must not spin
+        }
+    }
+    levels
+}
+
+/// The node's transform in world coordinates: its own, placed inside every parent's.
+pub fn world_transform(nodes: &[Node], id: u32) -> Option<Transform> {
+    let node = find(nodes, id)?;
+    let mut transform = node.transform;
+    let mut parent = node.parent;
+    let mut steps = 0;
+    while let Some(parent_id) = parent {
+        let parent_node = find(nodes, parent_id)?;
+        transform = parent_node.transform.then(&transform);
+        parent = parent_node.parent;
+        steps += 1;
+        if steps > nodes.len() {
+            return None;
+        }
+    }
+    Some(transform)
+}
+
+/// A world point in the node's own coordinates.
+pub fn to_local(nodes: &[Node], id: u32, world: P3) -> Option<P3> {
+    Some(world_transform(nodes, id)?.inverse().point(world))
+}
+
+/// A point in the node's own coordinates, in the world.
+pub fn to_world(nodes: &[Node], id: u32, local: P3) -> Option<P3> {
+    Some(world_transform(nodes, id)?.point(local))
+}
+
+/// The deepest object whose box contains `world`, which is how DIO picks the object to draw in
+/// when the user starts drawing. The root is never a target: with the picker off, drawing lands
+/// at the top level anyway, and the engine says so by passing no target.
+pub fn pick(nodes: &[Node], world: P3) -> Option<u32> {
+    let mut best: Option<(usize, u32)> = None;
+    for node in nodes {
+        let Some(local) = to_local(nodes, node.id, world) else { continue };
+        if !node.bounds.contains(local) {
+            continue;
+        }
+        let levels = depth(nodes, node.id);
+        if best.is_none_or(|(deepest, _)| levels > deepest) {
+            best = Some((levels, node.id));
+        }
+    }
+    best.map(|(_, id)| id)
+}
+
+/// The object a drawing lands in: an explicit Get Object (CTRL + click) wins over the pick, and
+/// `None` means the top level.
+pub fn target(nodes: &[Node], chosen: Option<u32>, world: P3) -> Option<u32> {
+    match chosen {
+        Some(id) => Some(id),
+        None => pick(nodes, world),
+    }
+}
+
+/// Geometry drawn in `from` re-expressed in `to`'s coordinates, which is what Get Object does
+/// during a command: start drawing on one object, finish inside another.
+pub fn transcribe(nodes: &[Node], from: u32, to: u32, points: &[P3]) -> Option<Vec<P3>> {
+    let there = world_transform(nodes, from)?;
+    let back = world_transform(nodes, to)?.inverse();
+    Some(points.iter().map(|&p| back.point(there.point(p))).collect())
+}
+
+/// What the object-info overlay shows: the name, how deep the object is, and how many levels of
+/// hierarchy hang below the level it lives on.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Info {
+    pub name: String,
+    pub depth: usize,
+    pub levels: usize,
+}
+
+pub fn info(nodes: &[Node], id: u32) -> Option<Info> {
+    let node = find(nodes, id)?;
+    let deepest = nodes.iter().filter(|n| is_below(nodes, n.id, id)).map(|n| depth(nodes, n.id)).max();
+    let levels = match deepest {
+        Some(deepest) => deepest.saturating_sub(depth(nodes, id)) + 1,
+        None => 1,
+    };
+    Some(Info { name: node.name.clone(), depth: depth(nodes, id), levels })
+}
+
+/// Is `id` inside `ancestor`?
+pub fn is_below(nodes: &[Node], id: u32, ancestor: u32) -> bool {
+    let mut current = find(nodes, id).and_then(|node| node.parent);
+    let mut steps = 0;
+    while let Some(parent) = current {
+        if parent == ancestor {
+            return true;
+        }
+        current = find(nodes, parent).and_then(|node| node.parent);
+        steps += 1;
+        if steps > nodes.len() {
+            return false;
+        }
+    }
+    false
+}
+
+/// A direction in the node's own coordinates, in the world: for drawing a normal or an axis.
+pub fn direction_to_world(nodes: &[Node], id: u32, local: P3) -> Option<P3> {
+    Some(world_transform(nodes, id)?.direction(local))
+}
+
+/// The same, the other way.
+pub fn direction_to_local(nodes: &[Node], id: u32, world: P3) -> Option<P3> {
+    Some(world_transform(nodes, id)?.inverse().direction(world))
+}
+
+/// The corner-to-corner diagonal of a box, used by the tools that take a box as input.
+pub fn diagonal(bounds: &Bounds) -> P3 {
+    sub(bounds.max, bounds.min)
+}
+
+/// A box's eight corners, in the order the picker and the bounding-box tool expect.
+pub fn corners(bounds: &Bounds) -> [P3; 8] {
+    let [x0, y0, z0] = bounds.min;
+    let [x1, y1, z1] = bounds.max;
+    [
+        [x0, y0, z0],
+        [x1, y0, z0],
+        [x1, y1, z0],
+        [x0, y1, z0],
+        [x0, y0, z1],
+        [x1, y0, z1],
+        [x1, y1, z1],
+        [x0, y1, z1],
+    ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn model() -> Vec<Node> {
+        vec![
+            Node::new(1, None, [-500.0, -500.0, -500.0], [500.0, 500.0, 500.0]).named("Wall"),
+            Node::new(2, Some(1), [-100.0, -100.0, -100.0], [100.0, 100.0, 100.0])
+                .placed(Transform::translation([200.0, 0.0, 0.0]))
+                .named("Window"),
+            Node::new(3, Some(2), [-10.0, -10.0, -10.0], [10.0, 10.0, 10.0]).named("Handle"),
+        ]
+    }
+
+    #[test]
+    fn the_pick_finds_the_deepest_object_under_the_point() {
+        let nodes = model();
+        // At the window's origin, which is also the handle's, so the handle wins: the deepest
+        // object under the pointer is the one DIO draws in.
+        assert_eq!(pick(&nodes, [200.0, 0.0, 0.0]), Some(3));
+        // Inside the window but outside the handle.
+        assert_eq!(pick(&nodes, [280.0, 0.0, 0.0]), Some(2));
+        // Inside the wall but outside the window.
+        assert_eq!(pick(&nodes, [-300.0, 0.0, 0.0]), Some(1));
+        // Outside everything.
+        assert_eq!(pick(&nodes, [900.0, 900.0, 900.0]), None);
+    }
+
+    #[test]
+    fn a_handle_inside_a_window_inside_a_wall_is_three_levels_deep() {
+        let mut nodes = model();
+        nodes[2].transform = Transform::translation([5.0, 0.0, 0.0]);
+        assert_eq!(depth(&nodes, 1), 0);
+        assert_eq!(depth(&nodes, 2), 1);
+        assert_eq!(depth(&nodes, 3), 2);
+        assert_eq!(pick(&nodes, [205.0, 0.0, 0.0]), Some(3));
+    }
+
+    #[test]
+    fn get_object_overrides_the_pick() {
+        let nodes = model();
+        assert_eq!(target(&nodes, None, [200.0, 0.0, 0.0]), Some(3));
+        assert_eq!(target(&nodes, Some(1), [200.0, 0.0, 0.0]), Some(1));
+        assert_eq!(target(&nodes, None, [900.0, 900.0, 900.0]), None);
+    }
+
+    #[test]
+    fn geometry_drawn_on_one_object_lands_in_another() {
+        let nodes = model();
+        // A point at the window's own origin, drawn while the window is the reference.
+        let points = vec![[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]];
+        let moved = transcribe(&nodes, 2, 1, &points).unwrap();
+        assert_eq!(moved[0], [200.0, 0.0, 0.0]);
+        assert_eq!(moved[1], [210.0, 0.0, 0.0]);
+        // And back again, which is the same pair of transforms the other way.
+        let back = transcribe(&nodes, 1, 2, &moved).unwrap();
+        assert_eq!(back, points);
+    }
+
+    #[test]
+    fn a_rotation_round_trips_between_world_and_local() {
+        let nodes = vec![Node::new(1, None, [-100.0; 3], [100.0; 3])
+            .placed(Transform::rotation([0.0, 0.0, 1.0], std::f64::consts::FRAC_PI_2, [50.0, 0.0, 0.0]))];
+        let world = [50.0, 10.0, 0.0];
+        let local = to_local(&nodes, 1, world).unwrap();
+        assert!((local[0] - 10.0).abs() < 1e-9, "{local:?}");
+        let back = to_world(&nodes, 1, local).unwrap();
+        assert!((back[0] - world[0]).abs() < 1e-9 && (back[1] - world[1]).abs() < 1e-9, "{back:?}");
+        // A direction ignores the translation.
+        let up = direction_to_world(&nodes, 1, [0.0, 1.0, 0.0]).unwrap();
+        assert!((up[0] + 1.0).abs() < 1e-9, "{up:?}");
+    }
+
+    #[test]
+    fn the_object_info_counts_the_levels_below() {
+        let nodes = model();
+        let wall = info(&nodes, 1).unwrap();
+        assert_eq!(wall.name, "Wall");
+        assert_eq!(wall.depth, 0);
+        assert_eq!(wall.levels, 3);
+        assert_eq!(info(&nodes, 3).unwrap().levels, 1);
+        assert!(is_below(&nodes, 3, 1));
+        assert!(!is_below(&nodes, 1, 3));
+    }
+
+    #[test]
+    fn the_box_corners_and_diagonal() {
+        let bounds = Bounds { min: [0.0, 0.0, 0.0], max: [1.0, 2.0, 3.0] };
+        assert_eq!(diagonal(&bounds), [1.0, 2.0, 3.0]);
+        assert_eq!(corners(&bounds)[6], [1.0, 2.0, 3.0]);
+        assert_eq!(corners(&bounds)[0], [0.0, 0.0, 0.0]);
+    }
+}
