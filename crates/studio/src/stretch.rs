@@ -50,6 +50,11 @@ impl Bounds {
 
 /// Where each vertex lands after the stretch: the ones in the volume move by `delta`.
 pub fn stretch(vertices: &[P3], volume: &Bounds, delta: P3) -> Vec<P3> {
+    if !crate::finite3(delta) {
+        // A delta that is not a number would put NaN into every vertex it moves. Nothing moves
+        // instead, which reads to the user as the drag doing nothing rather than as a broken model.
+        return vertices.to_vec();
+    }
     vertices.iter().map(|&p| if volume.contains(p) { add(p, delta) } else { p }).collect()
 }
 

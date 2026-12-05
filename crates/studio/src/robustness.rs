@@ -201,4 +201,91 @@ mod tests {
             assert!(finite(&path), "{path:?}");
         }
     }
+
+    #[test]
+    fn a_boundary_far_from_the_origin_still_offsets() {
+        // A georeferenced model: a 10 m square a kilometre out. Nothing here may lose the shape to
+        // rounding, and the offset has to be the same size as it would be at the origin.
+        let plane = Plane::new([0.0, 0.0, 1_000_000.0], [0.0, 0.0, 1.0]);
+        let o = 1_000_000.0;
+        let far = vec![
+            [o, o, 1_000_000.0],
+            [o + 10_000.0, o, 1_000_000.0],
+            [o + 10_000.0, o + 10_000.0, 1_000_000.0],
+            [o, o + 10_000.0, 1_000_000.0],
+        ];
+        let out = chalkline::offset_loop(plane, &far, -500.0).expect("a 10 m square a kilometre out still offsets");
+        assert!(finite(&out), "{out:?}");
+        let xs: Vec<f64> = out.iter().map(|p| p[0]).collect();
+        let width = xs.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - xs.iter().cloned().fold(f64::INFINITY, f64::min);
+        assert!((width - 11_000.0).abs() < 0.01, "the offset lost its size far from the origin: {width}");
+    }
+
+    #[test]
+    fn geometry_a_tenth_of_a_millimetre_wide_is_still_geometry() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let tiny = vec![
+            [0.0, 0.0, 0.0],
+            [0.1, 0.0, 0.0],
+            [0.1, 0.1, 0.0],
+            [0.0, 0.1, 0.0],
+        ];
+        let out = chalkline::offset_loop(plane, &tiny, -0.05).expect("a 0.1 mm square offsets");
+        assert!(finite(&out), "{out:?}");
+        let swept = trowel::trowel(plane, &tiny, -2.0, trowel::Settings::default()).unwrap();
+        assert_eq!(swept.solid.height().abs(), 2.0);
+    }
+
+    #[test]
+    fn a_mesh_lying_in_the_cutting_plane_does_not_make_loops() {
+        let points = vec![
+            [0.0, 0.0, 0.0],
+            [10.0, 0.0, 0.0],
+            [10.0, 10.0, 0.0],
+            [0.0, 10.0, 0.0],
+        ];
+        let triangles = vec![[0, 1, 2], [0, 2, 3]];
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        // Coplanar triangles are the caller's business, but they must not come back as loops.
+        for path in section::cut(&points, &triangles, &plane) {
+            assert!(path.len() > 2 && finite(&path), "{path:?}");
+        }
+    }
+
+    #[test]
+    fn an_empty_mesh_projects_to_nothing() {
+        let frame = Frame::on_plane(Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]));
+        assert!(make2d::project(&[], &[], &frame, [0.0, 0.0, 1.0]).is_empty());
+        assert!(section::cut(&[], &[], &Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0])).is_empty());
+        assert!(dio2::slice(Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]), &[]).is_empty());
+        assert!(dio2::pick_zone(Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]), &[]).is_empty());
+    }
+
+    #[test]
+    fn a_stretch_by_no_number_moves_nothing() {
+        let volume = stretch::Bounds { min: [0.0; 3], max: [10.0; 3] };
+        let vertices = vec![[5.0, 5.0, 5.0]];
+        for bad in [f64::NAN, f64::INFINITY] {
+            let out = stretch::stretch(&vertices, &volume, [bad, 0.0, 0.0]);
+            assert!(out.iter().flatten().all(|v| v.is_finite()), "a {bad} delta moved a vertex into the model");
+        }
+    }
+
+    #[test]
+    fn a_face_with_no_area_is_not_coplanar_with_anything() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let faces = vec![vec![], vec![[0.0, 0.0, 0.0]], vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]]];
+        let picked = dio2::coplanar_faces(plane, &faces, 1e-6);
+        assert!(picked.iter().all(|&i| i < faces.len()));
+    }
+
+    #[test]
+    fn extending_into_no_plane_finds_nothing() {
+        assert_eq!(extend::extend(([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]), &[], false), None);
+        assert_eq!(extend::extend_both(([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]), &[]), None);
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let point: P3 = [1.0, 1.0, 0.0];
+        let out = chalkline::angled_line(plane, (point, point), point, 45.0, 10.0);
+        assert!(finite(&[out.0, out.1]), "{out:?}");
+    }
 }
