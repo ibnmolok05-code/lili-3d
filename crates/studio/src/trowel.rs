@@ -111,7 +111,10 @@ pub struct Trowel {
 /// the boundary is not a face or the distance is zero: the tool does not make a zero-thickness
 /// trowel, which is why DIO draws flat shapes in its 2D mode instead.
 pub fn trowel(plane: Plane, boundary: &[P3], distance: f64, settings: Settings) -> Option<Trowel> {
-    if boundary.len() < 3 || distance.abs() < 1e-9 {
+    if boundary.len() < 3 || distance.abs() < 1e-9 || !distance.is_finite() {
+        return None;
+    }
+    if !boundary.iter().all(|&p| crate::finite3(p)) {
         return None;
     }
     let offset = scale(plane.normal, distance);

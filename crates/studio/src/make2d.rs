@@ -17,6 +17,9 @@ pub struct ProjectedEdge {
 /// and marked hidden when the mesh covers it from the viewer's side. `view_dir` points from the
 /// geometry toward the viewer (the camera looks along its negative).
 pub fn project(points: &[P3], triangles: &[[usize; 3]], frame: &Frame, view_dir: P3) -> Vec<ProjectedEdge> {
+    if !points.iter().all(|&p| crate::finite3(p)) {
+        return Vec::new();
+    }
     let view = norm(view_dir);
     let mut edges: Vec<((usize, usize), Vec<usize>)> = Vec::new();
     for (k, t) in triangles.iter().enumerate() {

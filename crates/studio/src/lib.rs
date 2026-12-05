@@ -59,6 +59,13 @@ pub(crate) fn norm(a: P3) -> P3 {
     let l = len(a);
     if l < 1e-12 { [0.0, 0.0, 0.0] } else { scale(a, 1.0 / l) }
 }
+/// Whether a point carries a usable number in every coordinate. A NaN or an infinity is what a
+/// broken import or a degenerate operation leaves behind, and it poisons every comparison after it,
+/// so the cores refuse it at the door instead of carrying it into the model.
+pub(crate) fn finite3(p: P3) -> bool {
+    p[0].is_finite() && p[1].is_finite() && p[2].is_finite()
+}
+
 pub(crate) fn dist(a: P3, b: P3) -> f64 {
     len(sub(a, b))
 }

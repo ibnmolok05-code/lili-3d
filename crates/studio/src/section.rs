@@ -11,6 +11,9 @@ pub type Loop = Vec<P3>;
 /// points on the plane, loops closed. Triangles only touching the plane at a point or edge
 /// contribute nothing; coplanar triangles are left to the caller.
 pub fn cut(points: &[P3], triangles: &[[usize; 3]], plane: &Plane) -> Vec<Loop> {
+    if !points.iter().all(|&p| crate::finite3(p)) || !crate::finite3(plane.origin) || !crate::finite3(plane.normal) {
+        return Vec::new();
+    }
     // Weld crossings to shared points first (quantized to 0.1 µm), so a corner two triangles
     // both cut is one point and the walk below can close the loop exactly.
     let mut welded: Vec<P3> = Vec::new();
