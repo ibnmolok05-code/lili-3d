@@ -136,6 +136,21 @@ pub fn trowel(plane: Plane, boundary: &[P3], distance: f64, settings: Settings) 
     Some(Trowel { action, boundary: boundary.to_vec(), solid })
 }
 
+/// Enable Offset: the trowel carried on from a boundary the user offset mid-operation.
+///
+/// The documented behaviour is an affordance rather than a mode: with Enable Offset on, hovering the
+/// boundary during the push/pull and clicking it hands the boundary to the offset tool, and the
+/// trowel continues from wherever the offset left it. So the geometry is the offset boundary, swept
+/// by the same distance, with the same toggles.
+///
+/// `distance` is the offset in the boundary's own plane, positive into the face, negative away from
+/// it, as the offset tool takes it. `None` when the offset collapses the boundary or the sweep is
+/// zero thickness.
+pub fn offset_trowel(plane: Plane, boundary: &[P3], distance: f64, sweep: f64, settings: Settings) -> Option<Trowel> {
+    let offset = crate::chalkline::offset_loop(plane, boundary, distance)?;
+    trowel(plane, &offset, sweep, settings)
+}
+
 /// Select Border: the outside boundary of a face, ignoring the holes in it.
 ///
 /// `loops` are the face's loops in any order; the one enclosing the most area is the border.
@@ -212,6 +227,25 @@ mod tests {
         let inwards = trowel(face(), &square(), -50.0, Settings::default()).unwrap();
         assert_eq!(inwards.action, Action::Cut);
         assert_eq!(inwards.solid.top[0], [0.0, 0.0, -50.0]);
+    }
+
+    #[test]
+    fn enable_offset_sweeps_the_offset_boundary() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let square = square();
+        // Negative offset grows the boundary outward, so the opening the push cuts is the bigger
+        // one, not the one the user first drew on.
+        let grown = offset_trowel(plane, &square, -2.0, -30.0, Settings::default()).unwrap();
+        assert_eq!(grown.action, Action::Cut);
+        let xs: Vec<f64> = grown.solid.bottom.iter().map(|p| p[0]).collect();
+        assert!((xs.iter().cloned().fold(f64::INFINITY, f64::min) + 2.0).abs() < 1e-9, "{xs:?}");
+        assert!((xs.iter().cloned().fold(f64::NEG_INFINITY, f64::max) - 102.0).abs() < 1e-9, "{xs:?}");
+        assert_eq!(grown.solid.height().abs(), 30.0);
+        // A positive offset shrinks it, and the toggles still decide what the sweep does.
+        let shrunk = offset_trowel(plane, &square, 2.0, 30.0, Settings { reverse: true, ..Settings::default() }).unwrap();
+        assert_eq!(shrunk.action, Action::Cut);
+        // An offset past the square's own size collapses it, and the tool refuses.
+        assert_eq!(offset_trowel(plane, &square, 60.0, -30.0, Settings::default()), None);
     }
 
     #[test]
