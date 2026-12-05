@@ -1,0 +1,338 @@
+[
+ {
+  "source": "NakaSato/sketcraft#2541",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2543",
+  "why": "other area: import (mesh body from an imported file: a boolean needs a solid body, by design)"
+ },
+ {
+  "source": "NakaSato/sketcraft#2551",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2553",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2565",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2566",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2574",
+  "why": "feature request, not a wrong result (a hexagonal or skip-instance pattern option)"
+ },
+ {
+  "source": "NakaSato/sketcraft#2581",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2586",
+  "why": "needs the user's design: draft refused on faces next to the drafted walls, only the command is reported"
+ },
+ {
+  "source": "NakaSato/sketcraft#2599",
+  "why": "other area: assemblies (joint.as_built does not follow a parameter change), not kernel geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2602",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2610",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2696",
+  "why": "CI/test infrastructure only (xtask skips the nightly boolean_props tests), no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2740",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2750",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2765",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2766",
+  "why": "needs the user's design: draft refused on faces next to the drafted walls, only the command is reported"
+ },
+ {
+  "source": "NakaSato/sketcraft#2770",
+  "why": "needs the user's design (a 22 KB Gridfinity base shared with the author's permission); not rebuilt or committed"
+ },
+ {
+  "source": "NakaSato/sketcraft#2783",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2798",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2799",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2803",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2843",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2873",
+  "why": "UI/feature request: press-pull on a round face has no selection path; no wrong geometry to grade"
+ },
+ {
+  "source": "NakaSato/sketcraft#2882",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2885",
+  "why": "UI: the pattern got a construction axis name the command does not accept; no wrong geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2887",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2890",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2911",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2941",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2946",
+  "why": "other area: import (B-spline patch and loosely-fitted imported faces; no small public geometry rebuilt)"
+ },
+ {
+  "source": "NakaSato/sketcraft#2949",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2950",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2959",
+  "why": "UI: selecting the whole sketch line (with its fillet) as a split tool; no wrong geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#2965",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2970",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2973",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2979",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#2997",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3007",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3019",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3026",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3034",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3035",
+  "why": "perf only: the motivating design is private, no wrong result"
+ },
+ {
+  "source": "NakaSato/sketcraft#3038",
+  "why": "other area: import (mesh body from an imported file: a boolean needs a solid body, by design)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3042",
+  "why": "UI: no visual feedback when a patterned hole misses the surface; no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3050",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3051",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3056",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3079",
+  "why": "needs the user's design: the sketch loop is not closed, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3090",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3100",
+  "why": "other area: import (split of a body imported from STEP; the file is not available)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3101",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3112",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3117",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3118",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3130",
+  "why": "other area: threads"
+ },
+ {
+  "source": "NakaSato/sketcraft#3132",
+  "why": "feature request (pick target bodies in Edit Extrude); no wrong result"
+ },
+ {
+  "source": "NakaSato/sketcraft#3138",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3147",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3149",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3157",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3176",
+  "why": "needs the user's design: draft refused on faces next to the drafted walls, only the command is reported"
+ },
+ {
+  "source": "NakaSato/sketcraft#3185",
+  "why": "other area: crashes (a boolean retry hang on a broken candidate; the design from the report is private)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3192",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3193",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3194",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3205",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3211",
+  "why": "no description, only a screenshot or nothing: no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3212",
+  "why": "other area: import (an imported assembly, nested shells)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3227",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3232",
+  "why": "no description or geometry: only that an intersect does not seem to work"
+ },
+ {
+  "source": "NakaSato/sketcraft#3247",
+  "why": "feature request, not a wrong result (a hexagonal or skip-instance pattern option)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3251",
+  "why": "other area: import (mesh body from an imported file: a boolean needs a solid body, by design)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3255",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3271",
+  "why": "UI only: no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3276",
+  "why": "other area: fillets (the failing step is the fillet/chamfer after three extrudes; no dimensions given)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3279",
+  "why": "sketch pattern editing (sketch.pattern.circular), not solid geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3293",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3302",
+  "why": "UI: the pattern was started with nothing selected; no geometry"
+ },
+ {
+  "source": "NakaSato/sketcraft#3324",
+  "why": "other area: sheet metal (flat pattern and DXF ignore non-sheet features)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3374",
+  "why": "other area: import (mesh body from an imported file: a boolean needs a solid body, by design)"
+ },
+ {
+  "source": "NakaSato/sketcraft#3396",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ },
+ {
+  "source": "NakaSato/sketcraft#3403",
+  "why": "needs the user's design: only the failing command's parameters are reported, no geometry to rebuild"
+ }
+]

@@ -1,0 +1,11 @@
+/target/
+/dist/
+/.local/
+
+/.env
+/.agents/
+__pycache__/
+*.pyc
+.DS_Store
+/.claude/
+/.codegraph/

@@ -1,0 +1,146 @@
+[
+ {
+  "source": "NakaSato/sketcraft#4260",
+  "why": "UI only: count fields without step arrows"
+ },
+ {
+  "source": "NakaSato/sketcraft#4274",
+  "why": "UI only: image canvas in sketches (feature request)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4451",
+  "why": "no kernel geometry: OBJ export writes unshared vertices (file export)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4483",
+  "why": "no reproduction: operations on a user's 51-body STEP assembly (mostly working on 0.20.0)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4485",
+  "why": "no geometry: the report arrived empty"
+ },
+ {
+  "source": "NakaSato/sketcraft#4500",
+  "why": "no geometry: the report arrived empty"
+ },
+ {
+  "source": "NakaSato/sketcraft#4552",
+  "why": "no reproduction: a user's STEP wheels import with holes (the STEP is the reporter's)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4553",
+  "why": "no geometry: FreeCAD history import (feature request)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4554",
+  "why": "no geometry: History hover stalls on large assemblies (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4560",
+  "why": "no geometry: Convert Mesh's 50 000 triangle limit, as designed (dup of #346)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4564",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only, as designed (dup of #358)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4586",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only, as designed (dup of #358)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4609",
+  "why": "no geometry: Convert Mesh needs the mesh's component active (document)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4616",
+  "why": "no geometry: viewport memory for repeated placements (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4632",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only, as designed (dup of #358)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4633",
+  "why": "no geometry: Convert Mesh run without a mesh body selected (user error)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4637",
+  "why": "no geometry: viewport mesh indexing (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4646",
+  "why": "no geometry: viewport culling of instanced placements (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4662",
+  "why": "no geometry: mesh body size measured every frame (performance)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4668",
+  "why": "no geometry: hover highlight rebuilt per pointer move (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4673",
+  "why": "no geometry: undo history copies imported meshes (memory)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4676",
+  "why": "no kernel geometry: Insert STEP ignores its matrix parameter (placement)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4679",
+  "why": "no geometry: welding a large mesh for display stalls a frame (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4700",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only, as designed (dup of #358)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4722",
+  "why": "no geometry: a freeform STL refused by Convert Mesh, as designed (dup of #358 and #4609)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4724",
+  "why": "no geometry: display levels of detail (render)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4768",
+  "why": "no kernel geometry: moving repeated STEP placements moves the shared definition (placement)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4814",
+  "why": "no geometry: Convert Mesh needs the mesh's component active (dup of #4609)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4898",
+  "why": "no geometry: SVG curves offset as a mixed chain and moved (sketch, dup of #2149)"
+ },
+ {
+  "source": "NakaSato/sketcraft#4918",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only (dup of #4586)"
+ },
+ {
+  "source": "NakaSato/sketcraft#5090",
+  "why": "no kernel geometry: an open mesh body measures a negative volume (mesh measure)"
+ },
+ {
+  "source": "NakaSato/sketcraft#5091",
+  "why": "no geometry: KiCad board import (feature request)"
+ },
+ {
+  "source": "NakaSato/sketcraft#5202",
+  "why": "UI only: the history marker on a hidden sketch"
+ },
+ {
+  "source": "NakaSato/sketcraft#5210",
+  "why": "render: web import paths that don't draw STEP bodies"
+ },
+ {
+  "source": "NakaSato/sketcraft#5293",
+  "why": "no geometry: Convert Mesh takes constant-section prisms only, as designed (dup of #358)"
+ },
+ {
+  "source": "NakaSato/sketcraft#5321",
+  "why": "no kernel geometry: two DXF writers (file export)"
+ }
+]
