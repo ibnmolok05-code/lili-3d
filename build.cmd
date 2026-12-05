@@ -19,8 +19,24 @@ if not exist Cargo.toml goto :no_project
 
 rem --- 3) بناء النسخة النهائية ---
 echo [3/4] بناء Lili3D (cargo build --release)...
-call cargo build --release -p sketcraft
+set "LOGFILE=%TEMP%\lili3d-build.log"
+call cargo build --release -p sketcraft > "%LOGFILE%" 2>&1
+set "BUILD_RC=%ERRORLEVEL%"
+type "%LOGFILE%"
+if "%BUILD_RC%"=="0" goto :built
+
+rem ذاكرة غير كافية: rustc بيقع على الأجهزة الصغيرة. جرّب مرة واحدة بذاكرة أقل.
+findstr /i /c:"out of memory" /c:"signal: 9" /c:"memory allocation" /c:"Killed" "%LOGFILE%" >nul
 if errorlevel 1 goto :fail_build
+echo.
+echo [3/4] الذاكرة مش كافية، إعادة المحاولة بملف تعريف موفّر للذاكرة...
+set CARGO_INCREMENTAL=0
+set CARGO_PROFILE_RELEASE_DEBUG=0
+call cargo build --release -p sketcraft --config profile.release.package.cadmpeg-ir.opt-level=0
+if errorlevel 1 goto :fail_build
+echo [3/4] تم البناء بمسار الذاكرة المنخفضة.
+
+:built
 if not exist "target\release\sketcraft.exe" goto :no_output
 
 rem --- 4) SHA256 ---

@@ -837,8 +837,9 @@ pub fn export_with_parts(
         }
         Format::Ifc4 | Format::Ifc2x3 => {
             // The BIM bridge: every body an element, its colour a surface style, so Lili BIM
-            // reads the model as it was shown. A single default storey; storeys arrive with
-            // the levels work.
+            // reads the model as it was shown. SketchUp-style designs have no levels, so floors
+            // are inferred from where the bodies sit: bodies whose bottoms share a height are a
+            // storey, and Lili BIM opens the model with real floors instead of one lump.
             let meshes: Vec<sketcraft_ifc::Mesh> = per_body(&sel, |b| {
                 let m = export_mesh_at(&b.body, quality)?;
                 Ok(sketcraft_ifc::Mesh {
@@ -846,14 +847,29 @@ pub fn export_with_parts(
                     faces: m.triangles.iter().map(|t| vec![t[0] as usize, t[1] as usize, t[2] as usize]).collect(),
                 })
             })?;
+            let extents: Vec<sketcraft_ifc::BodyExtent<'_>> = sel
+                .iter()
+                .zip(&meshes)
+                .map(|(b, mesh)| {
+                    let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+                    for p in &mesh.points {
+                        lo = lo.min(p[2]);
+                        hi = hi.max(p[2]);
+                    }
+                    sketcraft_ifc::BodyExtent { name: &b.name, min_z: if lo.is_finite() { lo } else { 0.0 }, max_z: if hi.is_finite() { hi } else { 0.0 } }
+                })
+                .collect();
+            // A tolerance of 50 mm groups a floor's walls and slab together.
+            let (storeys, levels) = sketcraft_ifc::infer_storeys(&extents, 50.0);
             let elements: Vec<sketcraft_ifc::Element> = sel
                 .iter()
                 .zip(meshes)
-                .map(|(b, mesh)| sketcraft_ifc::Element {
+                .zip(levels)
+                .map(|((b, mesh), level)| sketcraft_ifc::Element {
                     name: b.name.clone(),
                     class: sketcraft_ifc::IfcClass::Proxy,
                     mesh,
-                    storey: None,
+                    storey: Some(level),
                     placement: None,
                     color: b.body.color().map(|c| c.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)),
                     material: None,
@@ -864,6 +880,7 @@ pub fn export_with_parts(
                 author: meta.author().unwrap_or_default().to_string(),
                 organization: meta.organization().unwrap_or_default().to_string(),
                 elements,
+                storeys,
                 ..Default::default()
             };
             let schema = if format == Format::Ifc2x3 { sketcraft_ifc::Schema::Ifc2x3 } else { sketcraft_ifc::Schema::Ifc4 };
