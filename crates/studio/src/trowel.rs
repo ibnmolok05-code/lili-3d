@@ -156,10 +156,13 @@ pub fn offset_trowel(plane: Plane, boundary: &[P3], distance: f64, sweep: f64, s
 
 /// Select Border: the outside boundary of a face, ignoring the holes in it.
 ///
-/// `loops` are the face's loops in any order; the one enclosing the most area is the border.
+/// `loops` are the face's loops in any order; the one enclosing the most area is the border. A
+/// loop of fewer than three points is not a boundary, so a face carrying one has no border to
+/// select rather than an empty one the trowel would then refuse.
 pub fn border(plane: Plane, loops: &[Vec<P3>]) -> Option<Vec<P3>> {
     loops
         .iter()
+        .filter(|path| path.len() >= 3)
         .max_by(|a, b| loop_area(&plane, a).abs().total_cmp(&loop_area(&plane, b).abs()))
         .cloned()
 }
@@ -170,7 +173,11 @@ pub fn hole(plane: Plane, loops: &[Vec<P3>], index: usize) -> Option<Vec<P3>> {
     if loops.len() < 2 {
         return None;
     }
-    let mut areas: Vec<(f64, &Vec<P3>)> = loops.iter().map(|l| (loop_area(&plane, l).abs(), l)).collect();
+    let mut areas: Vec<(f64, &Vec<P3>)> =
+        loops.iter().filter(|l| l.len() >= 3).map(|l| (loop_area(&plane, l).abs(), l)).collect();
+    if areas.len() < 2 {
+        return None;
+    }
     areas.sort_by(|a, b| a.0.total_cmp(&b.0));
     // The largest loop is the border, so the holes are everything before it.
     areas.pop();

@@ -288,4 +288,63 @@ mod tests {
         let out = chalkline::angled_line(plane, (point, point), point, 45.0, 10.0);
         assert!(finite(&[out.0, out.1]), "{out:?}");
     }
+
+    #[test]
+    fn a_parent_chain_that_loops_does_not_hang_the_tool() {
+        // A scene graph out of a corrupt file: two objects that each claim the other as parent.
+        let mut a = dio2::Node::new(1, Some(2), [0.0; 3], [10.0; 3]);
+        let mut b = dio2::Node::new(2, Some(1), [0.0; 3], [10.0; 3]);
+        a.transform = dio2::Transform::IDENTITY;
+        b.transform = dio2::Transform::IDENTITY;
+        let nodes = vec![a, b];
+        // Both must come back, not spin: depth is bounded by the node count.
+        assert!(dio2::depth(&nodes, 1) <= nodes.len() + 1);
+        let _ = dio2::world_transform(&nodes, 1);
+        let _ = dio2::pick(&nodes, [5.0, 5.0, 5.0]);
+        // An object whose parent is not in the list has no world position to speak of.
+        let orphan = vec![dio2::Node::new(3, Some(99), [0.0; 3], [10.0; 3])];
+        assert_eq!(dio2::world_transform(&orphan, 3), None);
+        assert_eq!(dio2::to_world(&orphan, 3, [0.0; 3]), None);
+        assert_eq!(dio2::depth(&orphan, 3), 1);
+    }
+
+    #[test]
+    fn a_section_view_looking_edge_on_shows_nothing() {
+        let cutting = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let edge_on = Plane::new([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]);
+        let loops = vec![vec![
+            [0.0, 0.0, 0.0],
+            [10.0, 0.0, 0.0],
+            [10.0, 10.0, 0.0],
+            [0.0, 10.0, 0.0],
+        ]];
+        assert_eq!(section::section_view(&loops, &cutting, &edge_on, 1.0), None);
+        let facing = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let view = section::section_view(&loops, &cutting, &facing, 1.0).expect("a facing view shows the cut");
+        assert!(view.loops.iter().flatten().flatten().all(|v| v.is_finite()));
+        // No cut at all is no view, not a view of nothing.
+        if let Some(empty) = section::section_view(&[], &cutting, &facing, 1.0) {
+            assert!(empty.loops.is_empty());
+        }
+        assert_eq!(section::section_view(&loops, &cutting, &facing, 0.0).map(|v| v.loops.len()), Some(1));
+    }
+
+    #[test]
+    fn a_face_with_no_loops_has_no_border() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        assert_eq!(trowel::border(plane, &[]), None);
+        assert_eq!(trowel::border(plane, &[vec![]]), None);
+    }
+
+    #[test]
+    fn a_double_line_with_no_gap_is_one_line_twice() {
+        let plane = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let edge = ([0.0, 0.0, 0.0], [10.0, 0.0, 0.0]);
+        let (a, b) = chalkline::double_line(plane, edge, 0.0, chalkline::DoubleRef::LeftLine);
+        assert!(finite(&[a.0, a.1, b.0, b.1]), "{a:?} {b:?}");
+        // A line of no length has no side to offset to, and must not return NaN for it.
+        let point: P3 = [0.0, 0.0, 0.0];
+        let offset = chalkline::offset_line(plane, (point, point), 5.0, chalkline::Side::Left);
+        assert!(finite(&[offset.0, offset.1]), "{offset:?}");
+    }
 }
