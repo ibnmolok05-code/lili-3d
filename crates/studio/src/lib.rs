@@ -5,6 +5,16 @@
 //!
 //! Everything here is pure geometry over plain arrays, so it checks and tests in seconds and the
 //! engine commands stay thin adapters over it.
+//!
+//! # Where each command comes from
+//!
+//! Built from behaviour the vendor documents publicly (help pages, tutorials, release notes):
+//! `chalkline`, `trowel`, `dio2`, `stretch`.
+//!
+//! Proposed here, from the same public descriptions of what the tools do but without a documented
+//! rule for the geometry underneath: `extend`, `section`, `section::view`, `make2d`. These are our
+//! reading of the behaviour and are expected to be corrected against real output before anyone
+//! relies on them. Nothing in this crate was derived from the vendor's code or assets.
 
 #![forbid(unsafe_code)]
 
