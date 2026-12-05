@@ -2373,7 +2373,7 @@ dependencies = [
 
 [[package]]
 name = "lili-interop"
-version = "0.1.13"
+version = "0.1.16"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -2384,7 +2384,7 @@ dependencies = [
 
 [[package]]
 name = "lili-ui-text"
-version = "0.1.0"
+version = "0.1.16"
 dependencies = [
  "unicode-bidi",
  "unicode-segmentation",
