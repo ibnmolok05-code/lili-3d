@@ -36,6 +36,17 @@ fn sample_model() -> Model {
 
 /// Every `#n` reference resolves, and every record's parentheses balance.
 fn check_step_integrity(file: &str) {
+    // Part 21 puts one entity per line and the section markers on their own. A reader that splits
+    // the DATA section on newlines is common enough that this is part of being readable, not style.
+    for marker in ["ENDSEC;", "END-ISO-10303-21;", "DATA;", "HEADER;"] {
+        assert!(
+            file.lines().any(|line| line.trim() == marker),
+            "{marker} is not on a line of its own"
+        );
+    }
+    for line in file.lines().filter(|l| l.starts_with('#')) {
+        assert!(line.ends_with(';'), "an entity line does not end with ';': {line}");
+    }
     let data = file.split("DATA;\n").nth(1).expect("DATA section");
     let mut ids = std::collections::BTreeSet::new();
     for record in data.split(";\n").filter(|r| r.trim().starts_with('#')) {

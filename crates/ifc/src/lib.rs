@@ -420,7 +420,12 @@ impl<'m> Writer<'m> {
             m.organization.replace('\'', "''"),
             self.schema.name()
         );
-        format!("{header}{}ENDSEC;\nEND-ISO-10303-21;\n", self.lines.join("\n"))
+        // One entity per line, and ENDSEC on a line of its own: a reader that splits the DATA
+        // section on newlines is common, and a section marker glued to the last entity is the kind
+        // of thing that works in one reader and fails in the next.
+        let body = self.lines.join("\n");
+        let gap = if body.is_empty() { "" } else { "\n" };
+        format!("{header}{body}{gap}ENDSEC;\nEND-ISO-10303-21;\n")
     }
 
     /// `#owner` where the schema has one, `$` where it does not (IFC4 leaves it optional; Lili
