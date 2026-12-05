@@ -1,0 +1,16 @@
+# Written by tools/sync-lili-interop.mjs. Do not edit by hand.
+# `node tools/sync-lili-interop.mjs --check .` verifies this copy.
+# These keys belong to the family, not to this crate: name, tag, commit, archive_sha256, source,
+# vendored, contract_version, tree_sha256. An app records the same eight whichever crate it
+# vendors. tree_sha256 comes from the archive's PROVENANCE, never typed.
+name = "lili-interop"
+version = "0.1.13"
+tag = "v0.1.13"
+commit = "ada59ae038d0f0d983877c286938a2178cb5e32d"
+archive_sha256 = ""
+tree_sha256 = "7b4a108edb83ee7c4bc8796f3374c5004ac338046163e90b0b2c5d4623fa3d0e"
+source = "https://github.com/ibnmolok05-code/lili-interop"
+contract_version = "1.4"
+vendored = "7b4a108edb83ee7c4bc8796f3374c5004ac338046163e90b0b2c5d4623fa3d0e"
+files = "28"
+synced_at = "2026-12-05T01:48:59Z"

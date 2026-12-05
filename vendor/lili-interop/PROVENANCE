@@ -1,0 +1,7 @@
+# Written by tools/release.mjs before the tag, and filled by git archive on the way out.
+# In a checkout commit and tree stay unsubstituted on purpose, so a checkout is never mistaken
+# for an archive. tree_sha256 covers every tracked file except this one.
+commit=ada59ae038d0f0d983877c286938a2178cb5e32d
+tree=af681bef8560559e775dde72981ff525b9f15f46
+tag=v0.1.13
+tree_sha256=7b4a108edb83ee7c4bc8796f3374c5004ac338046163e90b0b2c5d4623fa3d0e

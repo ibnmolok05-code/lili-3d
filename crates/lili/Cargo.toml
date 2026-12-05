@@ -1,0 +1,14 @@
+[package]
+name = "sketcraft-lili"
+description = "Lili3D's thin adapter over lili-interop: argv, exit codes, handoff, .lili project, fonts catalog, LiliKeys license"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lili-interop = { path = "../../vendor/lili-interop" }
+serde = { workspace = true }
+serde_json = { workspace = true }

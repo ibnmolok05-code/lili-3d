@@ -1,0 +1,11 @@
+[package]
+name = "sketcraft-studio"
+description = "Geometry cores of Lili3D's Studio command set (our own equivalents of the Curic Studio workflows): chalkline offsets, stretch, extend, section cuts and make-2D projection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
