@@ -11,7 +11,11 @@ import { join, relative, sep } from 'node:path';
 export const PROVENANCE = 'PROVENANCE';
 export const MANIFEST = 'VENDORED.toml';
 const SKIP_DIRS = new Set(['.git', 'target', 'tools', 'node_modules']);
-const SKIP_FILES = new Set([PROVENANCE, MANIFEST, '.gitignore']);
+// The vendoring manifest is left out under either spelling: this family's tools write VENDORED.toml,
+// other apps write VENDORED.md, and both describe the tree rather than being part of it. A manifest
+// counted as a tree file can never match the archive it was copied from, which is exactly how a
+// copy that is perfectly good reads as tampered with.
+const SKIP_FILES = new Set([PROVENANCE, MANIFEST, 'VENDORED.md', '.gitignore']);
 
 /// Every file of the tree at `dir` that a crate is made of, in the one order both tools hash.
 export function walk(dir, base = dir) {
@@ -33,16 +37,17 @@ export function recipe() {
   const shell = [
     "  shell  cd <crate> && find . -type f -not -path './tools/*' -not -path './target/*' \\",
     "           -not -path './.git/*' -not -name PROVENANCE -not -name .gitignore \\",
-    "           -not -name VENDORED.toml | sed 's|^\\./||' | sed 's|/|\\x01|g' \\",
+    "           -not -name VENDORED.toml -not -name VENDORED.md | sed 's|^\\./||' | sed 's|/|\\x01|g' \\",
     "           | LC_ALL=C sort | sed 's|\\x01|/|g' \\",
     "           | while IFS= read -r p; do printf '%s %s\\n' \"$p\" \"$(sha256sum \"$p\" | cut -d' ' -f1)\"; done \\",
     "           | head -c -1 | sha256sum",
     "         (sorting with '/' as byte 0x01 is what makes a flat sort agree with the walk order.)",
   ].join('\n');
   return `tree_sha256 recipe (tools/tree.mjs is the implementation):
-  files  every file under the crate root, except PROVENANCE, .gitignore, VENDORED.toml, and
-         anything under .git/, target/, tools/ or node_modules/. Paths are relative to the crate
-         root, '/'-separated, with no leading './'.
+  files  every file under the crate root, except PROVENANCE, .gitignore, the vendoring manifest
+         (VENDORED.toml or VENDORED.md, whichever the vendoring tool writes), and anything under
+         .git/, target/, tools/ or node_modules/. Paths are relative to the crate root,
+         '/'-separated, with no leading './'.
   order  the tree walked one directory at a time, entry names sorted per directory (byte order),
          descending depth-first. That is NOT a flat sort of the paths: 'tests/oracle.rs' comes
          after 'tests/oracle/gen.py', because the directory is entered first. A flat sort of the
