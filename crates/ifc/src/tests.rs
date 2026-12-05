@@ -164,3 +164,30 @@ fn iso_time_is_civil() {
     assert_eq!(iso_time(0), "1970-01-01T00:00:00");
     assert_eq!(iso_time(1_750_000_000), "2025-06-15T15:06:40");
 }
+
+#[test]
+fn a_mesh_with_a_bad_number_never_reaches_the_file() {
+    // A broken import puts NaN in a vertex. STEP has no spelling for it, so writing it produces a
+    // file that a reader either refuses or reads as garbage. Nothing non-finite may get out.
+    let mut m = sample_model();
+    m.elements[0].mesh.points[3] = [f64::NAN, 0.0, 0.0];
+    let file = write(&m, Schema::Ifc4);
+    let lower = file.to_lowercase();
+    assert!(!lower.contains("nan"), "a NaN coordinate was written into the IFC");
+    assert!(!lower.contains("inf"), "an infinity was written into the IFC");
+    check_step_integrity(&file);
+}
+
+#[test]
+fn a_face_naming_a_vertex_it_does_not_have_is_dropped() {
+    let mut m = sample_model();
+    let bad = m.elements[0].mesh.points.len() + 5;
+    m.elements[0].mesh.faces[0][1] = bad;
+    let file = write(&m, Schema::Ifc4);
+    check_step_integrity(&file);
+    let indices = file
+        .lines()
+        .find(|l| l.contains("IFCTRIANGULATEDFACESET"))
+        .expect("a face set is still written");
+    assert!(!indices.contains(&format!(",{bad},")) && !indices.contains(&format!("({bad},")), "an out-of-range index survived: {indices}");
+}
