@@ -33,6 +33,10 @@ pub struct Settings {
     pub create_thickness: bool,
     /// TAB during the operation: swap which direction cuts and which joins.
     pub reverse: bool,
+    /// The boundary came from Select Hole rather than Select Border. The tool inverts the
+    /// push/pull meaning here: pushing joins and pulling cuts, because the boundary already
+    /// describes the opening rather than the material around it.
+    pub hole: bool,
 }
 
 /// The volume a trowel sweeps: the boundary, and the same boundary moved along the normal.
@@ -116,7 +120,8 @@ pub fn trowel(plane: Plane, boundary: &[P3], distance: f64, settings: Settings) 
         top: boundary.iter().map(|&p| add(p, offset)).collect(),
     };
     let pushing = distance < 0.0;
-    let cutting = pushing != settings.reverse;
+    // Select Hole turns the mechanics round: a push there fills the opening, a pull takes it away.
+    let cutting = (pushing != settings.reverse) != settings.hole;
     let action = if settings.create_thickness {
         // Create Thickness wins over Create New Object: the tool toggles one off when the other
         // goes on, and the volume stays in the hole it cut.
@@ -207,6 +212,17 @@ mod tests {
         let inwards = trowel(face(), &square(), -50.0, Settings::default()).unwrap();
         assert_eq!(inwards.action, Action::Cut);
         assert_eq!(inwards.solid.top[0], [0.0, 0.0, -50.0]);
+    }
+
+    #[test]
+    fn a_hole_boundary_inverts_push_and_pull() {
+        let hole = Settings { hole: true, ..Settings::default() };
+        // Pushing into a hole joins the material; pulling away from it cuts.
+        assert_eq!(trowel(face(), &square(), -50.0, hole).unwrap().action, Action::Union);
+        assert_eq!(trowel(face(), &square(), 50.0, hole).unwrap().action, Action::Cut);
+        // TAB still reverses on top of that.
+        let hole_reversed = Settings { reverse: true, ..hole };
+        assert_eq!(trowel(face(), &square(), -50.0, hole_reversed).unwrap().action, Action::Cut);
     }
 
     #[test]
