@@ -11,14 +11,27 @@ echo ============================================
 rem --- 1) Rust و cargo ---
 where cargo >nul 2>nul
 if errorlevel 1 goto :no_cargo
-for /f "delims=" %%v in ('cargo version') do echo [1/4] %%v موجود
+for /f "delims=" %%v in ('cargo version') do echo [1/5] %%v موجود
 
 rem --- 2) فحص الملفات ---
-echo [2/4] فحص الملفات...
+echo [2/5] فحص الملفات...
 if not exist Cargo.toml goto :no_project
 
+rem --- 3) ملفات الوسائط (assets) ---
+echo [3/5] التحقق من ملفات الوسائط...
+where node >nul 2>nul
+if errorlevel 1 goto :no_node
+call node tools\assets.mjs
+if errorlevel 1 goto :fail_assets
+echo [3/5] الوسائط سليمة.
+goto :assets_ok
+:no_node
+echo [3/5] Node مش متسطّب، فتخطّينا التحقق من الوسائط.
+echo       لو البناء قال إن ملف وسائط ناقص، نزّل Node من https://nodejs.org وشغّل الملف تاني.
+:assets_ok
+
 rem --- 3) بناء النسخة النهائية ---
-echo [3/4] بناء Lili3D (cargo build --release)...
+echo [4/5] بناء Lili3D (cargo build --release)...
 set "LOGFILE=%TEMP%\lili3d-build.log"
 call cargo build --release -p sketcraft > "%LOGFILE%" 2>&1
 set "BUILD_RC=%ERRORLEVEL%"
@@ -27,20 +40,23 @@ if "%BUILD_RC%"=="0" goto :built
 
 rem ذاكرة غير كافية: rustc بيقع على الأجهزة الصغيرة. جرّب مرة واحدة بذاكرة أقل.
 findstr /i /c:"out of memory" /c:"signal: 9" /c:"memory allocation" /c:"Killed" "%LOGFILE%" >nul
-if errorlevel 1 goto :fail_build
+if errorlevel 1 goto :fail_assets
+echo [فشل] ملفات الوسائط ناقصة أو مغيّرة. شوف السطور اللي فوق: كل ملف ناقص أو مختلف مذكور باسمه.
+goto :stop
+:fail_build
 echo.
-echo [3/4] الذاكرة مش كافية، إعادة المحاولة بملف تعريف موفّر للذاكرة...
+echo [4/5] الذاكرة مش كافية، إعادة المحاولة بملف تعريف موفّر للذاكرة...
 set CARGO_INCREMENTAL=0
 set CARGO_PROFILE_RELEASE_DEBUG=0
 call cargo build --release -p sketcraft --config profile.release.package.cadmpeg-ir.opt-level=0
 if errorlevel 1 goto :fail_build
-echo [3/4] تم البناء بمسار الذاكرة المنخفضة.
+echo [4/5] تم البناء بمسار الذاكرة المنخفضة.
 
 :built
 if not exist "target\release\sketcraft.exe" goto :no_output
 
 rem --- 4) SHA256 ---
-echo [4/4] تمام. الملف: target\release\sketcraft.exe
+echo [5/5] تمام. الملف: target\release\sketcraft.exe
 echo.
 echo SHA256:
 certutil -hashfile "target\release\sketcraft.exe" SHA256 | findstr /v /i "hash certutil"

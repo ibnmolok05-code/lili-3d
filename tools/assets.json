@@ -1,0 +1,4316 @@
+{
+ "bundle": {
+  "url": "",
+  "sha256": ""
+ },
+ "include": [
+  "assets"
+ ],
+ "files": [
+  {
+   "path": "assets/AGENTS.md",
+   "bytes": 1501,
+   "sha256": "c763074ca7f938f9397e92a71419dc6105b6a95030d23054c80c53109c12d84f"
+  },
+  {
+   "path": "assets/appearances/library.rs",
+   "bytes": 1013,
+   "sha256": "3f45cdf0fe5f9aff2a4ff61cfea6d64a9bbac606b279a6307f179cef92be3d11"
+  },
+  {
+   "path": "assets/appearances/opaque_finishes.rs",
+   "bytes": 662,
+   "sha256": "4d702e5aa3604565689d1cf48605a9c454e645f1804c9825be5333d046b5c15b"
+  },
+  {
+   "path": "assets/appearances/starter_pack.rs",
+   "bytes": 10329,
+   "sha256": "90290ca329b3afd3001498f0cf75c72ac9a651c9331c215a90ff811d672d8d32"
+  },
+  {
+   "path": "assets/archive/icons/macos-v1/source/icon.vectorcraft",
+   "bytes": 80296,
+   "sha256": "f948eb6d6c22f5053b7bcbe91d2c7bcc372a654d02523e8c0374fcf91c3e8d40"
+  },
+  {
+   "path": "assets/branding/README.md",
+   "bytes": 1360,
+   "sha256": "d35ca7ee39e0c651ed88ff468a7551862b249593239a36585667d151798b40ca"
+  },
+  {
+   "path": "assets/branding/apple-touch-icon.png",
+   "bytes": 6701,
+   "sha256": "f7768bf5eedb5a42d58187c957f98064befb80c24f667c70973d2062746e3363"
+  },
+  {
+   "path": "assets/branding/favicon.ico",
+   "bytes": 372526,
+   "sha256": "921177be201620c7dca942f9143432ee2f500c73c33256e029f182abcfd3ebca"
+  },
+  {
+   "path": "assets/branding/icon-1024.png",
+   "bytes": 77926,
+   "sha256": "8277a35e38cd36bb9a9ea6559ee5889fb860f82d78b3e9469857016a1fa75612"
+  },
+  {
+   "path": "assets/branding/icon-16.png",
+   "bytes": 667,
+   "sha256": "ac4b856035554a00c9c4cdac166c55ae726b06fd0edc679448d9453d51710f4f"
+  },
+  {
+   "path": "assets/branding/icon-180.png",
+   "bytes": 16599,
+   "sha256": "074a6aeb2075ee7d440d138a17983a1c9ed226d5bd56238cfe95dc72cbf0a49c"
+  },
+  {
+   "path": "assets/branding/icon-192.png",
+   "bytes": 10990,
+   "sha256": "518a8c6f844698d4358bc33487762676569c48d694d8c8af37f9691c419490f4"
+  },
+  {
+   "path": "assets/branding/icon-256.png",
+   "bytes": 25546,
+   "sha256": "e406fd55a741e3f143e7eb2835987b07774be5dd78162c089c1c476e5bde2000"
+  },
+  {
+   "path": "assets/branding/icon-32.png",
+   "bytes": 1589,
+   "sha256": "f8eebab9f660adf1fca5e4c3da6d77105f7a6efe91c45ff70e065234c4882c74"
+  },
+  {
+   "path": "assets/branding/icon-48.png",
+   "bytes": 2834,
+   "sha256": "1c92ba7dec21a46364fbd07d7a31d6e6d69d84c498b9cdec58c488953880d46b"
+  },
+  {
+   "path": "assets/branding/icon-512.png",
+   "bytes": 60043,
+   "sha256": "e9c30a0422482c07c347123ac8304f8f81de3c99d761403c1e6416dac8073ed8"
+  },
+  {
+   "path": "assets/branding/icon-maskable-512.png",
+   "bytes": 17408,
+   "sha256": "4fe362b7fdc11e4c35a4291e49a37f647fd46e71d5cabc2ed76abe2d363dff9f"
+  },
+  {
+   "path": "assets/branding/ketchup.icns",
+   "bytes": 66618,
+   "sha256": "9f7eb0d2b5dc40c373b38b6c4a6f2345678b15b83a231d7548227f4bb658179f"
+  },
+  {
+   "path": "assets/branding/logo.svg",
+   "bytes": 2516,
+   "sha256": "d3b9b91e61291f4f5a1555afc310ee79458868c6011e7fdd421cb7cb1014bf6e"
+  },
+  {
+   "path": "assets/branding/mark.svg",
+   "bytes": 2396,
+   "sha256": "d6628638b3ae01f3e00a785d9f6924b05a0092fc3aa4ce0d58ea23014c99627b"
+  },
+  {
+   "path": "assets/branding/site.webmanifest",
+   "bytes": 592,
+   "sha256": "7e81eee127e09e0063975f2ded90a66cb836fabb8a5219f87153ea59eb649817"
+  },
+  {
+   "path": "assets/examples/Canopy.ketchup",
+   "bytes": 188173,
+   "sha256": "36351d2168abecea4a9c72b6cc24033f2e125cf82c8b6c15e73120382546c318"
+  },
+  {
+   "path": "assets/examples/Example.ketchup",
+   "bytes": 227065,
+   "sha256": "8811bdfd18d80a2dc4964cafa7d5bb0d4faa88ce46f2ea3798e72618aeb482b2"
+  },
+  {
+   "path": "assets/examples/canopy.obj",
+   "bytes": 27583,
+   "sha256": "135170573224a068dc965f0339097208c00594ba60199c56c353b3e34b9bbfdc"
+  },
+  {
+   "path": "assets/fonts/biz-udp-gothic/BIZUDPGothic-Regular.ttf",
+   "bytes": 4669688,
+   "sha256": "258d7156c165f2ff774b6efee637c22c3b950de0d8a10e501137061bc8085d01"
+  },
+  {
+   "path": "assets/fonts/biz-udp-gothic/OFL.txt",
+   "bytes": 4408,
+   "sha256": "e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc"
+  },
+  {
+   "path": "assets/fonts/craft-ui-sc/CraftUI-SC.otf",
+   "bytes": 340604,
+   "sha256": "ab147a715a3f596f2dcde6e363ae7552cc6aa38d2b38ac521b876fddbbe787f5"
+  },
+  {
+   "path": "assets/fonts/craft-ui-sc/OFL.txt",
+   "bytes": 4556,
+   "sha256": "b3690a648e00715c67457ba8a59e93669c1c9aec62390d99bb1f13fb70b5f6c7"
+  },
+  {
+   "path": "assets/fonts/craft-ui-tc/CraftUI-TC.otf",
+   "bytes": 381176,
+   "sha256": "6e0482aa78df0154db060742fd9ab0e0b09a6a2e1e6a708f6bbfa4e0fc50dd5c"
+  },
+  {
+   "path": "assets/fonts/craft-ui-tc/OFL.txt",
+   "bytes": 4559,
+   "sha256": "e1768bdbaad6c54fb76bbce4e463754ce99ddbc427814ecff59994470a1809dc"
+  },
+  {
+   "path": "assets/fonts/ibm-plex-mono/IBMPlexMono-Regular.ttf",
+   "bytes": 135580,
+   "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+  },
+  {
+   "path": "assets/fonts/ibm-plex-mono/OFL.txt",
+   "bytes": 4456,
+   "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+  },
+  {
+   "path": "assets/fonts/ibm-plex-sans/IBMPlexSans-Variable.ttf",
+   "bytes": 537244,
+   "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+  },
+  {
+   "path": "assets/fonts/ibm-plex-sans/OFL.txt",
+   "bytes": 4456,
+   "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/128x128/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 10344,
+   "sha256": "012f2619efaf7b30d0d272ce9696970a0d3da196d8b0259cd1acd379be7e5ebf"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/16x16/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 667,
+   "sha256": "ac4b856035554a00c9c4cdac166c55ae726b06fd0edc679448d9453d51710f4f"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/24x24/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 1108,
+   "sha256": "b5c814dec685e2709513517ee37efd13701db4998d9c8efb77aa0acaf3da46cb"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/256x256/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 25546,
+   "sha256": "e406fd55a741e3f143e7eb2835987b07774be5dd78162c089c1c476e5bde2000"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/32x32/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 1589,
+   "sha256": "f8eebab9f660adf1fca5e4c3da6d77105f7a6efe91c45ff70e065234c4882c74"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/48x48/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 2834,
+   "sha256": "1c92ba7dec21a46364fbd07d7a31d6e6d69d84c498b9cdec58c488953880d46b"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/512x512/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 60043,
+   "sha256": "e9c30a0422482c07c347123ac8304f8f81de3c99d761403c1e6416dac8073ed8"
+  },
+  {
+   "path": "assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.sketcraft.png",
+   "bytes": 4112,
+   "sha256": "c3220eaf4c91484cc75d982347b4b17d3ac14e5b3921ca7ec2d4913b8ceedef9"
+  },
+  {
+   "path": "assets/icons/app/macos/exports/Assets.car",
+   "bytes": 1983496,
+   "sha256": "a6572fefb8254c361c11d1cb24a1bd363b76d4788cbaffd618984b3e538bcd3f"
+  },
+  {
+   "path": "assets/icons/app/macos/exports/icon.icns",
+   "bytes": 66618,
+   "sha256": "9f7eb0d2b5dc40c373b38b6c4a6f2345678b15b83a231d7548227f4bb658179f"
+  },
+  {
+   "path": "assets/icons/app/macos/source/SketCraft.icon/Assets/02-grid-dark.svg",
+   "bytes": 2212,
+   "sha256": "613f59b579aaf43db032aa864863c9de3db8cbe09ba63ddab9cb0ba7dd5c2d20"
+  },
+  {
+   "path": "assets/icons/app/macos/source/SketCraft.icon/Assets/02-grid.svg",
+   "bytes": 2147,
+   "sha256": "bc74af654cc673d0d4523f555f8597a76023d9d83104863d247f547141d817df"
+  },
+  {
+   "path": "assets/icons/app/macos/source/SketCraft.icon/Assets/03-solid-blue-cutout.svg",
+   "bytes": 2448,
+   "sha256": "f505bd126629f7c22c269b3a43e4ea07ebd4106e9ad69b8515f9b34e760a06c7"
+  },
+  {
+   "path": "assets/icons/app/macos/source/SketCraft.icon/icon.json",
+   "bytes": 2297,
+   "sha256": "25857fe159d13f44173697dea783e7dd1303e05a936ffead05e9f1be12ecc517"
+  },
+  {
+   "path": "assets/icons/app/shared/source/app_icon.rs",
+   "bytes": 6934,
+   "sha256": "44d20ede4ab1dffe9a149dfadaf63f6c728a2ae39259ff6de403004a8246a0dc"
+  },
+  {
+   "path": "assets/icons/app/shared/source/windows_ico.rs",
+   "bytes": 1936,
+   "sha256": "01fc279d78da2918fb31702250a0fb7f5d3901dde8921bc822e3b18db5997abe"
+  },
+  {
+   "path": "assets/icons/app/windows/exports/sketcraft-executable.ico",
+   "bytes": 372526,
+   "sha256": "921177be201620c7dca942f9143432ee2f500c73c33256e029f182abcfd3ebca"
+  },
+  {
+   "path": "assets/icons/app/windows/exports/sketcraft.ico",
+   "bytes": 49453,
+   "sha256": "4a05aad294f94ebdfc542cf52ec1a9146707f278a061bc421c5e767de68dd91e"
+  },
+  {
+   "path": "assets/icons/ui/AGENTS.md",
+   "bytes": 2583,
+   "sha256": "5d84a4166929445745ff6e66b34ebe4c89effaf53933b163bbf6d639c7054bc2"
+  },
+  {
+   "path": "assets/icons/ui/README.md",
+   "bytes": 7883,
+   "sha256": "1994a1e26fa86fd85cba5d60e24e12f432f08e587647134e9fa1f1484c7472fa"
+  },
+  {
+   "path": "assets/icons/ui/RENDER_DRAFTS.md",
+   "bytes": 6485,
+   "sha256": "e53f0cc42a539fb9238d206943b51f07dc06d137307378f1d32e45c6b5ca7dce"
+  },
+  {
+   "path": "assets/icons/ui/STYLE_GUIDE.md",
+   "bytes": 14121,
+   "sha256": "3282ae24eb3726c9d1ff0ee6aeb7e69d66cef39fc1a62ccb362c42e195b9eb13"
+  },
+  {
+   "path": "assets/icons/ui/design/aliases.toml",
+   "bytes": 2910,
+   "sha256": "a8444822023d22c0b34a7af1872c758bb71393aa456409569302d07503ca9d3f"
+  },
+  {
+   "path": "assets/icons/ui/design/palette.toml",
+   "bytes": 7023,
+   "sha256": "2faa057351c9244e1fe5761e8cd8f4b751aa828d27291e04e3c3d23c01c267e2"
+  },
+  {
+   "path": "assets/icons/ui/design/references.toml",
+   "bytes": 1423,
+   "sha256": "a7694f32e6de21d326c526267530163149af9f43de54e445ad71a7d12ecafc83"
+  },
+  {
+   "path": "assets/icons/ui/design/requested_icons.txt",
+   "bytes": 5584,
+   "sha256": "72f4993687d6538bd74ef978f4d609c46b027753257857f5d0c88fae51dc48da"
+  },
+  {
+   "path": "assets/icons/ui/design/review.json",
+   "bytes": 30900,
+   "sha256": "75ac306493b28e3fe9eead482e84aa81b084b4bb0593f7a98a4c0f0abeb03139"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/agent_link.svg",
+   "bytes": 558,
+   "sha256": "f47efca73025ffe258a2236617d91bcb2f409fac64c80026bdca1735bd0eebe4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/ambient_occlusion.svg",
+   "bytes": 758,
+   "sha256": "a405ccb506baa1d0ded7d718446e59b6ea161423febcaac1a844a050cd5dd746"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/assistant.svg",
+   "bytes": 792,
+   "sha256": "980e62b8dc1209b2adb9c6e662842d292667188cd6963a05a1e209a1aa1fc6fa"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/bug_report.svg",
+   "bytes": 939,
+   "sha256": "8e00d9dec7c83883cb94cc0f48971afb5472d468122c264550361a90ee4ff0d8"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/chevron.svg",
+   "bytes": 224,
+   "sha256": "1029f12ac4a593322439895eabb69da96a190eca605824e0be2737f46f9bd585"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/chevron_right.svg",
+   "bytes": 230,
+   "sha256": "c4c42732069d38f36ee689738dd0d1c0adc0517eb72118a4b0298d172aa445f5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/close.svg",
+   "bytes": 228,
+   "sha256": "3d5e923a71c92d85c8653f99add07ccef64a0dbe14762225e630c07726134a5f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/disclosure_closed.svg",
+   "bytes": 243,
+   "sha256": "51036a0c13f7f37d3311e85138ddc69487b114614448a390985cf45ac59e7fcf"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/disclosure_open.svg",
+   "bytes": 241,
+   "sha256": "58e4bd8d03d01143b635222bce82352b960610749c3f792778bcdb0c2ea8ecd1"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/display.svg",
+   "bytes": 448,
+   "sha256": "c3b2348ad1d7fe25e6c8d280ee803b92a89dba142c9f9a7834c44af4cd3da7f9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/export_tray.svg",
+   "bytes": 266,
+   "sha256": "9d35f9d600b21e7b6329c72cbd03a36e424c76e97fc187e2a1aab2f50a7dbb5b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/eye.svg",
+   "bytes": 317,
+   "sha256": "6c51315e2a701c1c796c23806302f948cc7c53c15fc85e6df9bf7d9706e0ec52"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/fit.svg",
+   "bytes": 406,
+   "sha256": "f080e1d2d05c3e2b1eb22e988e8591da89c5e36a2e825288e1ead89f66374ab5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/folder.svg",
+   "bytes": 246,
+   "sha256": "9081ff02322559c4acdc64ebaadccdaf3a4a3198a2c1037a499c684d1e03284d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/grid.svg",
+   "bytes": 407,
+   "sha256": "559f3b2588cd9248844c82f7ae51eec1a1cfe19b1169e8baa12e1f3d9ad5437f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/ground_shadow.svg",
+   "bytes": 433,
+   "sha256": "c899d131e6a3caaa1877e0afc5dc7f8fed570aecc3ce58621c7aa534171ceb9c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/help.svg",
+   "bytes": 567,
+   "sha256": "d3a14fb073e6962ac4934abd1228b699a67c56b4f126773be34e797a92927a87"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/home.svg",
+   "bytes": 666,
+   "sha256": "fa89dd3b94814eddcf6e7c13e47d808cd98438cded0494f428aa9af5c98932d4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/import_tray.svg",
+   "bytes": 266,
+   "sha256": "bbcae85dc8cbb9374c0f2cc01cbb56f47f34b6746142f0d06fcca5d0a7e34f4f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/lookat.svg",
+   "bytes": 1083,
+   "sha256": "3c348632fc8997e2a9f80f911e076d6440861649fd0c16640ed3ef983deaa390"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/moon.svg",
+   "bytes": 363,
+   "sha256": "fef3cbbe7777b6d54dd1481ba5e593803724dbb9cbda6bed2d03044c47770c94"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/nav_settings.svg",
+   "bytes": 1290,
+   "sha256": "5ac5d97e4856d44c961e766372ed4d6f4e9bebc8b65cf20bdb8887da7d44e2db"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/orbit.svg",
+   "bytes": 443,
+   "sha256": "b050e209c56254c5b9d938619adc7b5ad9fc616a9edab2e40c0b4ee7926337c9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/pan.svg",
+   "bytes": 355,
+   "sha256": "339dc07b04c1113988f9c919b4b568a343493b397e86be5bedc115c5f7aff207"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/perspective.svg",
+   "bytes": 384,
+   "sha256": "bf65c84563b64a94b5427e9a1a943234ee7253caf107890983d22cdf6a0a5f1c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/plus.svg",
+   "bytes": 227,
+   "sha256": "1e51e0e5e6bf2365cc1d69b5480a32ffdbf9190beff4a810d657c98578a25aeb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_appearance.svg",
+   "bytes": 520,
+   "sha256": "032cdb37850989fa5f4115f08f9dac9707ab093cedd67b8f0c2d5da63100b96f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_assistant.svg",
+   "bytes": 479,
+   "sha256": "feb38e9fbe8d229d29d162fb361a7313579f0c88fb1c9c9028b65f02692fb6c6"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_design.svg",
+   "bytes": 427,
+   "sha256": "e81a494e1fa030d06f51dd264c84850f53524d344b862a4155e2881c055234dc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_general.svg",
+   "bytes": 640,
+   "sha256": "5ee57b6617b2df5739e8ab4e854cca445fc815ec68350b9f2d09586f9eacb4de"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_graphics.svg",
+   "bytes": 323,
+   "sha256": "7296ed0fca49181401223f9d9e2456781108bed5f2f47501f7e81da8c3d43f67"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_layout.svg",
+   "bytes": 436,
+   "sha256": "f2147e4f7bd4c39a74befaa22c529b9b082e0122c9ccdcb148ecba2723f14860"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_navigation.svg",
+   "bytes": 530,
+   "sha256": "245ee8edfc87031c5b1b88b987500cf4d41929729b6ed63f1acfe2478a24f556"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_plugins.svg",
+   "bytes": 279,
+   "sha256": "e530c5ce5f5bde8bf752617071c1d66999a66ff6730f640cc27b9e7ae52c8ae5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_shortcuts.svg",
+   "bytes": 639,
+   "sha256": "78230ab7991c005dd78f66d0a3aa593d096d1467d175efb8322373fc4f471399"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_sketch.svg",
+   "bytes": 545,
+   "sha256": "9974732368b76fc82e7d3e3e7d617478f0bebeb5420c1740a418964ca4af5900"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/prefs_tools.svg",
+   "bytes": 360,
+   "sha256": "48e2cd2af91d7ab1e3eaf37114f7ef8ab873c037054a923f1e3e906e2d0c191b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/redo.svg",
+   "bytes": 270,
+   "sha256": "fdfefad477bbface3f0b9b206d11af68b6dd5cd3ed6a3124e207d491fb8e5c5d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/save.svg",
+   "bytes": 764,
+   "sha256": "f34baf170d4549cbc26ceb64a319fdde627eb84e5d9dda182c556e090e9911b7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_bodies.svg",
+   "bytes": 254,
+   "sha256": "19d682af6e8d2d5bb5cc6bab9e877d11bd61aab02b304f536674ef6c390b3a84"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_components.svg",
+   "bytes": 621,
+   "sha256": "db5b3aa20bb33a79776151609e5f80046e067db9b47b94ee28887ff81c842825"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_faces_edges.svg",
+   "bytes": 554,
+   "sha256": "5da716814262cb56b79ac754f956bebd5d01fb84b9ebc9d619b82e7b4d8bf520"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_features.svg",
+   "bytes": 632,
+   "sha256": "fdf6d1019f4ebb11bed6eb717c25c785182b97de7eb42806ada9d9df39f63099"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_parts.svg",
+   "bytes": 585,
+   "sha256": "fd62226c00a03e81dd056d8f89e00019a184d12efa2fb63b91b1f0584e6128e0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/select_sketch.svg",
+   "bytes": 563,
+   "sha256": "68c2f29e2098d599c6d7893fc64ae581e73bd67b7fdc7bf40a582e5a5e046a79"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/send.svg",
+   "bytes": 243,
+   "sha256": "31663dc5ff2012c967b81e2597dbc8f03de66def480586964a557f3f7a8756c5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings.svg",
+   "bytes": 1278,
+   "sha256": "edb6b20b6cd33ce0ce8be0d949344def4bd7e6364c4bfe199db20d84d821159e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_keyboard.svg",
+   "bytes": 607,
+   "sha256": "2876a8a2a2de25bc1ab284400218c59f4c2b025b0ec5fe07f3cccd7047d45c3b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_monitor.svg",
+   "bytes": 334,
+   "sha256": "4092ce80027af8e4f774f877f133f56325b457fd788f5216ad7496e2ab7cd17a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_mouse.svg",
+   "bytes": 299,
+   "sha256": "e7b90609d3b4fa386a273c06f64679019b1e91f66a7e3d40e0734f925d9ad992"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_palette.svg",
+   "bytes": 522,
+   "sha256": "e60b5a2e70c226af9f2faf43b469dc7e71da8636ad905d62a5c9ff79492061c4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_plug.svg",
+   "bytes": 285,
+   "sha256": "69fbe077802e9516a75ab6ccadd93bb05970fbfea14bca535c55a1ac78dcba45"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/settings_profile.svg",
+   "bytes": 413,
+   "sha256": "c32c8b53a8ae80e2676ef82f1b11f835e3c6ef6359deab4d3c4b8cbbbe76feb7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/shield.svg",
+   "bytes": 278,
+   "sha256": "14d8475cacd6dacbbb7d84a9558767f93d22a88a6f3fad1aec1ee9c438320ba9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/spin.svg",
+   "bytes": 3229,
+   "sha256": "7b61b9b594717a8e8284248ed58ef7bd602c089ca725fe5c21b70b551522d76c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/status_pin.svg",
+   "bytes": 429,
+   "sha256": "508f3844ea7289faf4ab87dcb02f8b660c3eada005e005296342e4bc0fcddb25"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/stop.svg",
+   "bytes": 229,
+   "sha256": "e49c741e237bb8658b65e3efd6e8aef5ec66339fe7ea7810288cae6887f166f6"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/style.svg",
+   "bytes": 388,
+   "sha256": "f5028a52673f8a2928bf53b9fe157964acd653647623feab13efef1a9bd272e4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/style_hidden_edges.svg",
+   "bytes": 619,
+   "sha256": "997260f492fb0bd1892c77d0e4be4ebdd3f1fead11d747b36b0f49c7cc221691"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/style_shaded.svg",
+   "bytes": 583,
+   "sha256": "3755279915b7008749566e11846890706ffb301560fdf370670d7f7711d7dadc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/style_translucent.svg",
+   "bytes": 1040,
+   "sha256": "52ac9ab03040a60699b8b74b86e6b1ae82e08e1f3b81442445a168738091c400"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/style_wireframe.svg",
+   "bytes": 433,
+   "sha256": "931d3bbc1350309fb9972db51afbc3964a475a0e0c74e19f68dd1f23ff92deeb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/suppress.svg",
+   "bytes": 817,
+   "sha256": "94bb626995de80f86994e753a78056d383e47a3fcb343575a095a5cce25c7591"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/undo.svg",
+   "bytes": 270,
+   "sha256": "0442ddbe7d06fa952f3ce06f6248ede5ec3f158a12fbe981784ac01ff2ce568a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/flat/zoom.svg",
+   "bytes": 356,
+   "sha256": "6347397cf2502f370cf027afde21cf4de56fe38dc89b1ee4ab59bc08d9c27fec"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/accessibility.svg",
+   "bytes": 1893,
+   "sha256": "877e6665c150799f2e6e47d1bd5b303d84f99ff73aaff54e71e4dea09c39b51a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/activate.svg",
+   "bytes": 450,
+   "sha256": "a9adc68e1bb07f8e490d19810630226854b6d9ce86cc2e78de725e9b932f4d8d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/agent_chat.svg",
+   "bytes": 489,
+   "sha256": "a10df682617609001fb05176c78449ac03ec5d7527f4190b8a1c9ea952f33b71"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/align.svg",
+   "bytes": 925,
+   "sha256": "a283e5124a87391b0454811d673b2c0605191945a44a6c152e787d95fe465f26"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/appearance.svg",
+   "bytes": 486,
+   "sha256": "b56b9c86988ed0919fe942fd4003f71f92978fe6ca040a8b8d5635387d8a85b3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/arc3.svg",
+   "bytes": 539,
+   "sha256": "a4d3d8d616cbe48f22fa23ad64923e519d5a2bd82462e80251a38b5f428757c7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/arc_center.svg",
+   "bytes": 827,
+   "sha256": "f9a7cc2d352c2db68b98fa658b17ca7fc69b416bbe717a5870316be6ac8a7c0b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/arc_slot.svg",
+   "bytes": 641,
+   "sha256": "0480890237ca117311b9211b2b939acb81968f281a767d63d9a2b2932ac8e7d6"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/arc_slot_center.svg",
+   "bytes": 918,
+   "sha256": "a5325b6892711531869383466ec0a0c3be388aff446a8c64a7b1a6337a0cc6ae"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/arc_tangent.svg",
+   "bytes": 558,
+   "sha256": "59833a7fa0b55df5faf0310e38d64ad291c93540a672bb0bcca2d88b2aa6381b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/as_built.svg",
+   "bytes": 2012,
+   "sha256": "c5d25be08969d4de4238a481a22bfbc5570583f97763481ad7bbc90360b309cf"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/auto_constrain.svg",
+   "bytes": 465,
+   "sha256": "69e342c34535c755c90980cfc83efd377f26b171428a4ed5815e795c8988cb79"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis.svg",
+   "bytes": 494,
+   "sha256": "03242c99fe81674140b9fccb9545fcdad2262a622c83c40c14508c45d0f97719"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis_edge.svg",
+   "bytes": 1002,
+   "sha256": "3e4bfd7a508fa9f87ea0de4f418ae4c79f1fbdf4e061d1a35c93f4a265805cf7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis_normal_to_face.svg",
+   "bytes": 1047,
+   "sha256": "729f18650c47e23a049752c66b373b06d32755a07103ce77a718ec0f048a27c0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis_through_cylinder.svg",
+   "bytes": 1063,
+   "sha256": "13f64dbe9b0a362fca2a794eaa7d82650a67fd7ef5d7c4e691086748a548a24a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis_two_planes.svg",
+   "bytes": 822,
+   "sha256": "ee23eae6f4097975e716b7a9939bc9262e553270576d91349ffee6e612b9f6e3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/axis_two_points.svg",
+   "bytes": 621,
+   "sha256": "2d16fc0e56b2f8268eba9b7862b0320fa935392e17716672fb3098d094d43c28"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/bendtable.svg",
+   "bytes": 1272,
+   "sha256": "3c7772cf1edd4b3f57ec6bc3464aafbb68d9b9286542806a1534c5b580a04b8a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/blend.svg",
+   "bytes": 570,
+   "sha256": "2fe3d1698528c3adb2d8e00384825a5aaa38961beb5caadfa78af720d9e6c3e2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/blend_surface.svg",
+   "bytes": 1226,
+   "sha256": "c87469c3405260d136850e3c00898c9f4737ef77e63c5cfd31df0ed99319765c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/body.svg",
+   "bytes": 764,
+   "sha256": "e5b793f7250130116f9b8c112d0ab72085aa0181bad178ab29542e568fce188f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/boss.svg",
+   "bytes": 1267,
+   "sha256": "38bc64549478298a161fd6de6631206c2013b5008b155a049210864823d10557"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/boundary.svg",
+   "bytes": 2758,
+   "sha256": "f47208a70f86741f8817f85e70987c0e4b4b513585b6ac8449ce7762a5f7680f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/boundary_fill.svg",
+   "bytes": 1407,
+   "sha256": "2f047b99bf34657ecbf68d17bee05ba83c4066ff99f4a5dac032acfa37737c7d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/bounding_solid.svg",
+   "bytes": 1493,
+   "sha256": "0460941b93d7416b79c746e1b973898684e92d42353fe650882bec3ebdc954b7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/box.svg",
+   "bytes": 706,
+   "sha256": "0010501a4ceda2601b6077d70ac53ec2060c313d1fdf889fff87fa495fa6fffa"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/break.svg",
+   "bytes": 457,
+   "sha256": "fdb24f42c217449e15c42fe8865e6f6dcc78dfb0c38a29bbb5c4f6de89d0b2e7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_coincident.svg",
+   "bytes": 551,
+   "sha256": "c9d70e6540133dc50632bbd7fef40574f01be853db77159689dab03cddecc057"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_collinear.svg",
+   "bytes": 357,
+   "sha256": "ad3cc6a11f99fe825dcbf07d0ecc9a6e25965fb53e734a340b338c2519ee8bb8"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_concentric.svg",
+   "bytes": 428,
+   "sha256": "f7bf4d1afdda524aeea891d99db140e6b43ac14342c4ac8ca1ebf1c7ee59299a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_equal.svg",
+   "bytes": 353,
+   "sha256": "f67231808dbb7719d6b3c9f212afff9945e745cb19452702c06714f14ebb8aa2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_fix.svg",
+   "bytes": 522,
+   "sha256": "b1c8e1fa23574e7ee9832ccb2af3f1f174c74c21ba06a509379b62fd30b27dbc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_hv.svg",
+   "bytes": 363,
+   "sha256": "a4f2272171b2cfb111925ec73a9ed668ebe043cda015b0083383b717c9500cae"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_midpoint.svg",
+   "bytes": 332,
+   "sha256": "3dc5c10dbf90fa3fe3f82089d39e47e206ac8644b4b543fcacf076462a46026f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_parallel.svg",
+   "bytes": 364,
+   "sha256": "0b1d86a3f41b4b16c81c567d84db88cf94080f8965cb721636b67fd4e0467445"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_perpendicular.svg",
+   "bytes": 501,
+   "sha256": "3f59cffaa0d38cedd4cef8ca9a0c431b350dee6ed4393ebf5d3d5aa55ee8e9ef"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_polygon.svg",
+   "bytes": 459,
+   "sha256": "7d8b32f6da2ea71247578f1eb24120d12577c9fa618ccd340a9c7849f8780893"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_smooth.svg",
+   "bytes": 634,
+   "sha256": "08f30da0b95d9337abbe13ace32e4d71d2debb971174cbdaf504cf0066836aae"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_symmetry.svg",
+   "bytes": 350,
+   "sha256": "e9bc6d98371de7f8a3e3a1d7a2921b8fcb59e609e8236c4aa9ae69d3da754084"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/c_tangent.svg",
+   "bytes": 397,
+   "sha256": "9181ba3eebe7bf0a964c370dae8c638cb61adcbe6b4b5c6a2fafc8c1eabfe835"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/cam.svg",
+   "bytes": 1339,
+   "sha256": "dbf68d6567391bbc98c030e2a92d08e0ee0f7df26362519c9643f26105a8ed79"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/camera.svg",
+   "bytes": 599,
+   "sha256": "60b151fe7cfad21a573cb965eca5d47d4f1042e78d0c03ca5bad0e168c0db7bf"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/canvas.svg",
+   "bytes": 576,
+   "sha256": "4303101afa46dd91d78befe3084120567fd6296fcfe7c2848b5f85019f5e4d36"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/capture.svg",
+   "bytes": 1235,
+   "sha256": "d21312cd25682b4e3647c060c5f6cd9b083fec027e8699a7495bf72cf7d1b567"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/center_of_mass.svg",
+   "bytes": 1455,
+   "sha256": "1c1809b8996fbf64681639306ede4225ce5f89aa4db23dbd465b3839f0d62739"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/centerline.svg",
+   "bytes": 498,
+   "sha256": "9c0afa539885909b7abb964def096a06ce39716ec0978262309f97f24a183fdd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/chain.svg",
+   "bytes": 1388,
+   "sha256": "a497aab087abb0e21d28e10ec5b1314a715cfd1d2d39fd03de87376d3c139d95"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/chamfer.svg",
+   "bytes": 1146,
+   "sha256": "e880a67044bb4f2422c2dbd9aa55292a46f65a3aa530979ab81622b917e1851f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/checkpoint.svg",
+   "bytes": 736,
+   "sha256": "f44b8637a453e8fe4e55a29a8fc066fd1a1f226c08d9331f13b4e9f5742a7392"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/circle.svg",
+   "bytes": 466,
+   "sha256": "dcce73ac3a1938fba37ad908fb4bb337c2fd521ee5717105db2046c13e9fc621"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/circle2.svg",
+   "bytes": 477,
+   "sha256": "b317ff03c3f70bfc1875141a6bf6b028f572e83d7ea8c98e3ca1029456c27f09"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/circle3.svg",
+   "bytes": 579,
+   "sha256": "2740fd02f693f8507459a5abc699c57f2f3b9bebf386da3eae0588a97df87cda"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/circle_tt.svg",
+   "bytes": 607,
+   "sha256": "c14a806843f45ed3aa9836ac448e9c5700ff99a4cf94aa55b17189e2724e6eb5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/circle_ttt.svg",
+   "bytes": 748,
+   "sha256": "8cf1be1ff67736c80445d34ae1d688640c40964520206d72e5a38195a7a90b0f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/coil.svg",
+   "bytes": 10837,
+   "sha256": "ee0876d0f2d51776d7f82613b77c6e3afa6bc38fba35de1cb5c8a15c68d187ee"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/colored_components.svg",
+   "bytes": 2313,
+   "sha256": "95b9baff71b2fbc14a2b68cff7a1004920789fe0cfb6e0840d1dd887ce9b9b83"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/combine.svg",
+   "bytes": 899,
+   "sha256": "b7a565cdcab598144675dcc969948e129d66b459d76c0d68ae07ef0e1d0c8be9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/compare.svg",
+   "bytes": 1775,
+   "sha256": "3b750b30c0ede63b8efba249012348556f3c771c6d6072d855dc31756f16dffd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/component.svg",
+   "bytes": 2184,
+   "sha256": "b70f463c6635887cebfed2b1c43951385f368f4d7c5afc1f18bd9655210ee90d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/compute.svg",
+   "bytes": 519,
+   "sha256": "1b00f20594c6c22531de96353c4a160171d4d173f7cfc7ae4d180816eda09ef4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/cone.svg",
+   "bytes": 388,
+   "sha256": "59e13edfbd14dfe64fe52b9007015c61033298e542a865e410e51bdd0e72925a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/configuration_table.svg",
+   "bytes": 1351,
+   "sha256": "348d67742590c052dece4ca4b94af229de0adaa4612c10733fea602b08101b34"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/conic.svg",
+   "bytes": 559,
+   "sha256": "ec4a45f4d5649089862e60a2ec87ec578e276194ce907f33b2833bd14c477701"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/constrainer.svg",
+   "bytes": 575,
+   "sha256": "3d49877974cc2403e04b902afce29d5239410d5f42e0e11183cec0e57e8af0eb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction.svg",
+   "bytes": 349,
+   "sha256": "d55f74b0af6308c28ce9b28aa3a2c32949e4eb99e3244c4e168ed945f0aafc3b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line.svg",
+   "bytes": 472,
+   "sha256": "9d347242738a0a28a9aaa5a0e802b4143ee199d1a721cc5280f738eafae3c842"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_angle.svg",
+   "bytes": 646,
+   "sha256": "d5ee72ee6a015f25ab10868aef97e4eb7a491c25821a0833339d9496058032f5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_bisector.svg",
+   "bytes": 526,
+   "sha256": "3262ba8abd417d206eb9f2098a75013fd215cf4408bf591df2fa4dc7bae8b852"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_horizontal.svg",
+   "bytes": 362,
+   "sha256": "620699e76a766a205ef7c3a979352a129c255b1b77eda342b7cb2dd8d586575f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_parallel.svg",
+   "bytes": 380,
+   "sha256": "a39c561afd2aa4ecc8aebb48cebbf79757c98f9e088361eafe5f35ad9f5f4371"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_perpendicular.svg",
+   "bytes": 490,
+   "sha256": "c4fa135a7b7b97c2d593622de945a40d2c0b9f4cc5b023060271b0d5727a8145"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_tangent_at.svg",
+   "bytes": 480,
+   "sha256": "6e74d78f46d705053e887b37604212f02cf7e62c6a8cfb0f80cf9a0acaa86196"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_tangent_external.svg",
+   "bytes": 502,
+   "sha256": "c1419da3e0d6762230f6c95baf1e4f44eadaeefb813ab64ee04bf4fbc432a8dc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_tangent_two.svg",
+   "bytes": 509,
+   "sha256": "410e01ecbf1c9e2a9f373eeb308cb821e9a153d2acca8876ad2fe52c410e7719"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/construction_line_vertical.svg",
+   "bytes": 360,
+   "sha256": "c44c8a44ec74b0e6727d908be55c3a290fc47ce0660d1cb3387cae9bddce3503"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/contact_all.svg",
+   "bytes": 2312,
+   "sha256": "6c44275d808c07a1b7d4a6e0ead329572527769650d8fb216f8791533debb1a6"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/contact_new.svg",
+   "bytes": 2064,
+   "sha256": "a7253c3aaacdc3ca913d873ea8779bc1ff0ec93fbd108c642f724daa1f23868c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/contact_off.svg",
+   "bytes": 1643,
+   "sha256": "617713882cb3d260db9af1f8394b650d1bd98df5775410a197cfdc7d4e36da3a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/contact_sets.svg",
+   "bytes": 1689,
+   "sha256": "7b26242f5ec2f19260177b284cee2d48ec740a1e8e407559111b7e8ccc9328b9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/convert_sheet.svg",
+   "bytes": 1520,
+   "sha256": "25ad64d3698aa9b89a6f751aca9d4c10109a698fa49eb43e73a463f0cd80a494"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/copy.svg",
+   "bytes": 706,
+   "sha256": "29e0480e40bf08905e52147c836ca7b013467261d11542bc9d91912e45803285"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/curvature_comb.svg",
+   "bytes": 885,
+   "sha256": "96cb5fb267ad94d2cc5e0557766609f4830b73591377c4423d5727d135514676"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/curvature_map.svg",
+   "bytes": 7133,
+   "sha256": "03a646ac4c5cfd1bbdf293ae309627a03980d7f56df089980b4fc4f9779b3cb3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/cut.svg",
+   "bytes": 1089,
+   "sha256": "8ce63dbfbc363ef5b545a9f677e3d458000181e23fe2b8c8b4cffed43e261a91"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/cylinder.svg",
+   "bytes": 551,
+   "sha256": "319b397fafb510a8db4cf3ea9c2ef81a4f84c54671bf4406b4afaf35aff4a3d1"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/decal.svg",
+   "bytes": 806,
+   "sha256": "53d7b7c9400694087d92f607a20472e102dca04236bf41ca058d1d96cda4653f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/delete.svg",
+   "bytes": 672,
+   "sha256": "004b2f2acfe85bef06c6031e561eeffb9eaf8b9a971dc672792612a8c97d3c2d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/delete_face.svg",
+   "bytes": 886,
+   "sha256": "167599ed7a66c79f53d91fbb983b63e52d8f80ff45d1b786cf50bd0acffa450b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/dimension.svg",
+   "bytes": 456,
+   "sha256": "a949a75c1082ede4c909ca6be56c8200fd2efd781f5fac485020b1c9861c3f0e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/dots.svg",
+   "bytes": 252,
+   "sha256": "2f1cb343550daa782a7f8d8a5f9687af56632ccc15c042ac9f32ea8bb0edd768"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/draft.svg",
+   "bytes": 1095,
+   "sha256": "ce598b238e404e50fca25d4e2e6723c1cf4cb4aab63eb8f065b881ab896feed9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/draft_analysis.svg",
+   "bytes": 393,
+   "sha256": "3fe2a8d8ee200e9b7298ebac7b6ec72c0846b90084ba97e7a6a5f24485e4ab9b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/drive.svg",
+   "bytes": 571,
+   "sha256": "13ee3979955a07ef7cebdcfd73000ee459e878eab7c22ef5748359d9d0890a3b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/dxf.svg",
+   "bytes": 687,
+   "sha256": "4162c2651ab44c62596aeed4b03a7349f747e6010337c9d0cc004131fc39a972"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/edge_continuity.svg",
+   "bytes": 1359,
+   "sha256": "86e5174ef21293eb007b1e57c04bd9fb06b0e8ee23794bd2338598d3d96c96df"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/edit.svg",
+   "bytes": 915,
+   "sha256": "bcb56fb8d591a26795135a380f3957bf5f2defe487582641149b19f9a6427656"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/ellipse.svg",
+   "bytes": 554,
+   "sha256": "ae9644669921c9248562cd3db5371eaf40dd4000c0028d40895a7908d0e4576e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/emboss.svg",
+   "bytes": 3065,
+   "sha256": "a84c84b86e8cc93a3d36f19ce10d10119fcf8502905a30a422823a104388dfcd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/environment_map.svg",
+   "bytes": 715,
+   "sha256": "b957b370108f3c7ae87749c4dc17bf2ffae8a2456768c24aa2e027f3d9148eef"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/equation_curve.svg",
+   "bytes": 666,
+   "sha256": "0c9bdb45a4edaf5cd549c0b9b5119b8329bdbcee7931639a314305eca8b50cdb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/explode.svg",
+   "bytes": 2012,
+   "sha256": "089e8559f9608f4baec0e442c69e6fd4e0c7c106bc3538630936b7f7a0f2e943"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/export.svg",
+   "bytes": 1250,
+   "sha256": "54cc94e0c0b4781ea285eff902e1abe84a755f911517cc7b5ae13ce037713a87"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/extend.svg",
+   "bytes": 589,
+   "sha256": "5d64f12cb3457ebc9e09fa9544e4ae4bfa8f260ec47820d61d4e3f480a27830c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/extrude.svg",
+   "bytes": 1152,
+   "sha256": "69e244a55c482b1d3a1840bf4b02f2b7820d3435f64cdfc71d1b31e8826401c8"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/fastener.svg",
+   "bytes": 1405,
+   "sha256": "a82ea17fc02c43f79545a9908c3e1aed977e7a425dd08a94e43ecc0ec65b5593"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/feature_group.svg",
+   "bytes": 947,
+   "sha256": "48bdd3240a31acb2116ddbffe5c35751c666667eeca22ff913f93d6f78959148"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/fillet.svg",
+   "bytes": 2990,
+   "sha256": "e353d50ffb619f256d3c496f3db343c742b2c8452b9578a621ea5ddaa8f6cd1a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/filter.svg",
+   "bytes": 543,
+   "sha256": "db13db136e65e48bc24853ee37db83d5d16391eb94eabf43be0082fcfd079b97"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/finish.svg",
+   "bytes": 220,
+   "sha256": "3103373362d303ac71a9ae8f9f82b6651046908f2df8c5c96846f7c02516d4af"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/finish_edit.svg",
+   "bytes": 237,
+   "sha256": "def3d049a595e46085ee759f3fbbd3c2e7ffb6c2d4775660e76ea805bd5c67f0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/fit_section.svg",
+   "bytes": 628,
+   "sha256": "522f2467367974b3b70b3b40b986c5b1296f3f4adff1df1e2787aebe70586f19"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/flange.svg",
+   "bytes": 1432,
+   "sha256": "8b16cb66dd208cf59d40c95b549cd2997f8ff1260015560b6a4b233daa335fdc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/flat.svg",
+   "bytes": 1029,
+   "sha256": "7269ec589f7e425bed8a8ce1a9cc3ef81bed46d4d6e68c2cad229dde53048eb6"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/fold.svg",
+   "bytes": 463,
+   "sha256": "e41e8fd0aabc91c1349ed17604928896f39308ddd42a61a3f5802c9a6fa3db7f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/folder.svg",
+   "bytes": 470,
+   "sha256": "6a39262714552a88e0a9acfaadf391d3c3ace2f6fe6d192f5bed6f75a7ce61f4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/frame_member.svg",
+   "bytes": 2059,
+   "sha256": "01196cc120b878ef287df9e91f58e101be67020ba2bdd066227b3860f84ab1a7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/gear.svg",
+   "bytes": 14091,
+   "sha256": "265dbb25c4ad8e8c95d9c3ec58f6dc80bb5befa396686c9e9463da263f74d786"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/graph.svg",
+   "bytes": 2223,
+   "sha256": "a8233d3256c7f209fc46260f0c53416ee5f634d2b30211fe466d400f83332858"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/hem.svg",
+   "bytes": 545,
+   "sha256": "3fe6220ade11b243c43bc1661b4196020a4823d1dede4f683109686f012540dc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/hole.svg",
+   "bytes": 1077,
+   "sha256": "a1ad293ddf783c1feedeb4b24f19ffcb87ea05dfc1b4941f05c5d65035622de8"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/import.svg",
+   "bytes": 1250,
+   "sha256": "516dd75afe5b927d5c563e093147d56e69a89d6daead5532c858fc5fe463cff4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/include.svg",
+   "bytes": 1184,
+   "sha256": "57459cf7b872b2ab128b633a3088aef151b45f6d1fdcca360ecefdf585e8471c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/infinite.svg",
+   "bytes": 934,
+   "sha256": "c8b42c646886013623fbce31eecbe5da11dbd410880c3ca0e711fb688863711d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/inspect.svg",
+   "bytes": 518,
+   "sha256": "35e557e705c939025c1c2ca885380740ca4f753f13a51d45e0f88c851f872467"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/interference.svg",
+   "bytes": 1726,
+   "sha256": "c4164f9b9876e7c1177be64efe5d9259f1a09139a0a39aeb2643760e3b9ec908"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/intersect.svg",
+   "bytes": 627,
+   "sha256": "2f0eb819f4b2ad39be3a6e05b3bbbbfc7ff056c5609603375b66e6cddeeb1c0d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/intersection_curve.svg",
+   "bytes": 2272,
+   "sha256": "301ef9ce6567f582e400bbeda38a33069d789b8c50cb8f29687a6c06d56a9034"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/iso_analysis.svg",
+   "bytes": 1638,
+   "sha256": "99f81cbf17de5f609c31d1372a70720f6bf261b9c33309efc5f8d7851684ebe4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/iso_curve.svg",
+   "bytes": 3052,
+   "sha256": "3f4bf3df2fa1ef6b1394549c2d1882d68438d1e7a2226724bdfd3a790a60f995"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/joint.svg",
+   "bytes": 1714,
+   "sha256": "0fc8cf55d1eff85d904a783eeff67e670707e5424ebb352e10ca961bd95172ec"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/joint_origin.svg",
+   "bytes": 1650,
+   "sha256": "4006481e08d7aa4a27f2bd50d0e56dad5c2199a095012b072a80fd925bed7b70"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/library.svg",
+   "bytes": 1589,
+   "sha256": "6bc599a2b222e7f9d7a443f0aa3bfa4d299683ef0ecc8b32cfc2460b3df557ee"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/line.svg",
+   "bytes": 417,
+   "sha256": "5ba267782351333a870a3bcbdcfb75d52ffd1222a136f21e4645cb6f11fd72ce"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/line_mid.svg",
+   "bytes": 426,
+   "sha256": "e50993835896d6134199afb918624700c2225a74cf87cdbc29cf52adddb69877"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/lip.svg",
+   "bytes": 1970,
+   "sha256": "65b5c95667ef15e6e063538d7074f335666aca467459e82d591357817a539287"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/list.svg",
+   "bytes": 606,
+   "sha256": "eaf5009fd724130dff9ddac6ddbd65ed02c4af9dd931abd77bdf2562fdb27c53"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/loft.svg",
+   "bytes": 661,
+   "sha256": "39d92ecb9294ab0176e440c9066a6b9b51cb1c8d26bdfe81db0fd331a54eee97"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/material.svg",
+   "bytes": 441,
+   "sha256": "49618c24b6354ba507fa674d72ca645d4523d478d8e1afbbd40e7fafc84fc820"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/measure.svg",
+   "bytes": 912,
+   "sha256": "bd37b1e0b489d6c17c6071f18ab0503e546714f1d9ed1f63836e60ff470ec89f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/mesh_body.svg",
+   "bytes": 1099,
+   "sha256": "4004825427804f325d30f67ed5b041a520a9d00344207e5be1c09e6380480a5a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/min_radius.svg",
+   "bytes": 3982,
+   "sha256": "dc5f33e7c55e7616ba421a248e526b31be3c658a9a6bff3bf4c5d5de411c3f63"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/mirror.svg",
+   "bytes": 603,
+   "sha256": "1e9d1e8ff7fe351ff4249887381b61a265a7d1f565f5b42417ca40f7bf50a8e8"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/motion_link.svg",
+   "bytes": 11870,
+   "sha256": "55f671ed14609ed13d09d12406301e07261f05a2316de6c59ed9ab3ee6f6f6ec"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/move.svg",
+   "bytes": 419,
+   "sha256": "9bd2442fea29e10c458559cdf60922f74da39efbe285afb32e8f721b38393d57"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/new.svg",
+   "bytes": 1039,
+   "sha256": "0e6b7ea8f3aa8d64350b4924c4a47d215253840c6322203907ba79aee652aef4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/normal.svg",
+   "bytes": 220,
+   "sha256": "453db36332f7757b6c229edd10719dd30f1a6f908c5ed4a826ddc950b68bbecc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/offset.svg",
+   "bytes": 380,
+   "sha256": "43c9377c12effa8cf71689abf6c6c05fd75ae88a7ed4c8a46f7a5a6fe6a70473"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/offset_face.svg",
+   "bytes": 1581,
+   "sha256": "78eb522c9ac44b421bed11c15032a7bc6170e6930a94994e85ae0fc57c05544e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/offset_surface.svg",
+   "bytes": 479,
+   "sha256": "d071b17bd98955a600c9e1fc1fa804aa042e0c50eb812e39bc7ef4ff9642feeb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/offset_symmetric.svg",
+   "bytes": 537,
+   "sha256": "11f4480d374f56724dd563279b48b861f81a2c92cd535b8c5ba5736485e704c4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/offset_two_sides.svg",
+   "bytes": 549,
+   "sha256": "0ea5e356ed42147a0414e96bf7e6184782680d92e4284ab2daa9f544146c4dac"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/open.svg",
+   "bytes": 600,
+   "sha256": "299186a3d7bf6c9122f1ff4eafd419cca157645be1f91d94dbf0721e9c06c2cb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/origin.svg",
+   "bytes": 1306,
+   "sha256": "f7b86512387b380eeae46e154846ec8aa358f611c8a18d75567d3fcf78367231"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/params.svg",
+   "bytes": 987,
+   "sha256": "32709911f571ac138fd4a2a9fabb3647f6b357bfe5ebc33b180f6aec21d23576"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/paste.svg",
+   "bytes": 675,
+   "sha256": "0517584b227db7a4965b3bc04c77b03d3503646cbea374906b15d9b611a462c5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/patch.svg",
+   "bytes": 3401,
+   "sha256": "e483ff4db305c75e36a3ca5a2b320cf46667713c115f1cbb668e6f052db90d53"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/path_flange.svg",
+   "bytes": 638,
+   "sha256": "cd2dcca5c6dca79878029fe16d7adb97ebf701ba5d3177c86eb1dac5f3cf7c5f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern.svg",
+   "bytes": 2733,
+   "sha256": "160050d4ad223e51b23575282767c11df736f828dd7352ef275a09401236a29d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern_center.svg",
+   "bytes": 1098,
+   "sha256": "b5f2f67dcff46355e337c7f0726c9b723eb9c8accc5354d5e4b503735dee722a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern_circ.svg",
+   "bytes": 2712,
+   "sha256": "9e555a9fd0629f44c5491f74d65928f8ec85774c7786cd807b9ab98768cfd399"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern_flip.svg",
+   "bytes": 1539,
+   "sha256": "094a0c19ce9e55a07e59b1eee3865acc604aa14fa2d5e67b4867e9187a7118a1"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern_path.svg",
+   "bytes": 1800,
+   "sha256": "10f0d44e768f1b509f5a44829f2cb49832b5f9154458d4d05755b41b9acaadcd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pattern_rect.svg",
+   "bytes": 3179,
+   "sha256": "d38d0c6e420ca82a009cfa11fb24e54a59946708964b12eae2629a680cb64b73"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/perforate.svg",
+   "bytes": 2394,
+   "sha256": "3b50dce98cfe373c8fc89f6301bbeb353e0eac39fbba7afdeffeb54a9567d9fd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/pipe.svg",
+   "bytes": 936,
+   "sha256": "8260b749897ede9a247b3116596c66d272e701771c4c17d766e130c20c49ac7e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/placeholder.svg",
+   "bytes": 534,
+   "sha256": "9fd1868cc0c597d61be8e46a7a795279c204e781c806ac6fcc97e1b03d0eb128"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane.svg",
+   "bytes": 1013,
+   "sha256": "4ca6e56304836ecdf8d23b899fe14f2c8b6fb187c6ed54467b38432c0543f1a5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_along_path.svg",
+   "bytes": 561,
+   "sha256": "33d72916bb1e580ad57e7125e323cbb7a7addca48e7dda6b99ae056af5982723"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_angle.svg",
+   "bytes": 1020,
+   "sha256": "ae20189647e6a773644ff0a20ed65b55843b596630583e17ba6e6aa15e5460c2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_axis_point.svg",
+   "bytes": 475,
+   "sha256": "1819904d5a793a029ec8aa49709dcba344b2d4afd41b4b47689f9b89674a90af"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_midplane.svg",
+   "bytes": 589,
+   "sha256": "a225a1a603c2346408b7e9455d805b0017532968660f31a3602af1e7b07dc405"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_perpendicular.svg",
+   "bytes": 747,
+   "sha256": "6f40b4045694ed70c6cbdc48a30a1fb1317b31b35391ca8b8dffb7372af33cf9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_tangent.svg",
+   "bytes": 811,
+   "sha256": "dc6c44350f11721f1ef4fc8828278e34ca0128f5129ea44bd2c759aac2fe2c8d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_three_points.svg",
+   "bytes": 716,
+   "sha256": "722d2e0eb40533b8417998f19ed97bd13d2f17d2b60706728efe32b7eca5fc50"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plane_two_edges.svg",
+   "bytes": 571,
+   "sha256": "3dccd82ed92ac7107eab923c7e39a5ff53841b0429fbde312dc4ffae146a38c3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plastic_assign.svg",
+   "bytes": 2084,
+   "sha256": "3e302f5b93e0bb0c3fcc3d36eb4a0aa3d875f0e80125c0e855d097a95f83c2d2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/plastic_rule.svg",
+   "bytes": 2378,
+   "sha256": "83378bc19c4fc357c7be736425af7c8c2dab8efe3c1a77294adf68657474b679"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/play.svg",
+   "bytes": 497,
+   "sha256": "e9d318430a9bd2f8770f1afd414bf0c07ed0c5b54d27aef846bad21eeff79561"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point.svg",
+   "bytes": 360,
+   "sha256": "d0b1fed4d11169dee18de51d019fb564f6d847c804c7e871aaabd1baa9702d0a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_along_path.svg",
+   "bytes": 378,
+   "sha256": "289c8b8b4807476e444982963fd06c76274e074508630b8f5a30055cc2223713"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_center.svg",
+   "bytes": 714,
+   "sha256": "82cdf1610555c0aeb6f0304a93e5400576636193456e948c4a72655f3d57dfb5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_edge_plane.svg",
+   "bytes": 766,
+   "sha256": "edab07d8722aedfb24d57fa6b59b92612975735476765067ffdbfec7ea2f86bf"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_three_planes.svg",
+   "bytes": 3567,
+   "sha256": "d3ea561997d5df566467154ea3cb88893f60995c7fd4e22860b01468bfbacd4e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_two_edges.svg",
+   "bytes": 349,
+   "sha256": "3bd8929bf702c1a015316ba76106946c17c63657fc6f072c11042030545e130c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/point_vertex.svg",
+   "bytes": 838,
+   "sha256": "3a9d0f77ff9cda5c8d96696a6d35e7e3e220cba55f27f5d9b4d999d2877848d7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/polygon.svg",
+   "bytes": 653,
+   "sha256": "d22f3df71ff780bd3b404a2a7346ddadae51af8f81c42b59c4ef21cba3d89b5e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/polygon_circumscribed.svg",
+   "bytes": 959,
+   "sha256": "6728638d9d633289a8203b47e45959f900a42be3417d11f06e496becf36eea21"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/polygon_edge.svg",
+   "bytes": 476,
+   "sha256": "bc292cd33c63b9465e073ea2319c366188c38dd5f005549c76ea9991e339ffc7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/presspull.svg",
+   "bytes": 1575,
+   "sha256": "02d7539bf6eb22e3a94031413a7055f2961ba5b4c8352dc165b79d43e8b007ff"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/print_face.svg",
+   "bytes": 1968,
+   "sha256": "24cb354671d71d2a1e2ec3d89817779ea397f5154e980f184d209e6a7d7f70d5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/project.svg",
+   "bytes": 791,
+   "sha256": "4111465b83ba79de8ca223ac05d0fe34838f6fa797fd6be9076b14730eb35e12"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/project_surface.svg",
+   "bytes": 3161,
+   "sha256": "32ac6f1bb206f70334fcf341c21e11a45f65524e2f4993ab2512c0f6ef0391ba"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rack_pinion.svg",
+   "bytes": 9232,
+   "sha256": "cf585cfcaec3d4765e2c72fe95eb1b069d1379c21988febf3a4813820e873fe3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/reach.svg",
+   "bytes": 1350,
+   "sha256": "aadc0c594cf6620699cffe2e21178bfae934dd8d1587d80d870ff5527f1c06d4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rect.svg",
+   "bytes": 448,
+   "sha256": "472d28c060c463847259dde30ae457c4dfa94d850d7a7371316629eedadd5d0f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rect3.svg",
+   "bytes": 586,
+   "sha256": "c2910f717f090212ed537c7423ac15fe32ef422238ace06131ef0444a7c82b2c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rect_center.svg",
+   "bytes": 445,
+   "sha256": "3041552542fae545f9ba8ddfa8e825d2a522eb40ee7273cae5e83c419df502d2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rect_rounded.svg",
+   "bytes": 516,
+   "sha256": "384c93d0d84f48c28bba043e9688cca476125d1c6b0d250dc65afe07450eecad"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/refold.svg",
+   "bytes": 1149,
+   "sha256": "8fc718afa093b0ce7d787b56492a0bc85d64c5f84590e8ce814e5f6e372fc556"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rename.svg",
+   "bytes": 905,
+   "sha256": "7db076e758628879cc3dddcfdf76d9a5c4019276db4f59d217c15846a2439b7d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_all_shots.svg",
+   "bytes": 1521,
+   "sha256": "6ca2fab7983151203d9377fb1b652d6d3aedf24d0065ff5de333776de25a97fe"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_appearance.svg",
+   "bytes": 1215,
+   "sha256": "10bb2a9bdea592c0b934993829745860f1d7a3a29703a50d5353e3d82c5855d1"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_aspect_frame.svg",
+   "bytes": 614,
+   "sha256": "a943897f376c713b1b4e843a8ca7210709b60178bbc8d8421bcc0e2be6040520"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_backdrop.svg",
+   "bytes": 928,
+   "sha256": "b2dcdcd89aa8b371847a6e814278ce33d9f4d058fd9679543528d6afb60ee941"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_cancel.svg",
+   "bytes": 1161,
+   "sha256": "d32303dc33a126a2c6a96b53710a9e6299c5f2e517188ee059dc77cfcec27418"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_check.svg",
+   "bytes": 1063,
+   "sha256": "af9c1792d30f9d8aee76321085db00eb8e699506060738607feba34fe6dc7818"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_compare.svg",
+   "bytes": 1617,
+   "sha256": "60eb956031e4a105a6e3258a1ba818ab384e01be1966e4cf4ed820eb28f80590"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_copy_look.svg",
+   "bytes": 841,
+   "sha256": "a9a11570590e9ac79d1334b8404b1663a4f17345755dda9ee812de343eb1aa35"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_environment.svg",
+   "bytes": 948,
+   "sha256": "0f0c9ad8ca6899ff2a4a0d31a80d390dcc98ec419b4a61880969b986fe59dc17"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_execute.svg",
+   "bytes": 993,
+   "sha256": "bb0e77944d96a7798392c8a28347f15c609763edc91c2f6b239b8eab24abada5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_export_image.svg",
+   "bytes": 1292,
+   "sha256": "430c896344fad3680d759ad6f815833632d1ae366c27fbaef2e3db7f39ff7134"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_exposure.svg",
+   "bytes": 630,
+   "sha256": "9f2060db2a93187a7764d272fa29c2d5a55748d2b74b2d0c1ed0dac24ac5ae47"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_fit_product.svg",
+   "bytes": 1342,
+   "sha256": "c8637d66a431263a338438734aede6e2d7c4e807b208090c32e0d4c7e4ce6865"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_frame_guides.svg",
+   "bytes": 742,
+   "sha256": "aec4c23057d8b3a72870c0b0d04a6adace7aa7d8aed7bffdda813edd4ce8f4d0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_from_material.svg",
+   "bytes": 1341,
+   "sha256": "c0f684471ca09d66f1a8ca0bcc177df96b89b1a2b65cd9bc090d1ea0587f444e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_ground.svg",
+   "bytes": 1487,
+   "sha256": "ad1dc4dfa59183933557eb9a23f44f5fda7b6653c00de4774841ad73a8e66185"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_image.svg",
+   "bytes": 634,
+   "sha256": "ac3ba9dc7e50295509f002622205d5a892d5c9ff9f3ae290ef4a8ed553fdb68c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_lens.svg",
+   "bytes": 587,
+   "sha256": "fc25fe80aa1bee2161f34db11abb9da10dfc49ddcfdb09bdc8cea6975c6d8de2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_library.svg",
+   "bytes": 1448,
+   "sha256": "437750a572a6dbca87e89fff2e0c98467aa0f3a9ec9aa25b00a1c9d70841c758"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_light_area.svg",
+   "bytes": 448,
+   "sha256": "9872a60d68ca5375d11e09c659a6b10b178b56f28d188d9de2836e33bf6381e2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_light_by_highlight.svg",
+   "bytes": 712,
+   "sha256": "dd1a649338d5ad1c21f5215b0c915d85bbaa55c705eac433336f70d0ffd0eed9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_light_point.svg",
+   "bytes": 485,
+   "sha256": "0a68421a720e9981f4885d7ac0dbb81eba815c55d1c5ca3b23935e237e0e4bde"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_light_spot.svg",
+   "bytes": 435,
+   "sha256": "185af08a4dd8203298d1a3fedf208157b6f94c20fd4c50e0ebba541b62404473"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_lighting_presets.svg",
+   "bytes": 1000,
+   "sha256": "be835ad8a99fc9bc4a4461556fb34d7c7362690c1ed74b0b80247ac4c74cbda2"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_output_size.svg",
+   "bytes": 750,
+   "sha256": "0674c92cf290bcf50d5c1d294f619ab317ddb80fc18861537fbac8fd884c3390"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_paint.svg",
+   "bytes": 589,
+   "sha256": "3d6ce7d75e4cac9a6a0e6b7a4d5b511497254abcc08273bf895544860ec43fed"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_pick_up.svg",
+   "bytes": 682,
+   "sha256": "7917193fc9b9ba7974fcf4e4865a623e36db4996bb7ef99a831902c1bf117ca7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_quality.svg",
+   "bytes": 848,
+   "sha256": "238f8e81308ffbd714bba4d9ea26db57478f1a02344ac222f0bbce7fdb6bacdb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_replace_all.svg",
+   "bytes": 1406,
+   "sha256": "b8fef30137672bbfadebc6e4be60362af3050585f24f39e5eb233aca6e3bb822"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_results.svg",
+   "bytes": 1099,
+   "sha256": "3dd42bcf6477fcba178ffeb65e0cd44aa4f72e114482d3bd2d604092083f70cd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_same_look.svg",
+   "bytes": 2907,
+   "sha256": "f0b1fa6b9cde8b4b024339c3d01c1ab90aa91494ac765ae8c18224987decfb32"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_scene.svg",
+   "bytes": 920,
+   "sha256": "5c89f39ea86a41f7bcae0f58de812263377e0aa3d948c34b26c484975d7de798"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_shot.svg",
+   "bytes": 759,
+   "sha256": "782739ed783099862727edd41c6e3b55de12c82e18afa753bf4a78542c3f7b93"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_shots_strip.svg",
+   "bytes": 1080,
+   "sha256": "40ea19ca3d8d0697ff525cd10ea0dc4453cf4fc515ba6acf66cd63ecab8f2e81"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_solo_light.svg",
+   "bytes": 713,
+   "sha256": "c478cbd9b1cf588b84071ec6ccdf100845868eabfc987591174521e2d8a91658"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_sun.svg",
+   "bytes": 523,
+   "sha256": "b07d8063e010b60646b8cc9631dcaf05eb72d4dbb4d1bd580472f47d7576d444"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_transparent_background.svg",
+   "bytes": 1646,
+   "sha256": "c09ebc758df6c671e42300140e06874913f101c95d8eede705c671d927630c79"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/render_update_shot.svg",
+   "bytes": 930,
+   "sha256": "18b524acea4d450a26a066d168c21e242b00d7a056e3a74136f5f00004180fed"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/reorder.svg",
+   "bytes": 1145,
+   "sha256": "3a96d8977b256997c77764384b32ffb2a1187d433b1e5ee21d36c0920d1337ce"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/replace_face.svg",
+   "bytes": 764,
+   "sha256": "7246a69d72ffab955cc64f7f1c144b6706ff8eb1c6bed39ad31231f44bf8bb66"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rest.svg",
+   "bytes": 2076,
+   "sha256": "0705b1287f6e4d8634a220650aa0230c286bfa86c06eed2a94b47d25b99ba27a"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/restore.svg",
+   "bytes": 659,
+   "sha256": "508f7cc04799093bc782683f0ca29edb92cf5e1442d4a9c22ac8adcb87b04f3c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/reverse_normal.svg",
+   "bytes": 1327,
+   "sha256": "56df1b264ee965fb7360f87c2d8cb16b8995a41e4bffdad33ef4c4a3bdd9f617"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/revert.svg",
+   "bytes": 1338,
+   "sha256": "10e446fc0263df3bf261529aef0402f639408bd825ff2a43abb0b3e0172b8114"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/revolve.svg",
+   "bytes": 6358,
+   "sha256": "9c2bcb7f284716b74ef9b704c5d61aa2f1d75f90e3d6cd948ab63c4c0b305646"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rib.svg",
+   "bytes": 1396,
+   "sha256": "e76705176b49ecda12d6aca4c20c0566ea00e1d51f052353e34a408812a71847"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rigid_group.svg",
+   "bytes": 1883,
+   "sha256": "d7be9c0cfecf63a74ae09e3a7a7a8694a7a34df10c5b5ce77a52e4371b8cd903"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/rollback.svg",
+   "bytes": 1518,
+   "sha256": "9211477f0f5772bbd849fa35974f8a197b53390e9f7fde755e12d2dae713590f"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/ruled.svg",
+   "bytes": 1386,
+   "sha256": "321aaa66b8ecdd4abf75986078c392d337e2eccec6d828285202e3bb6ef3baa7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/scale.svg",
+   "bytes": 1604,
+   "sha256": "0b53b550e5add5e3f5b727a4c7c36692f4112ae9c282cfe324a611e2b438a685"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/screw.svg",
+   "bytes": 3154,
+   "sha256": "4c351b0864c5a991a125c2694956b386a03d671a4fe0509ac25469fc2b889b66"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/section.svg",
+   "bytes": 4028,
+   "sha256": "5dd6ac1c8bf6094c437b1f16c2e895740393f4e517c4b6bdb0ecb81082a3fd19"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/select.svg",
+   "bytes": 270,
+   "sha256": "c7d6e5d3d762c4118bc4f5a7181a39350831d3048325bd812be905088c50ad51"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sheet.svg",
+   "bytes": 2725,
+   "sha256": "faf14d13baaad2f568d4bcfdea94aab09f6d94faeb3c1d01cf8d1b831663c22c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sheet_rules.svg",
+   "bytes": 1520,
+   "sha256": "5e5a7b2f42a9d77c4762dd3b6b3d2e3ef1504046750373638edc9da0872cd381"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/shell.svg",
+   "bytes": 1169,
+   "sha256": "ceb0bdb3fe2ff7a4079b5c6fff5e521b4d85bdb9975ec9490c644bac07eec388"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/silhouette.svg",
+   "bytes": 878,
+   "sha256": "70ce49873bf52da8803ec5789acc54450336ce30ac0323575b327cd052183227"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch.svg",
+   "bytes": 593,
+   "sha256": "cf7d584ef8fe6cc4f602d76850c1234f37834e94594b89ea7fe79a21b7274a33"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch_chamfer.svg",
+   "bytes": 468,
+   "sha256": "6d8fa2c2bc42fad613ebb2d8454644313946db7937c5a111acd56e44cd48bd79"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch_chamfer_angle.svg",
+   "bytes": 633,
+   "sha256": "1addd113d9175e0fccc63cb3ded8e57c4065790480df0850b79ad1e9c1d06133"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch_chamfer_two_distances.svg",
+   "bytes": 630,
+   "sha256": "06a54862f7dff2bf01bbce18f655899739997d707d90194421667db5b462f567"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch_fillet.svg",
+   "bytes": 479,
+   "sha256": "5ef536810b8dcc8f6ca35e11e10f79fdc98bc8800288e576b164df7a1d420338"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sketch_mirror.svg",
+   "bytes": 516,
+   "sha256": "71f1be277b132de2f2634a175d39de192e636e99b1da26fcad2a7f77cfe471d5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/slot.svg",
+   "bytes": 611,
+   "sha256": "e76a033564fa2dfd40b124b5efd15e91847bfc40fbf158cd6520d665cfd8c5e3"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/slot_center.svg",
+   "bytes": 744,
+   "sha256": "cac8fd51be32881ce2f8960a67988d312934b66da17cf8670673dc750a6535aa"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/slot_overall.svg",
+   "bytes": 617,
+   "sha256": "7bacb7b9d24f6df18ad88fe1abb88371810defc948f499234973fdbd0fceeb5b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/snap.svg",
+   "bytes": 941,
+   "sha256": "d9ac62ffd7ea40a8762103df22f30d05666aaeb0c21d543fd6c28ec0c82ddac0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/snap_fit.svg",
+   "bytes": 1730,
+   "sha256": "1e7f14cc6ba5c30481d9044300f208be64f48cd2a5b9360a979beb764a0a95b0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sphere.svg",
+   "bytes": 639,
+   "sha256": "369b0140ed996551f41298dae198e7bc7ab9f11f6d5026d77c530441f951efca"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/spline.svg",
+   "bytes": 680,
+   "sha256": "4043e0da3bc97755298e5d816b97e4d54b2720d464125670cdebfefa0193b074"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/spline_cv.svg",
+   "bytes": 1005,
+   "sha256": "29eb930b82f421b3a63c45f249a81c775e9312473ac438b878d07db1f4709bb4"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/split_body.svg",
+   "bytes": 1733,
+   "sha256": "2807c59221b1c51fb6ee5b8e67887d92ac62e6ac74523b5e1f95b6d03633adcc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/split_face.svg",
+   "bytes": 811,
+   "sha256": "e1ccff9a3e434ec5220165c2db834eba224ea6204a1224a982f46259f39dd8d9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/spun.svg",
+   "bytes": 889,
+   "sha256": "1ef3c92612eea8062a15e457471bb244e0587625c38ba02f0ab4cc8b03ed9c54"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/star.svg",
+   "bytes": 463,
+   "sha256": "d8d18a0f7d9e2b55ea7f28becb261b2c96b6536b9b7fa4690299f536488cc1b7"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/status_error.svg",
+   "bytes": 449,
+   "sha256": "4a2de04df7c759d696b5e1596b31a959c8fc4744ec210710ebffbe3e0b98e80c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/status_recovery.svg",
+   "bytes": 563,
+   "sha256": "fc8510a1ff4edcbb8f067a86a00df1f6e6a9cc6311895f76b26dc57fed58ae90"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/status_warning.svg",
+   "bytes": 440,
+   "sha256": "4f7b60f6a9aee87f0cdd62b1a7535146ce0afab0f9201b03675f61923fa622a0"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/stitch.svg",
+   "bytes": 1056,
+   "sha256": "0e4d72abe6c902fa4e96c7a1baf416190e20fb742eb23261570d9f2388f3c6ad"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/surface.svg",
+   "bytes": 3321,
+   "sha256": "cf0e5ede48fcb1b74013f63dafea0614ec6c2f996ee71999638f3d5b81588ccc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/svg.svg",
+   "bytes": 677,
+   "sha256": "e6b7b37389a9fab8b996d0f1ff0f8794f7816dbcf3ca08380830dc7e4dddab62"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/sweep.svg",
+   "bytes": 5063,
+   "sha256": "a445637d20c490a090301aa527b13f1d8078447c601aaa2f0f81e2647faac3ea"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/text.svg",
+   "bytes": 372,
+   "sha256": "6f963ab2a1f2d5e71c2f1ff02818703f8ed6b431f0cbf888152c1b645e75b4bb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/thicken.svg",
+   "bytes": 1853,
+   "sha256": "4b6336355a4e8afe3c79913f0b8b285cbffd0edaa05ad01cc2198ee0f3e81a81"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/thread.svg",
+   "bytes": 2908,
+   "sha256": "74f867b76b4d3f8808db4de46408e33ee319b41098c6178a3e83b0e30d31d96e"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/timeline_play.svg",
+   "bytes": 935,
+   "sha256": "85bebd9c3889d9e5825b66edd345b26f59f6c6d3c90c96d98171fbdcb3dfea58"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/timeline_stop.svg",
+   "bytes": 1087,
+   "sha256": "6df40ff23f09fac21cd457421f98feac8ed2321431287df12927a25bb338376b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/torus.svg",
+   "bytes": 602,
+   "sha256": "24d7f0d644831d788d110bde18f82eef56992f6bd784ccee05a98380ed364e27"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/trace.svg",
+   "bytes": 788,
+   "sha256": "0a7ea3e5dd10326f77cad7eb41e4040072f8e591103dd67879278b4e053c69cd"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/trim.svg",
+   "bytes": 482,
+   "sha256": "b3374faa4d15e87fbc09e5e6e3d2cebf4da3b9eff16de78b242a6672a83d00fb"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/unfold.svg",
+   "bytes": 1178,
+   "sha256": "56db695b41908cc12af178bd2b3610b6e66f8b64cd1e8518ce8a168af5995ad9"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/unstitch.svg",
+   "bytes": 1628,
+   "sha256": "d69a591f1f4f1f2c795202c642d0292c15bcdf854897df6bb3789b8b140dffed"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/untrim.svg",
+   "bytes": 578,
+   "sha256": "bab0ba9ba16f3a04d38ca4815ffed50190c55aeb2631671efd1637180e07990b"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/update.svg",
+   "bytes": 1747,
+   "sha256": "ed929b9d40e4bdb2306964020c0fefd9794f7c92bc4b60e060f7352754ab6129"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/web.svg",
+   "bytes": 2548,
+   "sha256": "1b2e809afa543480ed9bd2ffde60ace26be3e3c9d9e239eff9c9d9088a32ea9d"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/model/zebra.svg",
+   "bytes": 3003,
+   "sha256": "386983b6fe3b781c52ecedeab9e03d81eb3985f9b33a819ad795b3159fdd370c"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/as_built.svg",
+   "bytes": 2004,
+   "sha256": "9f847f5ef753c8f7d8ff33da43fdfe6247578ae04becf5c3ceaf41691e21e660"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/component.svg",
+   "bytes": 1615,
+   "sha256": "3e6d0f5dd7f145fa94c2990aae1e9666263eff633a2d6a45bd05dbc09ae04ca5"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/curvature_comb.svg",
+   "bytes": 714,
+   "sha256": "4fb2f92f56dbb1c893d458c28636f996b3b38c0d4e40bac55f327a1095cca044"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/interference.svg",
+   "bytes": 1166,
+   "sha256": "a11e0c5535785aaaff71a82ad8fdc178dd637bf74fbfcc781390599ecb647493"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/iso_analysis.svg",
+   "bytes": 906,
+   "sha256": "18cbdc8046549918c6d029e6a0ed19026df7c7d1ee618ddc858eea4c3047e176"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/joint.svg",
+   "bytes": 1708,
+   "sha256": "d36ae5e8993975e404bacd133818d4705d06ad792d17bdb4d87ced873d64d7db"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/pattern.svg",
+   "bytes": 2086,
+   "sha256": "05fb7f8c16514f688bc53030bf6099108316f7cd1b5bd19696a47c01eecf4489"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/small/section.svg",
+   "bytes": 3889,
+   "sha256": "2789491807cfa962669ad05d646e4e4446645f4a75a2c196cb5fe25e7dd70559"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/workspace/ws_animate.svg",
+   "bytes": 1885,
+   "sha256": "f61d5a53c856de3a8f83a081aeeb38795310af88d79fb52e2b19cb52a700d946"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/workspace/ws_design.svg",
+   "bytes": 1186,
+   "sha256": "a3d6df3498b8871ea44a957bf2c735920f4754556d01b29aa5560812bd1e0d91"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/workspace/ws_drawing.svg",
+   "bytes": 945,
+   "sha256": "5542006a89db5edc66fae860807acbcfdf6f53dfb6dcf993e24d505f8a854edc"
+  },
+  {
+   "path": "assets/icons/ui/design/svg/workspace/ws_render.svg",
+   "bytes": 787,
+   "sha256": "1cfb098fcf28e5c4045883f2ede6de48e4c599552ca892bd67dbf416b551ec37"
+  },
+  {
+   "path": "assets/icons/ui/design/tools/review/guide.html",
+   "bytes": 1356,
+   "sha256": "d1fafdc768ff550707b37d968f89b08134741ed43a672c71b693531128a82b0e"
+  },
+  {
+   "path": "assets/icons/ui/design/tools/review/index.html",
+   "bytes": 2297,
+   "sha256": "53515dc736a11008a79538c38af92d0f971f163d9a36a241a8da590361a76e27"
+  },
+  {
+   "path": "assets/icons/ui/design/tools/review/review.css",
+   "bytes": 5800,
+   "sha256": "474bc6fab0da29341cf61153f4372b4bdc45dc6baae6d1d346ed7b14fba15a6f"
+  },
+  {
+   "path": "assets/icons/ui/design/tools/review/review.js",
+   "bytes": 14488,
+   "sha256": "7c03f81060cfc8ae1a2307afbba201e7c85facc1a147007e02e61d1db8ffdd45"
+  },
+  {
+   "path": "assets/icons/ui/source/glyphs.rs",
+   "bytes": 7536,
+   "sha256": "9edb807505216cbe62c413b0ad45ca64077f53fcddc793e771fc95430f5e2c49"
+  },
+  {
+   "path": "assets/icons/ui/source/markers.rs",
+   "bytes": 5127,
+   "sha256": "b36cd9c2e2ed9a5f93ec59796d4873b8013cb36b40c4eacb3765251e173d6a52"
+  },
+  {
+   "path": "assets/icons/ui/source/navigation.rs",
+   "bytes": 10421,
+   "sha256": "dd79ae1fff84633bbbcec163717e60647e97939f814c34caac80046f8579d43c"
+  },
+  {
+   "path": "assets/icons/ui/source/pointer.rs",
+   "bytes": 1103,
+   "sha256": "f021b86836d8ae0cc027540a7a819fb4f370449c191fdb03f6a860b8f410b404"
+  },
+  {
+   "path": "assets/locales/ar.json",
+   "bytes": 537582,
+   "sha256": "24bc89ab02eee884688393235107efc65a10f9f8c6d8edb1f35a721f6846a27f"
+  },
+  {
+   "path": "assets/locales/bg.json",
+   "bytes": 210301,
+   "sha256": "30bad4f9d1b7a18a90a668d5dffe8624bbd1aac9682e13a8cc214df3bac4ad0b"
+  },
+  {
+   "path": "assets/locales/bs.json",
+   "bytes": 361267,
+   "sha256": "66981f96d43cfc2d86cbb7bb329a2a7a16166f2897e3c93727f85c8c48869b1a"
+  },
+  {
+   "path": "assets/locales/ca.json",
+   "bytes": 415787,
+   "sha256": "989150e14855a5689fb87aa9aa047150d216aa582b48e57b545fa06ae9ea3de6"
+  },
+  {
+   "path": "assets/locales/cs.json",
+   "bytes": 377673,
+   "sha256": "4f2ce8b6f4515c4c10d2dcd52eb0de963fd9f33a1fecb8210cf15a317d99cce3"
+  },
+  {
+   "path": "assets/locales/da.json",
+   "bytes": 363886,
+   "sha256": "4cbb60b6f12d9f631eb9ba80be31213106e2b3018096d1b0cad0bd19ef04219c"
+  },
+  {
+   "path": "assets/locales/de.json",
+   "bytes": 436951,
+   "sha256": "0cef1295e7d7183e13fdbadd2c2b33e62e6ea187174193417b058a2b4c843d86"
+  },
+  {
+   "path": "assets/locales/en-GB.json",
+   "bytes": 22946,
+   "sha256": "1e68ad1586047305ef485d704a8e24b5104fb20446c1f87f25fff8dfdfb78e20"
+  },
+  {
+   "path": "assets/locales/en.json",
+   "bytes": 403027,
+   "sha256": "1a80950400f161cf64707814b083bee0fa536153f5380450ae98c82bd6a4c443"
+  },
+  {
+   "path": "assets/locales/es.json",
+   "bytes": 396608,
+   "sha256": "8dafc2fa7656f6f5928a9f0c08d233b3236bcaf7d0dba92191c9b14fee11bdda"
+  },
+  {
+   "path": "assets/locales/fi.json",
+   "bytes": 398805,
+   "sha256": "b0fae7d1b84ead012eec9a0ca537bbfc2b6ff597b40e39ab0cc8c576f3e815e8"
+  },
+  {
+   "path": "assets/locales/fr.json",
+   "bytes": 397202,
+   "sha256": "ad8a4b17380d7f8a7c979bc8aecbf7aa9da92fbdab455d49a0810c98aab88dce"
+  },
+  {
+   "path": "assets/locales/gl.json",
+   "bytes": 376420,
+   "sha256": "4944419d6ce3dd24d0d259c32181e10ab9f7f556046cbc52b7295fcc5fbd11bd"
+  },
+  {
+   "path": "assets/locales/he.json",
+   "bytes": 512068,
+   "sha256": "a676623c828d308667fea70746a3695b834e86835110c3754172c2809547ac0c"
+  },
+  {
+   "path": "assets/locales/hr.json",
+   "bytes": 364274,
+   "sha256": "b9ffffddf48d0c9f9ad484e16412f5906a77404e63ff893b545497a66c90b179"
+  },
+  {
+   "path": "assets/locales/hu.json",
+   "bytes": 393461,
+   "sha256": "afcf001d81686b3d50fdf999e1f5922ac321ac095af0d1fb40d13e3dfff1538a"
+  },
+  {
+   "path": "assets/locales/id.json",
+   "bytes": 355820,
+   "sha256": "926ba33e20811f4dbbb98205bc892003800d1a68acdc3c5d92a1fdeeac347791"
+  },
+  {
+   "path": "assets/locales/it.json",
+   "bytes": 381889,
+   "sha256": "0684bd6dd5884b36d57690f285c3823e6ca62ab7a471e581bd949c684ad91264"
+  },
+  {
+   "path": "assets/locales/ja.json",
+   "bytes": 493085,
+   "sha256": "355c8b8292fed899668e29a1de74523b9622da083646e6b6a88de00085eba6fb"
+  },
+  {
+   "path": "assets/locales/ka.json",
+   "bytes": 735263,
+   "sha256": "ab826946f4aff6ae65cd7199426aecff814bc28ac4c5cadd0e100c5547626d73"
+  },
+  {
+   "path": "assets/locales/ko.json",
+   "bytes": 373048,
+   "sha256": "d2d4ad16d0564eb8b47e8e8bb252631d7d793d8142df9b6c9d8f7e812c148212"
+  },
+  {
+   "path": "assets/locales/ms.json",
+   "bytes": 358940,
+   "sha256": "1ee2aabc07b8436a3df9b5930748c6071002a22ebb1866d12cb578370a5b05bb"
+  },
+  {
+   "path": "assets/locales/nb.json",
+   "bytes": 359122,
+   "sha256": "e4d40ca8dfa23addb244529f247b08f33a45dfd4901c61b730679059cd8f0d5a"
+  },
+  {
+   "path": "assets/locales/nl.json",
+   "bytes": 375693,
+   "sha256": "2bad33c40fccd181c0d34a768f9cb1c3a2517295175323b4558af24e9b802761"
+  },
+  {
+   "path": "assets/locales/pending/README.md",
+   "bytes": 1183,
+   "sha256": "f8bc8a0f3887addf27ff6b10300c5e37b27802d7222768545396f2f986a4a38b"
+  },
+  {
+   "path": "assets/locales/pending/about-description.json",
+   "bytes": 1952,
+   "sha256": "2b2d89e7d1fe671902d9861727f6bcfb44b8145c9db9fff9b4d3a06a35bae996"
+  },
+  {
+   "path": "assets/locales/pending/press-pull-repeat.json",
+   "bytes": 719,
+   "sha256": "d405de76a9b4bce20dfce7edc33ec334bb546b20e73a0914c86384555227c6f1"
+  },
+  {
+   "path": "assets/locales/pending/rotate-protractor.json",
+   "bytes": 1823,
+   "sha256": "fc9ede77a6f30d50ea8115f6eea3ec39a86a2c992e6e28827eb7fb3ed05913f0"
+  },
+  {
+   "path": "assets/locales/pending/show-cad-tools.json",
+   "bytes": 971,
+   "sha256": "0b3672e316a86fdb79dda1d4993dbb1f9f385b41569bfbef237f8b31876d45a8"
+  },
+  {
+   "path": "assets/locales/pending/sketch-arc-pie.json",
+   "bytes": 3800,
+   "sha256": "90bf5cdf7649c66d20421c777721698b2fd760498229b394fea62807663f7de4"
+  },
+  {
+   "path": "assets/locales/pending/sketch-erase.json",
+   "bytes": 3423,
+   "sha256": "2bd3cd17eec3cd7037524bda19cf9e35fe34f0f38f5dc109162321bc7e25fa34"
+  },
+  {
+   "path": "assets/locales/pending/sketch-freehand.json",
+   "bytes": 3178,
+   "sha256": "e028d31d7052e18f5662f8400c554560656d344a9a07b32f707e6a0edce7d319"
+  },
+  {
+   "path": "assets/locales/pending/sketchup-tab-help.json",
+   "bytes": 5129,
+   "sha256": "5082985b70ac5cb0cdf7046a203e57d2a8129343b3550413d199354e3133b066"
+  },
+  {
+   "path": "assets/locales/pending/solid-rotate.json",
+   "bytes": 2330,
+   "sha256": "0eec864b7113af194da35013a9a0e5f21535802c92e52d6b29eaf38518ca9b68"
+  },
+  {
+   "path": "assets/locales/pending/tape-measure-guides.json",
+   "bytes": 1608,
+   "sha256": "f8ffa0cc8e67f62dd6cdeaac87f0bc0fcca0ef95e7141b58e8dfa20ca6beeea1"
+  },
+  {
+   "path": "assets/locales/pending/view-zoom-window.json",
+   "bytes": 5281,
+   "sha256": "9a5960cd26201484c449e99f9ae616f6c2b4b4ce28dfcd24bb16e939fd624bbb"
+  },
+  {
+   "path": "assets/locales/pl.json",
+   "bytes": 212399,
+   "sha256": "0656e6623ef0638c00acdeb5dd1872a52b587e864e407e4bde769ec40f211304"
+  },
+  {
+   "path": "assets/locales/pt-BR.json",
+   "bytes": 132320,
+   "sha256": "bbfb5f83987d97dab76f9bd0b2e039f42ad51ccc4a0aec0a8d67674a219216f3"
+  },
+  {
+   "path": "assets/locales/ro.json",
+   "bytes": 385646,
+   "sha256": "5ac077dae5ec7379d10199897864c373151ce4160e497957804e3d13155c9616"
+  },
+  {
+   "path": "assets/locales/ru.json",
+   "bytes": 534674,
+   "sha256": "89f41194f3cbdc6319969fdf6dd8629328ae5839ce3388a5ceba36230632f4fa"
+  },
+  {
+   "path": "assets/locales/sr.json",
+   "bytes": 507382,
+   "sha256": "d9e6e675db621c1aa4aecb3af67c978558b53a21376768b4aa016c09ea3bfccf"
+  },
+  {
+   "path": "assets/locales/sv.json",
+   "bytes": 362874,
+   "sha256": "99d54948190de7786f2f268ec0fa425cf8ab9c93c1816576bf0e45788e8eb5ce"
+  },
+  {
+   "path": "assets/locales/tr.json",
+   "bytes": 376183,
+   "sha256": "f168ddc26d2a2ce2df2826a7c32babe54e81e444aee40a7e0215fba36f297934"
+  },
+  {
+   "path": "assets/locales/uk.json",
+   "bytes": 562487,
+   "sha256": "f062ea6ff3227820a0c41ee6793920fb6ec08fd6815f94dc83fd1a8389b3e276"
+  },
+  {
+   "path": "assets/locales/vi.json",
+   "bytes": 506055,
+   "sha256": "4716a3490610a17ac389361df714aa5c8fc11a7a3d933cc57bfc290c2bd2022a"
+  },
+  {
+   "path": "assets/locales/zh-TW.json",
+   "bytes": 328365,
+   "sha256": "9293004b7dbc40f5e71bfc4d2c3e9776686c19b3688acac2b96ae2b11ac10b7b"
+  },
+  {
+   "path": "assets/locales/zh.json",
+   "bytes": 389607,
+   "sha256": "a2a0413d19646e012f41649fab873e5b83786cedc35be8ed187c4087f76c59c2"
+  },
+  {
+   "path": "assets/materials/library.rs",
+   "bytes": 1480,
+   "sha256": "d72dda7eeaf78418050ef1d13323a301c5d4ef3129d8f08cfd649cfcd685bc55"
+  },
+  {
+   "path": "assets/models/Canopy.ketchup",
+   "bytes": 188173,
+   "sha256": "06fcd71b1dcdcd0b0ad9aa1b3c04cca0f0524c546364444304bdb82a89e41a2b"
+  },
+  {
+   "path": "assets/models/canopy.obj",
+   "bytes": 27583,
+   "sha256": "135170573224a068dc965f0339097208c00594ba60199c56c353b3e34b9bbfdc"
+  },
+  {
+   "path": "assets/platforms/linux/io.tangencylabs.sketcraft.desktop",
+   "bytes": 623,
+   "sha256": "a9584306c77290e12ed1f7461c05ea928e0f0588290c5afedb37e5f4881b0d89"
+  },
+  {
+   "path": "assets/platforms/linux/io.tangencylabs.sketcraft.metainfo.xml.in",
+   "bytes": 2890,
+   "sha256": "137bc0be39cc9612e08adea137840f9455ecd3c15719cd2fac5ecba45341f9ce"
+  },
+  {
+   "path": "assets/platforms/linux/io.tangencylabs.sketcraft.mime.xml",
+   "bytes": 881,
+   "sha256": "8a65001dc0c2a7e71a7a87f914155aadf108cef349ccfea6769eb40524f7b50f"
+  },
+  {
+   "path": "assets/platforms/macos/Info.plist.in",
+   "bytes": 3363,
+   "sha256": "bbf808754fc879c0048a45152c08805ecb96bf6eb69adf74fda9c6282f10341f"
+  },
+  {
+   "path": "assets/platforms/macos/README.txt",
+   "bytes": 609,
+   "sha256": "9898809c9ed60474ff506bc20bd46da43e9d5bdd1653948471fb05d1b31d57ed"
+  },
+  {
+   "path": "assets/platforms/macos/dmg/background.tiff",
+   "bytes": 444368,
+   "sha256": "9b5e1afb4c128e06af501cc808a12512cc343182ba02f329d87b9499ae9490ad"
+  },
+  {
+   "path": "assets/platforms/macos/dmg/layout.json",
+   "bytes": 136,
+   "sha256": "858cc4c5b0507a172c15cc417be4d12d6d06712b97f21bad3441564bd97c0acd"
+  },
+  {
+   "path": "assets/platforms/windows/sketcraft.en-us.wxl",
+   "bytes": 981,
+   "sha256": "cad3aba8727a19a2f9fde1ba361e882dc7764b3d6030417c2890ae8fee920b6c"
+  },
+  {
+   "path": "assets/platforms/windows/sketcraft.wxs",
+   "bytes": 10739,
+   "sha256": "5a6b474344a39d9d4b60c39fc85497c4101fb17b0cff7aa8195d501dd60eb98d"
+  },
+  {
+   "path": "assets/release-notes.json",
+   "bytes": 15187,
+   "sha256": "64ae8730f6eeaabd950d0e219b2efb9545fe104ea95864c46e13eeb584b0f632"
+  },
+  {
+   "path": "assets/render/.gitattributes",
+   "bytes": 151,
+   "sha256": "0bcaa24cf0636dd804962ca3ee9d64a2d449a13a07d0f965e41432c22a3e4667"
+  },
+  {
+   "path": "assets/render/catalog/README.md",
+   "bytes": 962,
+   "sha256": "b344bfb1a43b18dc2665c853358dad1d5418dd2f4358c02a89ca6ad93320125c"
+  },
+  {
+   "path": "assets/render/catalog/capabilities.json",
+   "bytes": 58365,
+   "sha256": "b7040332702dc64150c040dd6eea88afa1c6831e2fb73654085081dcf3d4dde8"
+  },
+  {
+   "path": "assets/render/catalog/environments.json",
+   "bytes": 498049,
+   "sha256": "ff2a5b97be5a614cdd2387bef23be1fac5c82e9aa3f1daa103edb3e06af1a165"
+  },
+  {
+   "path": "assets/render/catalog/lighting.json",
+   "bytes": 338053,
+   "sha256": "54541066609fc61b6402b1219c8a9b6d80c42313fa4c6c55e894512cab089118"
+  },
+  {
+   "path": "assets/render/catalog/materials.json",
+   "bytes": 999531,
+   "sha256": "e2b590cf79501a8c4c1cad1dbf143a215a00fd8ceafcd5b038cc60364b60f5f3"
+  },
+  {
+   "path": "assets/render/catalog/quality-presets.json",
+   "bytes": 29542,
+   "sha256": "d57107708a673286fea1fe23611e0a7d97fe8694be80fd320143f97cafb9738d"
+  },
+  {
+   "path": "assets/render/catalog/scene-presets.json",
+   "bytes": 90113,
+   "sha256": "63f0da0476dd3c09f7c125d3f525582196525bd74289e2b18fc2c3f8ddad6466"
+  },
+  {
+   "path": "assets/render/physical/INTEGRATION.md",
+   "bytes": 8622,
+   "sha256": "cce63abc20361a69252b13a1964554a8ad52285ce520405784fc4c160f0a56b1"
+  },
+  {
+   "path": "assets/render/physical/README.md",
+   "bytes": 7762,
+   "sha256": "94171e73af6aee45bb2e0d72315485d160f225e5b973bb5d0b6b3ef58012c2a6"
+  },
+  {
+   "path": "assets/render/physical/SOURCE_REVIEW.md",
+   "bytes": 8545,
+   "sha256": "7b492bbbd17055b66abc6ef8c3e8b2b02367de7e701e9a5f5f150e31ae88eb20"
+  },
+  {
+   "path": "assets/render/physical/bindings.json",
+   "bytes": 640731,
+   "sha256": "0c3091163e3f563af9714b31ca2d9dd0f22643ec51d44dca8642174b8ee2b983"
+  },
+  {
+   "path": "assets/render/physical/exports/coverage.json",
+   "bytes": 1821,
+   "sha256": "49b2f8b6f679ca2dfb809c009e1f40317caee9f793a772ea6b1f4dce0cd1f008"
+  },
+  {
+   "path": "assets/render/physical/exports/native-cards.json",
+   "bytes": 213115,
+   "sha256": "c41bb4fb1458a23491625e443901d7e6590ac02d92fd3121aca8b5aabaeafffe"
+  },
+  {
+   "path": "assets/render/physical/profiles.json",
+   "bytes": 456535,
+   "sha256": "cc5aed75cbc852b8819a0d028f584efc826e960688302d96edfd790cf647b0da"
+  },
+  {
+   "path": "assets/render/physical/quantities.json",
+   "bytes": 4093,
+   "sha256": "8b0fb9784f81d6f577f653edde3912ca91f1a2c3fcd12031fef60967ed710f30"
+  },
+  {
+   "path": "assets/render/physical/sources.json",
+   "bytes": 26695,
+   "sha256": "3c57ec3a84a29499c39da9624fddf560f759b5c65ed25e5ef09c04e0766a2911"
+  },
+  {
+   "path": "assets/render/selene/ELECTRONICS.md",
+   "bytes": 4306,
+   "sha256": "49c094942156b160cde03b3685af6f012500b9a6dbf206c4d5503a0c84eb45f9"
+  },
+  {
+   "path": "assets/render/selene/MECHANISMS.md",
+   "bytes": 13707,
+   "sha256": "4adcf5ffcdeabcc10b0c3ac6a61d69aa08eba5647596c62c2f4e722e34f5da16"
+  },
+  {
+   "path": "assets/render/selene/README.md",
+   "bytes": 10284,
+   "sha256": "a86394d08e7e0c1bb79cea56e6af3ff7323a06ca29dc2668bbe9341c7f4cbf98"
+  },
+  {
+   "path": "assets/render/selene/RENDER.md",
+   "bytes": 12352,
+   "sha256": "d0ebfd68ab4af1e09bf17578addc660935e1ac3eb3dec62beb09a20a4184c996"
+  },
+  {
+   "path": "assets/render/selene/SOURCE.md",
+   "bytes": 7437,
+   "sha256": "13c51da5cba3485c9cb84b46f1531167799885e7321b912f1f5cb55ba5838f49"
+  },
+  {
+   "path": "assets/render/selene/VALIDATION.md",
+   "bytes": 20361,
+   "sha256": "c0f7bca1f58eed4640cb04eed63141463b5b6288edd3e9e5e2d73c5f50beb6a5"
+  },
+  {
+   "path": "assets/render/selene/licenses/UFL.txt",
+   "bytes": 4673,
+   "sha256": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002"
+  },
+  {
+   "path": "assets/render/selene/materials/appearance-pack.json",
+   "bytes": 139503,
+   "sha256": "2e10f886b283d434d1567ba99ff4acbe14d366da842b37ab4308d39ca6dcc224"
+  },
+  {
+   "path": "assets/render/selene/materials/appearance-pack.md",
+   "bytes": 15597,
+   "sha256": "cb7cc3111b512f81b0a27bffca7dc0edbb109f10fd05ad1f9c0513b2bc3aded2"
+  },
+  {
+   "path": "assets/render/selene/materials/appearance-swatches.json",
+   "bytes": 34098,
+   "sha256": "d76219f8542553288e2b710c1ec4302a3c57acf6c6363b8d18b16e9f96c511f8"
+  },
+  {
+   "path": "assets/render/selene/models/SELENE-functional.sketcraft",
+   "bytes": 280990,
+   "sha256": "b21e8a84198716ccfaeb185f48f3e35855c64520c42c83095ca95714ab2b8260"
+  },
+  {
+   "path": "assets/render/selene/motion/README.md",
+   "bytes": 11490,
+   "sha256": "bd09134f0d0a47d4f0222b09f1ab1a22f678cbcd559d4dbcbfea16b018da9371"
+  },
+  {
+   "path": "assets/render/selene/motion/interference-pairs.json",
+   "bytes": 338,
+   "sha256": "ad5044f19f13bf2576ec1165fd5cd59c172aed020b4b927d6894a6e3dbe404bf"
+  },
+  {
+   "path": "assets/render/selene/motion/mechanism-acceptance.json",
+   "bytes": 63330,
+   "sha256": "76b6751dc0685f67adb7f3b392341d91e2a2c053f04fe37994d13a5656441a4b"
+  },
+  {
+   "path": "assets/render/selene/motion/preflight-commands.json",
+   "bytes": 349,
+   "sha256": "da0ad26b147b6eca32dd094a77c9b375d66fe119081bce1c0bbfe547c2a0bdc7"
+  },
+  {
+   "path": "assets/render/selene/motion/sample-sequence.json",
+   "bytes": 8101,
+   "sha256": "36295a118f40fecb98dd0dd680cfeb4df41a2e2e4a6305841733c9e6097659ff"
+  },
+  {
+   "path": "assets/render/selene/scenes/README.md",
+   "bytes": 14063,
+   "sha256": "780867c019361c07af0b56b5b08c5cd958587c1f08cb7fc45d2456630657b127"
+  },
+  {
+   "path": "assets/render/selene/scenes/roles.json",
+   "bytes": 43894,
+   "sha256": "3e245c2c127c2dcc7638a2ca771fb2fdcdc49f2dd6b8840a71bec82b05d80d9d"
+  },
+  {
+   "path": "assets/render/selene/scenes/shots.json",
+   "bytes": 69176,
+   "sha256": "046b4a85b5921155c620466eeb4514d40ebf9f60456747430c5da9c37189354d"
+  },
+  {
+   "path": "assets/render/selene/scenes/stages.json",
+   "bytes": 59491,
+   "sha256": "79013ead08b0c42b5d985d802495bcaf719e573a263af4670072fa36565e595e"
+  },
+  {
+   "path": "assets/render/selene/scenes/studio-hero.json",
+   "bytes": 49755,
+   "sha256": "10c06ba5a90022e16b63ad70328c6103c0584dd07b714d4c805bd0843b93d088"
+  },
+  {
+   "path": "assets/render/selene/source/SELENE-showcase.sketcraft",
+   "bytes": 197025,
+   "sha256": "7e84222ae13d0a97f6962af99530e323dde1a91f2bf9124445505b5bd0bae742"
+  },
+  {
+   "path": "assets/render/selene/source-lock.json",
+   "bytes": 27498,
+   "sha256": "e47c7754ce3421299fa14c013f907d8551930139a7e758c8f35dfcae3afc368a"
+  },
+  {
+   "path": "assets/render/selene/ui/demo-flow.json",
+   "bytes": 24342,
+   "sha256": "86c9b0d46a761ee7c1863a1730cda59b7c54f50205232bb45e86cd7c43096db9"
+  },
+  {
+   "path": "assets/render/starter/NATIVE_ADMISSION.md",
+   "bytes": 6445,
+   "sha256": "6da86b654000c314f76df1a7fd7fa8ac37772c60b2171c8a0f633b71973e9154"
+  },
+  {
+   "path": "assets/render/starter/README.md",
+   "bytes": 8245,
+   "sha256": "e755899f5fdb51c6364bd0bdd81afeedbf3ff07a16b4d9a1ee183c9db47caa12"
+  },
+  {
+   "path": "assets/render/starter/VALIDATION.md",
+   "bytes": 8896,
+   "sha256": "c308c403fc2e3934e66b27581d941fb4f4b5997a54248eb270f65a6a411a9b8e"
+  },
+  {
+   "path": "assets/render/starter/environments/README.md",
+   "bytes": 8490,
+   "sha256": "b2adba5278273d02d15c0b16d280310637eb4eaac2704efa59d427755275fa5b"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/assembly-bench-soft.hdr",
+   "bytes": 115819,
+   "sha256": "648772cf8644b21cf93227d0344618ac7bb26490727136a60890c10715747bf4"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/automotive-turntable.hdr",
+   "bytes": 99513,
+   "sha256": "71ab28ff4664808148b322cb7b0908ae31689eda2986eb89f5ed38cf1f7db022"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/black-metal-strips.hdr",
+   "bytes": 61803,
+   "sha256": "8bf3c3f915cfaeb8ad6cae3259a6eeb89e1288c7ad47b2b44ed0cc46c29e085a"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/cnc-overhead.hdr",
+   "bytes": 62591,
+   "sha256": "25fb9b48d497b371d75256cc47704281a54d73a1b3dd80f56fcd8eebe6366597"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/esd-bench-neutral.hdr",
+   "bytes": 173793,
+   "sha256": "744fb423871db3605f95adfeaa7160c463afa0deaba93ec03a1eebf58ddf8a99"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/fdm-neutral-inspection.hdr",
+   "bytes": 105072,
+   "sha256": "aefa127830f27e829a86f5e68db223e38bcbcd6401d151fa9d0011d52f7928ae"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/garage-door.hdr",
+   "bytes": 102098,
+   "sha256": "27eb8fcbc8be6e4f1c63ae9737de924f2c3683569493ca8e8f11cea1c8eea85d"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/hangar-skylight.hdr",
+   "bytes": 112991,
+   "sha256": "d9885e23eb802e5e7a45bb988ccfb332f57f8abf48e5f80145123777d1017fb7"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/home-workbench.hdr",
+   "bytes": 85142,
+   "sha256": "a6be944c2a725519e34b6bf1ef1070c274a644ec9d796d688a2d7e35719b47fd"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/makerspace-worklights.hdr",
+   "bytes": 143986,
+   "sha256": "092595e5c0ba9dbe0b2da8b57a9b0009289e4d8eac652efb9d6472cac4fbb7df"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/mechanical-bay.hdr",
+   "bytes": 125662,
+   "sha256": "b6f6cc7d1cde1b0ed709fba7cdc74142ddcec11c93bd46bb44cbffed51fc52a9"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/neutral-comparison.hdr",
+   "bytes": 39116,
+   "sha256": "fde48bb84ba1f045ba5fc270ff6ebe4f0a516677e545f6ff3aeeabfb02e45872"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/neutral-side-softbox.hdr",
+   "bytes": 70727,
+   "sha256": "09a4ff8376eff857fb1c7181e99bdf69310358e4bcc024af37922ec4361f3156"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/paint-inspection-bands.hdr",
+   "bytes": 130670,
+   "sha256": "09fa36d40f67fb06c8d9af7c3b0c9f6977dc4f70a316d16d7dbc3474e47b4b9f"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/printed-part-photo.hdr",
+   "bytes": 120412,
+   "sha256": "593b9d1adad30917656095910b039c067de8ab83f4a8744ef5a1fc20c4e67e49"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/rework-offset-strips.hdr",
+   "bytes": 138006,
+   "sha256": "ebd3aa8277e8907a42318d082ce9703dfa811ae543dc8595974a3b0264cf0716"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/robot-led-editorial.hdr",
+   "bytes": 126219,
+   "sha256": "476918df9a2ec213f8de03b76ac9794d39e7d25ca56af7e1e5b376db2e22ae58"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/showroom-ribbons.hdr",
+   "bytes": 102314,
+   "sha256": "af6f479f9af614b15712fe7f3adf474fa081706d2f12073db6464fee4c1e4395"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/spacecraft-clean-bay.hdr",
+   "bytes": 145258,
+   "sha256": "8e6f212e5d44f8733cd03451402b9618bf5751e6efda05898e6adc6f617f9a5c"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/sun-free-overcast.hdr",
+   "bytes": 39116,
+   "sha256": "ea07b1d0ef708e8f7887676a1c22fb80c7762a6fce35185def6f76fdb720cf3d"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/vacuum-black.hdr",
+   "bytes": 39116,
+   "sha256": "9702e4cfb320b21df354de3c6ff96c127758a99ae0d0cb96e23b5f949d3e65b8"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/warm-table-window.hdr",
+   "bytes": 120525,
+   "sha256": "27d9bc2eb8b6e658a4038d54901c5047e181f839077e3b9a8f867c8bd8771905"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/white-enveloping-studio.hdr",
+   "bytes": 180031,
+   "sha256": "36bb4ee24d9c5dd98806469b04b226fbe9e46a9d5a86d0f90e9a001ae5ff2854"
+  },
+  {
+   "path": "assets/render/starter/environments/exports/woodshop-window.hdr",
+   "bytes": 128787,
+   "sha256": "e0e764c43c6194ccdd40a8f4dc9943799d6ec2af24858e92411bf17195a812cf"
+  },
+  {
+   "path": "assets/render/starter/environments/manifest.json",
+   "bytes": 67412,
+   "sha256": "05f838a90e936f8ce718a41c882063c0f864715bf5854f380a3a1848518a86e7"
+  },
+  {
+   "path": "assets/render/starter/environments/source/recipes.json",
+   "bytes": 50331,
+   "sha256": "a3ad984161186a268e720911a352d9145b7dbe23b7de561c85c570a5b4e0c748"
+  },
+  {
+   "path": "assets/render/starter/lighting/README.md",
+   "bytes": 9151,
+   "sha256": "14c7c7d63fdbe8eb979e55ba5ae4e703e93c964743ee1c0cc74842c3a8788f5f"
+  },
+  {
+   "path": "assets/render/starter/lighting/exports/rigs.json",
+   "bytes": 142343,
+   "sha256": "ca95b9ede7b2f3ca0e4fe23f22ade00865dcc95887ebc4daadcf9f0ee08d80a7"
+  },
+  {
+   "path": "assets/render/starter/lighting/recipe.json",
+   "bytes": 1319,
+   "sha256": "503d4c060ce4f54b27bf10297102a2e7c5353d3dc35d5e1128c7190a38a135ff"
+  },
+  {
+   "path": "assets/render/starter/materials/README.md",
+   "bytes": 15988,
+   "sha256": "06822e2afb4b719fd2d9d4db8db6bbbda414da15f784a9807db11cb76a4d7f4e"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-001/base_color.png",
+   "bytes": 40829,
+   "sha256": "a67822d67efa9598d6ce0d9db84c73d232c3219476d8ef7f4da07aadcced2c02"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-001/height.png",
+   "bytes": 409819,
+   "sha256": "ae17d2ea646a2d91b4b5ea8b4a5b58d414812319247338801891d896f0918778"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-001/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-001/normal_open_gl.png",
+   "bytes": 39057,
+   "sha256": "cb863cef7524b29fae44decf97e0b403e2da7dd365f94c37011ea7bf3b494d69"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-001/roughness.png",
+   "bytes": 37826,
+   "sha256": "3ce8cb1d6623fef855f783e4d79f9d57980632457c1686e8d650ae4099c48aa7"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-002/base_color.png",
+   "bytes": 35500,
+   "sha256": "2226753bfcc3a11ba40e7c54d3d5dfeeb4e5d96b06fc4a6934c8e94fab2f9be2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-002/height.png",
+   "bytes": 487484,
+   "sha256": "841b52bc334c233682df3b322f7501f3d419e82a69302ecb03f81ea385a7aa0c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-002/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-002/normal_open_gl.png",
+   "bytes": 12344,
+   "sha256": "e272f8bcbd5cb62d49c143a95ee00ad784e10b5b24ac5ae72954f6fc9cd29b9a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-002/roughness.png",
+   "bytes": 66633,
+   "sha256": "1c1fd197b1fcf66ba155788d6a18ee1d702b66bd96db994bd2952af139f0e2f3"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-003/base_color.png",
+   "bytes": 59763,
+   "sha256": "350d42b1f0dbd75c40425e8ef0383de4d21af6929cb5aac0f9b55afb148c02bc"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-003/height.png",
+   "bytes": 457291,
+   "sha256": "e8016d1979cca7bbb4910885d1f39e0a46ed143a751ef1ca451e9f1a0a54ecc5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-003/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-003/normal_open_gl.png",
+   "bytes": 114706,
+   "sha256": "ab24a41b9b8582ec3565a6ea15de467adc2475c95364626e17c423ceaaa02fde"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-003/roughness.png",
+   "bytes": 77706,
+   "sha256": "a910ef941ffe12ffc4e4e6f19b21e420c8932385d461874ab194822af2e61760"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-004/base_color.png",
+   "bytes": 90923,
+   "sha256": "7f4dd7b2f3a5acc7b5789c59fcacaf866ea2d882cbef5fa2113271142675fd4d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-004/height.png",
+   "bytes": 187390,
+   "sha256": "0c2cdc6475bdcc4a54c50114799f8d86122f42c342968eb4a995b50c009499ca"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-004/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-004/normal_open_gl.png",
+   "bytes": 50910,
+   "sha256": "3ccfb6163ba5479dc3690420da51e2940e0bc49e2d3477bec469ee1731c720a3"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-004/roughness.png",
+   "bytes": 42014,
+   "sha256": "bbf66df49a94571b6b04d19e0be7c1a342298277acfbb957017cf3c39a7c8b6b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-005/base_color.png",
+   "bytes": 11615,
+   "sha256": "c0bb04d7c3b47f2b7fd5112c48fb60a8bf14aff2dae1ea1a36c2ae992fdbc0d7"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-005/height.png",
+   "bytes": 62615,
+   "sha256": "290b2ac3562ee86c271a1f3d237d75b2a21c772248e0e5bdf3c93608017c829a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-005/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-005/normal_open_gl.png",
+   "bytes": 17735,
+   "sha256": "86103a84eb5abd5fa961f468a4f6a33962e5c0decc52395370fb7ab75adc1d24"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-005/roughness.png",
+   "bytes": 10836,
+   "sha256": "104edc16834c8a301813b947e470088f85bb482553924b3ee329fde15ab33417"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-006/base_color.png",
+   "bytes": 6811,
+   "sha256": "acc6763ce8f458b151aa253c1a3a97dbe73a5d516843386de5a4a9ec5954a429"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-006/height.png",
+   "bytes": 54971,
+   "sha256": "5c9ee0427010ab17d0221867496b83dfb12ab955687613bcab82393bdf24e66c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-006/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-006/normal_open_gl.png",
+   "bytes": 10769,
+   "sha256": "8cd207a2eaa52bd520be35fffae88621a7eef636b872ba3cdd74dfed20d4cbbc"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-006/roughness.png",
+   "bytes": 4189,
+   "sha256": "295b703662ce2cffc53e378c21271d6933df5d899c40105140a5b8d67bd24297"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-007/base_color.png",
+   "bytes": 49922,
+   "sha256": "e7512f7490f4187627427a7671be23b8f0abcbb6c7df16a48e00d8659029c168"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-007/height.png",
+   "bytes": 450316,
+   "sha256": "81d0d8f6f694f06808c8a61b3be442c50b6ccf542579c205e668a541fa327fec"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-007/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-007/normal_open_gl.png",
+   "bytes": 102456,
+   "sha256": "d9df47f7e4052a452cbfb031137e83507c9623d73d1154245e11b28530052854"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-007/roughness.png",
+   "bytes": 72065,
+   "sha256": "be1b0cebf761e92ec539ed660b7f2a45773961f6aa6bf3c173840dbf217e0963"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-008/base_color.png",
+   "bytes": 37636,
+   "sha256": "71f7f52013f3999d7046579ef93908396506be5a4b5763f65c8753ab6bdbcc82"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-008/height.png",
+   "bytes": 412244,
+   "sha256": "36eb471b868b5ed92f13b5c848847f9927a1cb4695a1d44dd6bf4c2b825dc5eb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-008/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-008/normal_open_gl.png",
+   "bytes": 41789,
+   "sha256": "648a22726bde152cdfeb19d87067c332417c43506f12967ca3345902daef06e8"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-008/roughness.png",
+   "bytes": 41088,
+   "sha256": "288b9fcf8d08135779c6e600c3600118d6d9f8719ffdb353a9a18dc7d8ac841a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-009/base_color.png",
+   "bytes": 46743,
+   "sha256": "60990bcda01728db3838755d58ac431d77b0f1b339f46dbc0e99769dda3bd1eb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-009/height.png",
+   "bytes": 401271,
+   "sha256": "23ebfd1a1eedbd62df9a1d5bec86584cb73b309e47255f5c0df959429796434c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-009/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-009/normal_open_gl.png",
+   "bytes": 39037,
+   "sha256": "c4a874336b80f7d814a2371a507113d26c56af29ddbda80629a5c6caed9e791a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-009/roughness.png",
+   "bytes": 31477,
+   "sha256": "9f0b7daaf53a92673a28dd28af6992ddb861d59e92e2192c3e09de4822d6b808"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-010/base_color.png",
+   "bytes": 15500,
+   "sha256": "ae031abcc1f49c3e85732e20112296b816dcab98c6b84f1867500d28a6693f32"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-010/height.png",
+   "bytes": 61509,
+   "sha256": "f5916b8a2903503b392260574f9311ae5675455cd0e79da08aba45e1c84fa247"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-010/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-010/normal_open_gl.png",
+   "bytes": 12762,
+   "sha256": "e9bc938c58b4c25f21012231d90a7b8c6d8a7ef0678da08975692997eee4ed57"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-010/roughness.png",
+   "bytes": 10491,
+   "sha256": "72841801e975a338322b1c0cb989120fdb14c47903410925f3882ee5318b6710"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-011/base_color.png",
+   "bytes": 55460,
+   "sha256": "fadf9edde11f70d97ef600337c1bfde9c8d8a6ce361d731ca7cf4fa10f379e34"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-011/height.png",
+   "bytes": 412428,
+   "sha256": "5266225b90d19b6ab7a3d86035edf76c9580d7356eda4af01b5cc5142ecc5877"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-011/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-011/normal_open_gl.png",
+   "bytes": 48324,
+   "sha256": "e07cf084efd6907e7bebad193f5abb6b7a180a6d3ef2ed8745d093af694c7ef6"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-011/roughness.png",
+   "bytes": 33076,
+   "sha256": "74a7c5488f0d7dac7000d996c990bc30de1fb865c2c7ddcdd2b29a34031e34e1"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-012/base_color.png",
+   "bytes": 37250,
+   "sha256": "140442a0b3b8f03cc2eac49c3752bc114474420094e5a38f4c62d2250c89cb63"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-012/height.png",
+   "bytes": 228696,
+   "sha256": "e10e45fc73f62101245c209cd9b4f5da94a8ef5153788dac9018fb40135b6c07"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-012/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-012/normal_open_gl.png",
+   "bytes": 53287,
+   "sha256": "ab7147e9fda33fdb4adb29527a2ef72d75ed6dbc1d36ed5ef6b4fb761e3f32af"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-012/roughness.png",
+   "bytes": 36073,
+   "sha256": "c0ef0a3ff4678eba754fa00a80e7d0e48a31ec2f99a79bd856afba390ea7cad0"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-013/base_color.png",
+   "bytes": 40003,
+   "sha256": "d1ce0ba7496d4bd5a7c7e616424ca1ec58eb57d90b6315680547ef6c2a45822b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-013/height.png",
+   "bytes": 453955,
+   "sha256": "d706ffdeb6a9623cd02e458e0beb5ba6047aa5df42cc00fa5c6db2f32e020309"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-013/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-013/normal_open_gl.png",
+   "bytes": 43652,
+   "sha256": "faaecf3ad1c6292c2f8eb1e40aceb6e766ff51443aa891b134f22b92737e0a88"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-013/roughness.png",
+   "bytes": 71317,
+   "sha256": "786e6187f37a154f6c54059f759e01fda3c69bf421b63e3af8bbba6e9cde2389"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-014/base_color.png",
+   "bytes": 52213,
+   "sha256": "a58ad9f6458be010515356667aed3134153eeed278828113bbe64ee419c83326"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-014/height.png",
+   "bytes": 457086,
+   "sha256": "8457ccacee739cafa3bdfbfd65d95cd898cf1adfdbdb95d9e68534eac8b488d9"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-014/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-014/normal_open_gl.png",
+   "bytes": 170644,
+   "sha256": "f8a2b166d04ad4bcf4a5d8b961b9c4b16ebb8663e2ea8ecde285eeadf3bc0f0f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-014/roughness.png",
+   "bytes": 83709,
+   "sha256": "004cc3fb88fe00b36fa9463b91a300b2957933c51633135da18df39012b064b2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-015/base_color.png",
+   "bytes": 40797,
+   "sha256": "286b9e46068ea63770de59412e881f26e428418679f1ae3d4db47edd8bae1f6f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-015/height.png",
+   "bytes": 450210,
+   "sha256": "07d5cdbf53f3ee5581f3e59fcd14928e656599500cf87d5c0ae480f122c91dc3"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-015/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-015/normal_open_gl.png",
+   "bytes": 37245,
+   "sha256": "f958938aab87ff752f1b3cfa54ae1ea0f40b87b7dd42007528a0d9f18c800ee9"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-015/roughness.png",
+   "bytes": 61123,
+   "sha256": "17c4fb2300614c49a85fd4a86b753f54b4b94722becee04268f9dfc0a6211b17"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-016/base_color.png",
+   "bytes": 96302,
+   "sha256": "da51b1066df15d02363232574c5fe899c75ed39e764a48f1e7ee90bd51b3c9b8"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-016/height.png",
+   "bytes": 439678,
+   "sha256": "118596d98c2eaed39cbd9e105316cdea084df9381aa6e9d2a29605e55b075900"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-016/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-016/normal_open_gl.png",
+   "bytes": 149697,
+   "sha256": "6cb8d5f8ac48e27a0019800f745b523ae8c217c8bbe5deb47f61a57c2c60fa69"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-016/roughness.png",
+   "bytes": 65528,
+   "sha256": "a2c6e002cc79e61fd5a32649e3fb673fa555fee8c7f75567e79ad3c1adbf9436"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-017/base_color.png",
+   "bytes": 40833,
+   "sha256": "ade490a51333b60e1d761e959d9899241f5144d4e267d6f218b677b0f961a188"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-017/height.png",
+   "bytes": 446797,
+   "sha256": "7395e6f46f5e7904d378be31f6a4d74f43cf990671cf53dad16d658de221c4b5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-017/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-017/normal_open_gl.png",
+   "bytes": 77878,
+   "sha256": "40fc4a2c911a9c7311b650df93b06391a5c89205f58a77615edede444b338a5a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-017/roughness.png",
+   "bytes": 58576,
+   "sha256": "2c8f3f7aa4ca6207b66c47602cdcf599a3016ac890b92022cc97f46d3ae3b668"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-018/base_color.png",
+   "bytes": 34541,
+   "sha256": "d5163a99dffeb2ad56cbe24315e6778bd3cb6d1eb9fa54aad6169565488340ed"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-018/height.png",
+   "bytes": 406219,
+   "sha256": "52ad7cc0fb88d67a4f972bdbfd951facbfcad297cffe58162a7e8d65b00ebd2a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-018/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-018/normal_open_gl.png",
+   "bytes": 38523,
+   "sha256": "e5e64f84ed4b99d2e2cb6c37ae9757884ea35d1fb168dac50457483bffe1df48"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-018/roughness.png",
+   "bytes": 37151,
+   "sha256": "75b8c2d6065395cad049f0d316c599047ae2083cc186aaac8578240ce71484be"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-019/base_color.png",
+   "bytes": 40537,
+   "sha256": "a1fd7f0178b8c60ec5b954501f0d07f16f29cefbe50891e4f1bc72f91f207b69"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-019/height.png",
+   "bytes": 452157,
+   "sha256": "3e4f8551479c0b0329d80c44125ede465fe96d920aff010fe8d9e236659be90b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-019/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-019/normal_open_gl.png",
+   "bytes": 77219,
+   "sha256": "5a9799b1716657f08410f793ca2d06c028e713cc602ff28016c02095eda13395"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-019/roughness.png",
+   "bytes": 66882,
+   "sha256": "ff770ecd34ddd60c86ae0bf5af34eb4e645fd520f7c8dd270c7d0ca88c223dd5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-020/base_color.png",
+   "bytes": 59847,
+   "sha256": "72dcefdc099a23c7906e574d5d3a5fe81115ad223f44424fc8755420e17dd7e2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-020/height.png",
+   "bytes": 456694,
+   "sha256": "f16e4e97b9003ece2561bc6485de3492dea45099a96cf2af4607fa320eb2cdcf"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-020/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-020/normal_open_gl.png",
+   "bytes": 138352,
+   "sha256": "1a5dec36a975fb1e0305e9b66ece63e49b436a310af196ce35d3078a9352fedc"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-020/roughness.png",
+   "bytes": 70092,
+   "sha256": "85298fa8fcbb4ff47dcb054fe51e8998a4d44f12d6e64454c4e6b5063b40aabe"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-021/base_color.png",
+   "bytes": 8344,
+   "sha256": "5b99b028efbd21928b04ac311d58c8a18b57cff645a89c8a10cc490cb848b22d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-021/height.png",
+   "bytes": 61470,
+   "sha256": "0a99636947348e41f4bd76c6706dc6dd402198ca4bcb2df4911cc49b168924a5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-021/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-021/normal_open_gl.png",
+   "bytes": 13823,
+   "sha256": "25a433f1209789802c8710cf79f7e7a73761c4b8e5ed3966cbb89866422a5081"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-021/roughness.png",
+   "bytes": 10224,
+   "sha256": "ecfd517bdf5c11c942cc47b5728b754ee5f783559df1ae0a04d6e8b243d277ef"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-022/base_color.png",
+   "bytes": 16225,
+   "sha256": "36e99d189f33bcef2a6a4783409104dd57fa1dd23ff97a2aaea27fba4e069625"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-022/height.png",
+   "bytes": 61451,
+   "sha256": "92b165e39b3203f5247cedb3a1e74e858b9745c77153a6b0050eb6d798b4c0cb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-022/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-022/normal_open_gl.png",
+   "bytes": 13113,
+   "sha256": "02112cdda91b28d3546a0830412df5e34165a86dcd08bac3661eb2bdb0eaac92"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-022/roughness.png",
+   "bytes": 10366,
+   "sha256": "9ba907b20d979ee281fc37430cc3028beced3e17274e00d082ec81de6dbb79cb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-023/base_color.png",
+   "bytes": 60869,
+   "sha256": "8b948a0ac29a6d0683bb46e26c3608359f5b1a583be28185f817dc95237e8c8a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-023/height.png",
+   "bytes": 451202,
+   "sha256": "b4b3bf2c5da33985c1923efd99c1732ded431289a35ce4660cbf0d2714bda476"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-023/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-023/normal_open_gl.png",
+   "bytes": 80502,
+   "sha256": "04a9a5b8e9088734d4e30143a473f7ab30e8f1c6affcfb938a76b874ea15f78a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-023/roughness.png",
+   "bytes": 61988,
+   "sha256": "e7e3f74144d8cc534b51ac40434e63742e8949644d5131e4c9f069e609bcfea7"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-024/base_color.png",
+   "bytes": 43211,
+   "sha256": "00a2720ae6bd7725694b1383782ba970c95fd9e3d4c05e8574ec9d2b76ffe32f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-024/height.png",
+   "bytes": 450462,
+   "sha256": "98989458a0b514ad72b3db07a5b251f597b3ec2ba1a6fd6020f0faf3397bbbcd"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-024/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-024/normal_open_gl.png",
+   "bytes": 103388,
+   "sha256": "8ec4959cc4ce0c93afa3cd8563287ff29cb3dd76960d2a72e296b2d8bba54c84"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-024/roughness.png",
+   "bytes": 70451,
+   "sha256": "81b51b95294b6e15503bcfb50a6830aa22171aa38be81432f6ddb2dc9fdd1a85"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-025/base_color.png",
+   "bytes": 9075,
+   "sha256": "55ab180a80b00ee31543ac8597275a5ec9c689b02bf730674a6cc64df803d4f5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-025/height.png",
+   "bytes": 61597,
+   "sha256": "562f2117c5c7a244d7612781e04ac66fdb7b70532928ca673ec1a1b16d38ee0b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-025/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-025/normal_open_gl.png",
+   "bytes": 33465,
+   "sha256": "02bef7d20967c82c2cc83ffdb286a64fe399ac5dbe55892213030a9dab15ec9c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-025/roughness.png",
+   "bytes": 4711,
+   "sha256": "33812d6de5a6015164a0d7d1062507df1790ac3a12569c99e834cb76f492ab4f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-026/base_color.png",
+   "bytes": 86662,
+   "sha256": "74097ff571fcc64abdbccca0897b565ce6484befb5099f78fefb75f3980f1381"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-026/height.png",
+   "bytes": 188483,
+   "sha256": "1b73c135903f0b3bb86f1b880692aa2f4171fb224daee035f78d87976b55d2a2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-026/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-026/normal_open_gl.png",
+   "bytes": 128599,
+   "sha256": "ecb31707a952d3685c0b22280ffb008713462a7095ca302c2fd6cee78d6d6cbb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-026/roughness.png",
+   "bytes": 39613,
+   "sha256": "d4d232641592e651cc9d92888fbaa86dca253c61354be6b5971f412b115028fe"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-027/base_color.png",
+   "bytes": 136447,
+   "sha256": "326be0488f641a4e8bcdaa7b8d9563d6edd63a9d145462b60e7dd50c2266d3db"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-027/height.png",
+   "bytes": 301823,
+   "sha256": "e336f31d492fbce1e22ac6524283d0e3a595d9599e281e6e58f3f947817ef4ed"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-027/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-027/normal_open_gl.png",
+   "bytes": 71233,
+   "sha256": "466792c7155ca4f797b65e4d4b73960b826644d323cc6a5fa45c28a7ac08ecc4"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-027/roughness.png",
+   "bytes": 35181,
+   "sha256": "d3c3f02d59a8c6a667aa4c322ed38ed34204ccefee0eec384058acfd875bee4d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-028/base_color.png",
+   "bytes": 107454,
+   "sha256": "b15bae6e756285a1724f9f2026b04e2fd47e7f6bdc63f04c866dbf47f795b749"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-028/height.png",
+   "bytes": 336224,
+   "sha256": "6cb902e43758844bd0e562b27849c129216d9783066882a5d06c20bd37b4df69"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-028/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-028/normal_open_gl.png",
+   "bytes": 55143,
+   "sha256": "d86951ca5687a3817e4ca828ad27a25e486e103355139ce841ab597329b8338d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-028/roughness.png",
+   "bytes": 25926,
+   "sha256": "3539141303525258ad53c11237611e9cd9d28f43f4c5461d141b5c947fbded68"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-029/base_color.png",
+   "bytes": 116596,
+   "sha256": "5201acead5db076481ad176f6b37df3e6b12d8a4f757d359134d2c0e5a685c39"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-029/height.png",
+   "bytes": 323078,
+   "sha256": "e95216e447466dc7053c2539e6cead0f4cfd667289dbedf7f35e70d232d18c10"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-029/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-029/normal_open_gl.png",
+   "bytes": 63802,
+   "sha256": "2c0af36a1d95e52d3d388befdca4988ff9cd0fd0c587c2d7aa316e4bee9800fd"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-029/roughness.png",
+   "bytes": 35784,
+   "sha256": "6124942d3948103f121a00fb36a5b00d9a3be373689a80f85572a2345e6c890e"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-030/base_color.png",
+   "bytes": 134505,
+   "sha256": "cea5b379aa75e33276dff45c6ecb8be805356971c75640ace8f8488c5b5e832f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-030/height.png",
+   "bytes": 357192,
+   "sha256": "f3a7b6178f72c14e1913ad94fe6467bb67d03238048052c561a95c793c7d0597"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-030/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-030/normal_open_gl.png",
+   "bytes": 74804,
+   "sha256": "d0b6b2a2e38ab3bb69e0ea9dd96460a15dde7ceb392feb77f275d651fd1483af"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-030/roughness.png",
+   "bytes": 37313,
+   "sha256": "557c3a7382bb9d75a3f78a7c3f34458ee31aa63e8b8b0b036666589f5c0132f4"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-031/base_color.png",
+   "bytes": 121119,
+   "sha256": "464fc499a3eefc429f15e4c553d5ce42ca52dfea19001056bf65e7f787b530f2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-031/height.png",
+   "bytes": 57194,
+   "sha256": "18725a650a21648fd376bd84cce41f5f3ae3d12465e23258893c5c4a04ade9ad"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-031/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-031/normal_open_gl.png",
+   "bytes": 19382,
+   "sha256": "042048d20ffdc202fa8387153283ae7fa54d3a8f41efc93463607a4b3a6f8fec"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-031/roughness.png",
+   "bytes": 10026,
+   "sha256": "678da75dd6d3610c5b1914d424eb7b76c04fa9974e395a5b0421c4a5334511f3"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-032/base_color.png",
+   "bytes": 137858,
+   "sha256": "cad8b443d56d19299b9c79baf27d417606423a347c529aa13b4570f5f60baac5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-032/height.png",
+   "bytes": 62640,
+   "sha256": "d2710e57f10abb7f143bf72dd0d41baa60f395157e08992f2f6c04025296d0a5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-032/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-032/normal_open_gl.png",
+   "bytes": 32271,
+   "sha256": "c35f7056bd80a3b949818e5107cfc2bc9c84ae96061a6fe4333037d920cde062"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-032/roughness.png",
+   "bytes": 13462,
+   "sha256": "957427cac9da972809471c977cc55094e420b952e1db9f4abdb7f1aec701f028"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-033/base_color.png",
+   "bytes": 31514,
+   "sha256": "98ce13e006e8a75bd711f2357c2c5bb09071dea5e9dae15d95cc23c7b9ddc981"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-033/height.png",
+   "bytes": 108526,
+   "sha256": "a1f35459933d191ba228a438b2ce49eec638afa68fc76dd86f85529b28fed4cb"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-033/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-033/normal_open_gl.png",
+   "bytes": 37936,
+   "sha256": "4955db1dcd600971dc336d45fa50fd12862a7eb97f608153facefe46205d1de4"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-033/roughness.png",
+   "bytes": 10840,
+   "sha256": "26b0209d92edb9bf1c4f5aafe0a67d06e51c39b0addaeb3a0893a52ce70dfcc7"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-034/base_color.png",
+   "bytes": 38265,
+   "sha256": "115795559ef9c24db3b30bdb7cbeec9c32c263374e95c9c3011240251a5184ab"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-034/height.png",
+   "bytes": 111198,
+   "sha256": "ec656f1150a87471fc474d3690246bbece1ecc7f7cbc875d2921da356a56a575"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-034/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-034/normal_open_gl.png",
+   "bytes": 52977,
+   "sha256": "a64fc59416dd40eb194c79ba35cf8cb4ffc6ae566781c788d2c9119a61f058e8"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-034/roughness.png",
+   "bytes": 12853,
+   "sha256": "06597178f94445bdb1cc7abc92b389379658791f59499f26afa3047002a9c05e"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-035/base_color.png",
+   "bytes": 79598,
+   "sha256": "d7756f0359cbd151eff93a28de8a0bee2a5534f95040612ba716c9b54f329f2b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-035/height.png",
+   "bytes": 215587,
+   "sha256": "4ca37a39dcc44c7a57546d34b350f6dee126793f18b79fe4ab1bc0a2c3c9a260"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-035/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-035/normal_open_gl.png",
+   "bytes": 82847,
+   "sha256": "f7fea2895516eed6234eb024b1b70c60311ecdff7b30969b0e81d7665fbe888c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-035/roughness.png",
+   "bytes": 30906,
+   "sha256": "e9f3a1a0469100e2cb29d266b385a6da0d6641004a3ae292306762f4dd163e51"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-036/base_color.png",
+   "bytes": 70123,
+   "sha256": "a1f5d4c695f6c579ef1fa191bb361a0edea70f8693f677cc73bf61a2389db2a2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-036/height.png",
+   "bytes": 436334,
+   "sha256": "c7461ae845f065b5b0ed52104eef5aa5dfe681b7c679a747f0e6a4f7e4216353"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-036/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-036/normal_open_gl.png",
+   "bytes": 44042,
+   "sha256": "8476b440effc7e05788a3a03f02d2f3e7386fb316c4b78e546418cad82555003"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-036/roughness.png",
+   "bytes": 49904,
+   "sha256": "0d0390ea6e3a5f57c8bf78699bbea1c07a5b265f197ccd3e966c9e7373d472f1"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-037/base_color.png",
+   "bytes": 72755,
+   "sha256": "4e2b5077d97f31bd4090dd21acf868d511366a5c80a2c5e4fa6507b0d0c333ec"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-037/height.png",
+   "bytes": 431507,
+   "sha256": "90e4b9c522aba606c55d0988a64e5edb0ba96bdfed36cdb591d4cb165638a3e2"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-037/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-037/normal_open_gl.png",
+   "bytes": 50090,
+   "sha256": "1927c25256ae5e58cd04b2293022528621edfca1c4d749f18d6765d76ca35250"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-037/roughness.png",
+   "bytes": 47231,
+   "sha256": "9a60a59ce9d760820edf5f5019a808d28eef14e3607a1a93a5c39093c3e49eaa"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-038/base_color.png",
+   "bytes": 44105,
+   "sha256": "df783a970eb42a9c9a875934c8cc9289438a7fe17d21ef6f0d7a47e723c18077"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-038/height.png",
+   "bytes": 452380,
+   "sha256": "3d3058e479a9dbb22ea20a944e861c468be82d8d4829df1fb665eb4bdb4b9350"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-038/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-038/normal_open_gl.png",
+   "bytes": 88739,
+   "sha256": "c653f73c39b972970d394edaeeb791e9ec3f7cce4246106a697c4f0677fc1277"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-038/roughness.png",
+   "bytes": 63707,
+   "sha256": "8fad980cd8884292c6170a68cc1dcb1202533ab53ef65310d80b78df33534474"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-039/base_color.png",
+   "bytes": 39083,
+   "sha256": "9e196b4d698482318acee111aeacc3190445ff1902bea684bf0cf78cd1355ca8"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-039/height.png",
+   "bytes": 447077,
+   "sha256": "e3402e2998f5a2cbfa88b7c9997e25657e0bc962b20dce512bdc0995de6d4750"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-039/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-039/normal_open_gl.png",
+   "bytes": 49157,
+   "sha256": "827e2279b860e4e4dcd0ba0b9bbc52ae2b5b5d188859e5e91fe28c358dabc9e5"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-039/roughness.png",
+   "bytes": 65037,
+   "sha256": "2ee6798d1a12eb99e8c71d38f5bfdc4883c2b88a14d6d89dabffc0105b47098c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-040/base_color.png",
+   "bytes": 9111,
+   "sha256": "619f2dcd5d37327e99f6ab633669bebb985b4558f51507159f209f6d3e624827"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-040/height.png",
+   "bytes": 342956,
+   "sha256": "2689f4ebb538d3362f0cf5bc7bd14c48c73c041390d18514595a159d677dd78b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-040/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-040/normal_open_gl.png",
+   "bytes": 83447,
+   "sha256": "c3047bc56c87c734bc12112159301ae22b2a5b3498dd91214d2d1bba299bf81d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-040/roughness.png",
+   "bytes": 15117,
+   "sha256": "7ecf0758c2f29868db38b4423f4b6f71f9d863d903e8d27f03a35ded1283ba41"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-041/base_color.png",
+   "bytes": 9733,
+   "sha256": "6ae177822f5c3f5b58baf465c7e310b69e16967ef8904ed9b4a4ec055c6220ff"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-041/height.png",
+   "bytes": 397777,
+   "sha256": "f24dde49dcb55ab1ee14dd5e2b8864b415c2d4269e7aec856c0ca54f9e031601"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-041/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-041/normal_open_gl.png",
+   "bytes": 128326,
+   "sha256": "4e19e02b7564fff5916eb8b6fa385b68b8ae4e53daaf361ec21759286fef3744"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-041/roughness.png",
+   "bytes": 20748,
+   "sha256": "edc93d7d592c8f79fb83c3d65a5c0a9f3483b55a85a367d939481735e4032cc4"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-042/base_color.png",
+   "bytes": 7445,
+   "sha256": "3deaf9dac2a39c02354e794ea10b020bbf91035fe150121b866b7c07039968c7"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-042/height.png",
+   "bytes": 343153,
+   "sha256": "0178bca99fa64eaa12d3f462c30d1486d8c6ac72cd4828c471c39fbd1bec60ea"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-042/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-042/normal_open_gl.png",
+   "bytes": 69188,
+   "sha256": "af4a54ecd172e06ea7be777c0c1cc699cf3e53f0f049ec6a5b54bb70254363a8"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-042/roughness.png",
+   "bytes": 5947,
+   "sha256": "554d1c1165ab43a810ed886b5a7fff3ec0dd0c13d6f488ecae90ac4dd9050003"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-043/base_color.png",
+   "bytes": 8282,
+   "sha256": "90120529f2d9ebfbeb7b9974a6b3397d7fc0c85d1aa4d34231268dd2b25f600b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-043/height.png",
+   "bytes": 343474,
+   "sha256": "466715e5934b505670b2aef251ac75e5c3ab3b077e7c00232fa5a5fed6cb0b0d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-043/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-043/normal_open_gl.png",
+   "bytes": 82831,
+   "sha256": "50aa2d80697db67100f86e5c2fc11ba7619335bd18c4653cbe29b0698830c61f"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-043/roughness.png",
+   "bytes": 6728,
+   "sha256": "a3736744fd48a80c057f3449d52af78c431506c2706d061b16a34b9a544e0db0"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-044/base_color.png",
+   "bytes": 49731,
+   "sha256": "4919194f934931c09e811ca0946f49387d49c1ab6c704f5f8d86959f636abee6"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-044/height.png",
+   "bytes": 453166,
+   "sha256": "41f4051f3d36e40cacb069f156d303e608fd827821f7bcf01d8cf6a274861015"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-044/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-044/normal_open_gl.png",
+   "bytes": 145414,
+   "sha256": "a9ea5883bf8ca77cdaf5629e19b4897eaab8a95079aabd6d51a36ec93f55ef9a"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-044/roughness.png",
+   "bytes": 63066,
+   "sha256": "c870b8703bb77689892e51019080e2e0c5209c9b6fddf6f284ccb3b3d3a743cf"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-045/base_color.png",
+   "bytes": 44071,
+   "sha256": "a3b4d746424284cdd61a4019bdc9b161fd801ec628bce575a2ec0a12e78add50"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-045/height.png",
+   "bytes": 452611,
+   "sha256": "148eb91fa262df741be9357284b5971211131013185637cba054d866365c9345"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-045/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-045/normal_open_gl.png",
+   "bytes": 57199,
+   "sha256": "db94c3dc000d216bf5ec538bbb40373c585c020b534b4128aa2cb43f97f39e21"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-045/roughness.png",
+   "bytes": 54838,
+   "sha256": "e6b482d7312dbec155fb63b720762eada985cb28d84b1b7dd9158c0c3dafcbd9"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-046/base_color.png",
+   "bytes": 4564,
+   "sha256": "8fc5baf712c5b7eadfd56b07a30bc084abd52fd1063fc877a8555ff9f2309379"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-046/height.png",
+   "bytes": 427112,
+   "sha256": "6a7e1c448d85f091db0a13dccffde900d2952730188475f4b74b11b419b7f412"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-046/metallic.png",
+   "bytes": 919,
+   "sha256": "bcd735b2fd94028e2f7b9109c5d6a2180c7128ecaf1a8ccf2e0b08788fda9493"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-046/normal_open_gl.png",
+   "bytes": 151601,
+   "sha256": "809bc7dee0bda61703f3a11164b9a205af92ef6a0056b555b026726b084e5cd9"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-046/roughness.png",
+   "bytes": 50243,
+   "sha256": "8ca3d2951a0646513798c7b1635a8fda0a95a1969b42fc9402cee2b30a0164ba"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-047/base_color.png",
+   "bytes": 134671,
+   "sha256": "7e2cdaf776755f2f70f88a58b240f4c73312d1320d91584d729ea57f41bb904d"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-047/height.png",
+   "bytes": 442245,
+   "sha256": "5a18f923cd9bee1741b7ad3a677cd8b57fb28a724429c5654547b4a8c636b5e9"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-047/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-047/normal_open_gl.png",
+   "bytes": 227402,
+   "sha256": "9d8b806f0a9bd553506139924eed8d09f4b998d2ca65a50852715804c4b3f054"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-047/roughness.png",
+   "bytes": 43309,
+   "sha256": "35bc395ce5acc7df01c4b389308d463d28094e994e9d8c1369d18b3a6cc3049b"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-048/base_color.png",
+   "bytes": 132736,
+   "sha256": "d6d972018ab0bb2d2b34f317522d3a3391be668e8f1fdb788a041a27ab89fb73"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-048/height.png",
+   "bytes": 437654,
+   "sha256": "5fd38278564c1f27b6cbccd1a88a6f3f150dd0d2f218388f0fe2fbcf06cd531c"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-048/metallic.png",
+   "bytes": 334,
+   "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-048/normal_open_gl.png",
+   "bytes": 227897,
+   "sha256": "608c68bac6940c34e7ca454928e0cfa8ed5a687cb336db62f180eff77e5dea91"
+  },
+  {
+   "path": "assets/render/starter/materials/exports/SURF-048/roughness.png",
+   "bytes": 46010,
+   "sha256": "f4a2da8787a375b8fd2f68920fd9fb9b57cffa45938b57f3f9bc93891f13ffd9"
+  },
+  {
+   "path": "assets/render/starter/materials/manifest.json",
+   "bytes": 205497,
+   "sha256": "4b0971dda39817136c07f13056e8fa679dca4be077d4a89e19bf664aa83a3412"
+  },
+  {
+   "path": "assets/render/starter/materials/source/recipes.json",
+   "bytes": 47442,
+   "sha256": "e8eb40a2905a1bef72a4029f26081294586d79388b73e19c1ff81a1d8ecab361"
+  },
+  {
+   "path": "assets/render/starter/pack.json",
+   "bytes": 1266,
+   "sha256": "50146aebc5092739943887ac85468b30c28a05a3eb575f1f5b7d82b6301c0dd0"
+  },
+  {
+   "path": "assets/render/starter/tools/requirements.txt",
+   "bytes": 105,
+   "sha256": "bc9134616ef557ecc5e902c5b53e602d4fcd921b32bcd1cf1b16b4ec8de67d31"
+  },
+  {
+   "path": "assets/samples/README.md",
+   "bytes": 938,
+   "sha256": "af0427922cce03465e2cfbaefa188acdc043fab38f2d7fb5fa27394137b075a6"
+  },
+  {
+   "path": "assets/samples/exports/0.png",
+   "bytes": 75955,
+   "sha256": "77bbed9cea5be3e66b891aeb66a56b5aeb2631ce79102043b9802260b516c810"
+  },
+  {
+   "path": "assets/samples/exports/1.png",
+   "bytes": 67147,
+   "sha256": "69a094e6ecd6a7c66ebe72547de9eae83b3631a026d9e12c73b1d950d8a50cbb"
+  },
+  {
+   "path": "assets/samples/exports/2.png",
+   "bytes": 87821,
+   "sha256": "00fc9bad7b7b7957602133d69d443a81422293770ee3093ff5367e93234d7767"
+  },
+  {
+   "path": "assets/samples/exports/3.png",
+   "bytes": 64133,
+   "sha256": "dd446b1469bc9a24389a6ac30c3de336e1375d99253c3636e738efeb22ea8771"
+  },
+  {
+   "path": "assets/samples/exports/4.png",
+   "bytes": 65735,
+   "sha256": "b7e666765dc584fa653631e5254b8dcfcd1dfaac114f1fe77096ef03171e0be6"
+  },
+  {
+   "path": "assets/samples/exports/5.png",
+   "bytes": 69254,
+   "sha256": "3fa22a9c2732cee09d2c15fb3560c40bfe8ce1dc4bd29065c112e33fe57f1422"
+  },
+  {
+   "path": "assets/samples/exports/scripts.json",
+   "bytes": 422,
+   "sha256": "56e506231390268d1e3b19f00f062fc76a365666870d698366d4a3a2c3bef12e"
+  },
+  {
+   "path": "assets/screenshots/ketchup.jpg",
+   "bytes": 262889,
+   "sha256": "e11bc17264942c80c0d632520b2f40ff1131f3c289d91f685c082fb1d4db7807"
+  },
+  {
+   "path": "assets/screenshots/ketchup.png",
+   "bytes": 328988,
+   "sha256": "8207c19409da767dbc89f86a3af24e3a1f62e99dc8e9de4a87889abd3a47744e"
+  },
+  {
+   "path": "assets/shaders/viewport.wgsl",
+   "bytes": 48607,
+   "sha256": "fefb339f7ef445eeaa69c653d0902b7a821cb254a6f3e346bb7d542d21a1bc9a"
+  },
+  {
+   "path": "assets/styles/ui/palettes.rs",
+   "bytes": 27955,
+   "sha256": "9650075987c6ab96f196b40c1c1948868fa61ba8bff46cdbeaf0d5b6bfb90ee1"
+  },
+  {
+   "path": "assets/styles/ui/themes/1-bit-dark.json",
+   "bytes": 6782,
+   "sha256": "fb8160f16e5c5df11356f4bd81d65147f50b90149e9f5f4be8d03ad7e02fc2df"
+  },
+  {
+   "path": "assets/styles/ui/themes/1-bit.json",
+   "bytes": 6778,
+   "sha256": "2fd5349b88699b3337b46c2a73dbb1daefd1b6159cba87da9d52c54c5409853a"
+  },
+  {
+   "path": "assets/styles/ui/themes/akari.json",
+   "bytes": 6148,
+   "sha256": "5b3fe23a9ad46ebe1aacbc49461a62f0664ec6386222af0b0c3371591674ca5c"
+  },
+  {
+   "path": "assets/styles/ui/themes/amber-phosphor.json",
+   "bytes": 6091,
+   "sha256": "14652442f6180e98b852550d5f5abc98ccff1b38ae88248dbb70a730aade608a"
+  },
+  {
+   "path": "assets/styles/ui/themes/blueprint.json",
+   "bytes": 6473,
+   "sha256": "60501260c34c5589d712bc1b47a517c541e10336a663f0b3b97414470e33f28d"
+  },
+  {
+   "path": "assets/styles/ui/themes/catppuccin-mocha.json",
+   "bytes": 5972,
+   "sha256": "18be75280caf914ace0eb7e32d810655821dd7863b071155813fad76f609e7b2"
+  },
+  {
+   "path": "assets/styles/ui/themes/cga.json",
+   "bytes": 6164,
+   "sha256": "e1ee8c7761ceba4de615a0b5e7e78d51d565a9331bfb760df0ebd817ebb1161b"
+  },
+  {
+   "path": "assets/styles/ui/themes/clay-dark.json",
+   "bytes": 6582,
+   "sha256": "c36ee5f080d6cba5c756944f3c200830a45c68403652ca90da830a1bf7e57580"
+  },
+  {
+   "path": "assets/styles/ui/themes/clay.json",
+   "bytes": 6578,
+   "sha256": "ba2156399224a52491df4a5f175d3ccc509197dad2e803a7bf9baad2034b7ccf"
+  },
+  {
+   "path": "assets/styles/ui/themes/cupertino.json",
+   "bytes": 6090,
+   "sha256": "05e9dd981a026d325fd19c906e1ffa7e1a4a7323aef92f5e6bd9a548e40b508c"
+  },
+  {
+   "path": "assets/styles/ui/themes/graphite.json",
+   "bytes": 5934,
+   "sha256": "68fb228b6e48d4783b2b637581a4f6ad8860c2daa6cb2be7ca5720dcdf568777"
+  },
+  {
+   "path": "assets/styles/ui/themes/green-phosphor.json",
+   "bytes": 6091,
+   "sha256": "279487e850aef852e45bd90cdf1a4bc85ed7933a061f940218e3ddc9f332934c"
+  },
+  {
+   "path": "assets/styles/ui/themes/gruvbox-dark.json",
+   "bytes": 7638,
+   "sha256": "4f8547bd252caca2eb62ef342cc8c68ec33fcc926b0167f57ebb9a005f1d4327"
+  },
+  {
+   "path": "assets/styles/ui/themes/gruvbox-light.json",
+   "bytes": 7758,
+   "sha256": "77ef99613bcb3e73e672a04504168fcadf48fbee3d26c610087c603fc55a6e4a"
+  },
+  {
+   "path": "assets/styles/ui/themes/high-contrast.json",
+   "bytes": 5939,
+   "sha256": "f6266965bb6017fc9552916ce63fb4dc722ecf2efe7c969406ef0eb8714f8c96"
+  },
+  {
+   "path": "assets/styles/ui/themes/nord.json",
+   "bytes": 5954,
+   "sha256": "b001df3e868854ee886e0265fdebf258a1aab1c4f9f3ee23ea7cff09a7b2ae38"
+  },
+  {
+   "path": "assets/styles/ui/themes/nosferatu.json",
+   "bytes": 5962,
+   "sha256": "9fb4b7e49a1bd9660e461a8f07f9521d203cb260494b310be596f61abf284393"
+  },
+  {
+   "path": "assets/styles/ui/themes/okibi.json",
+   "bytes": 6147,
+   "sha256": "f3655c7fb9371ab03914cf6dd3baf69322e9dec7e42d2184238f4b11616c4061"
+  },
+  {
+   "path": "assets/styles/ui/themes/one-dark.json",
+   "bytes": 5969,
+   "sha256": "cae9ed666c4d7e3d9b130e0700a50946f8ba66d866162f8ef2a233ce622ee624"
+  },
+  {
+   "path": "assets/styles/ui/themes/onyx.json",
+   "bytes": 18466,
+   "sha256": "296364715f1a7d14987799230ed894c30c55413861ca23df130e79826eead670"
+  },
+  {
+   "path": "assets/styles/ui/themes/platinum-9.json",
+   "bytes": 6087,
+   "sha256": "65b4bf671d9c31cec48392e8923209038672a4a0ea0abdedab3f20f03181c4f4"
+  },
+  {
+   "path": "assets/styles/ui/themes/sketcraft-95.json",
+   "bytes": 6606,
+   "sha256": "d6fc9a18a5f4b843f88a8f9081a201ac78ebda3ff00b031c9b9d3cd9ddfaeff0"
+  },
+  {
+   "path": "assets/styles/ui/themes/solarized-dark.json",
+   "bytes": 5687,
+   "sha256": "3c803eb722a636c42dc99b7762fe8162800870e800f370be10c9975bb4ee9e1d"
+  },
+  {
+   "path": "assets/styles/ui/themes/solarized-light.json",
+   "bytes": 5971,
+   "sha256": "0557b3348ba926c83fc152046baffc2cdbe4f2be4fabeb79e58e5727036d0208"
+  },
+  {
+   "path": "assets/styles/ui/themes/tokyo-night.json",
+   "bytes": 5968,
+   "sha256": "33e8d12fcff82ed718cd51a870454c8e6b1a81d5d177bfb1dec63a0898d1d98f"
+  },
+  {
+   "path": "assets/styles/web/loading-logo.svg",
+   "bytes": 14079,
+   "sha256": "67afa7d19f396fc9c70b3c34ef44b498b9c365af4d1d3ffb23199671e1903901"
+  },
+  {
+   "path": "assets/styles/web/loading.css",
+   "bytes": 731,
+   "sha256": "0e16ed9894ee02d2de48e91976c9d86c802d0512ab70bc400e5af15d363c4389"
+  }
+ ]
+}
