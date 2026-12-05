@@ -28,8 +28,9 @@ if errorlevel 1 goto :fail_vendor
 echo [3/5] الوسائط سليمة.
 goto :assets_ok
 :no_node
-echo [3/5] Node مش متسطّب، فتخطّينا التحقق من الوسائط.
-echo       لو البناء قال إن ملف وسائط ناقص، نزّل Node من https://nodejs.org وشغّل الملف تاني.
+echo [فشل] Node مش متسطّب. البناء محتاجه للتحقق من ملفات الوسائط ومن نسخ vendor،
+echo       فمش بنكمّل من غيره. نزّله من https://nodejs.org وشغّل الملف تاني.
+goto :stop
 :assets_ok
 
 rem --- 3) بناء النسخة النهائية ---
