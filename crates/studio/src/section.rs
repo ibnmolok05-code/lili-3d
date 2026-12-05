@@ -130,6 +130,54 @@ pub fn loop_area(plane: &Plane, path: &[P3]) -> f64 {
     area
 }
 
+/// A section drawn as a view: the cut's loops laid on a view plane, in millimetres of the sheet.
+///
+/// The section tool cuts where it stands; a section view is that cut looked at square on and
+/// placed, which is what goes on a sheet or into an export. Loops keep their order and their
+/// winding, so a filled section still reads as a filled section.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SectionView {
+    /// The loops in view coordinates, scaled.
+    pub loops: Vec<Vec<crate::P2>>,
+    /// The view rectangle the loops occupy, `[[min x, min y], [max x, max y]]`.
+    pub bounds: [crate::P2; 2],
+    /// The scale applied, so the caller can label the view.
+    pub scale: f64,
+}
+
+/// Project a cut onto `view` and scale it. `view`'s plane must face the cutting plane (its normal
+/// parallel to the cutting plane's normal); a view that looks at the cut edge-on has nothing to
+/// show and returns `None`.
+pub fn section_view(cut_loops: &[Loop], cutting: &Plane, view: &Plane, scale: f64) -> Option<SectionView> {
+    if dot(view.normal, cutting.normal).abs() < 0.999 {
+        return None;
+    }
+    let frame = crate::Frame::on_plane(*view);
+    let loops: Vec<Vec<crate::P2>> = cut_loops
+        .iter()
+        .map(|path| {
+            path.iter()
+                .map(|&p| {
+                    let flat = frame.to_2d(p);
+                    [flat[0] * scale, flat[1] * scale]
+                })
+                .collect()
+        })
+        .collect();
+    let mut min = [f64::INFINITY; 2];
+    let mut max = [f64::NEG_INFINITY; 2];
+    for point in loops.iter().flatten() {
+        for i in 0..2 {
+            min[i] = min[i].min(point[i]);
+            max[i] = max[i].max(point[i]);
+        }
+    }
+    if !min[0].is_finite() {
+        return None;
+    }
+    Some(SectionView { loops, bounds: [min, max], scale })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -183,6 +231,28 @@ mod tests {
         assert_eq!(loops.len(), 1);
         let area = loop_area(&plane, &loops[0]);
         assert!((area - 2f64.sqrt()).abs() < 1e-6, "1 x sqrt(2), got {area}");
+    }
+
+    #[test]
+    fn a_section_view_lays_the_cut_on_the_view_plane() {
+        let (points, triangles) = box_mesh();
+        let cutting = Plane::new([0.0, 0.0, 0.5], [0.0, 0.0, 1.0]);
+        let loops = cut(&points, &triangles, &cutting);
+        assert_eq!(loops.len(), 1);
+
+        // Looking straight at the cut: the box is 1 x 1, at half scale 0.5 x 0.5.
+        let view = Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let drawn = section_view(&loops, &cutting, &view, 0.5).unwrap();
+        assert_eq!(drawn.loops.len(), 1);
+        assert_eq!(drawn.loops[0].len(), 4);
+        let [min, max] = drawn.bounds;
+        assert!((max[0] - min[0] - 0.5).abs() < 1e-6, "{min:?} {max:?}");
+        assert!((max[1] - min[1] - 0.5).abs() < 1e-6, "{min:?} {max:?}");
+        assert_eq!(drawn.scale, 0.5);
+
+        // A view edge-on to the cut has nothing to show.
+        let edge_on = Plane::new([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]);
+        assert!(section_view(&loops, &cutting, &edge_on, 1.0).is_none());
     }
 
     #[test]
