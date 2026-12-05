@@ -101,7 +101,9 @@ impl FontIndex {
     }
 
     pub fn find(&self, family: &str) -> Option<&FontFamily> {
-        self.families.iter().find(|f| f.family.eq_ignore_ascii_case(family))
+        self.families
+            .iter()
+            .find(|f| f.family.eq_ignore_ascii_case(family))
     }
 
     /// OFL fonts always may be embedded; a family the index lists follows its
@@ -123,7 +125,10 @@ impl FontIndex {
         if granted {
             Ok(())
         } else {
-            Err(EmbedDenied::NotPermitted { family: entry.family.clone(), target })
+            Err(EmbedDenied::NotPermitted {
+                family: entry.family.clone(),
+                target,
+            })
         }
     }
 
@@ -133,7 +138,11 @@ impl FontIndex {
     /// through (merge, compress, OCR, page ops) is not re-embedding, and the Hub
     /// already cleared them when they were first embedded. Re-checking them would
     /// block work the user is licensed to do.
-    pub fn check_new_embeds(&self, newly_embedded: &[String], preset: Preset) -> Result<(), EmbedDenied> {
+    pub fn check_new_embeds(
+        &self,
+        newly_embedded: &[String],
+        preset: Preset,
+    ) -> Result<(), EmbedDenied> {
         for family in newly_embedded {
             for target in preset.required_embedding() {
                 self.can_embed(family, *target)?;
@@ -146,7 +155,11 @@ impl FontIndex {
     /// They are allowed; this is for logging, so a report can name the face an
     /// export used without pretending to know its terms.
     pub fn unknown_embeds(&self, families: &[String]) -> Vec<String> {
-        families.iter().filter(|f| self.find(f).is_none()).cloned().collect()
+        families
+            .iter()
+            .filter(|f| self.find(f).is_none())
+            .cloned()
+            .collect()
     }
 
     /// Check the face that is **actually in the output after subsetting**.
@@ -212,18 +225,31 @@ mod tests {
         assert!(idx.can_embed("Hassan", EmbedTarget::Print).is_ok());
         assert_eq!(
             idx.can_embed("Hassan", EmbedTarget::Web),
-            Err(EmbedDenied::NotPermitted { family: "Hassan".into(), target: EmbedTarget::Web })
+            Err(EmbedDenied::NotPermitted {
+                family: "Hassan".into(),
+                target: EmbedTarget::Web
+            })
         );
         // Unknown is allowed: real documents use Carlito, Caladea, Noto, and
         // refusing them would block ordinary exports.
         assert!(idx.can_embed("Nope", EmbedTarget::Print).is_ok());
-        assert_eq!(idx.unknown_embeds(&["Nope".into(), "Cairo".into()]), vec!["Nope".to_string()]);
+        assert_eq!(
+            idx.unknown_embeds(&["Nope".into(), "Cairo".into()]),
+            vec!["Nope".to_string()]
+        );
         // The face actually embedded wins; when it is unknown, the declared one decides.
-        assert!(idx.check_embedded("Nope", Some("Cairo"), Preset::Web).is_ok());
+        assert!(idx
+            .check_embedded("Nope", Some("Cairo"), Preset::Web)
+            .is_ok());
         assert!(idx.check_embedded("Cairo", None, Preset::Web).is_ok());
-        assert!(idx.check_embedded("Nope", Some("Locked"), Preset::Print).is_err());
+        assert!(idx
+            .check_embedded("Nope", Some("Locked"), Preset::Print)
+            .is_err());
         assert!(idx.check_embedded("Hassan", None, Preset::Web).is_err());
-        assert!(idx.can_embed("Cairo", EmbedTarget::Web).is_ok(), "OFL is always allowed");
+        assert!(
+            idx.can_embed("Cairo", EmbedTarget::Web).is_ok(),
+            "OFL is always allowed"
+        );
     }
 
     #[test]
@@ -234,6 +260,8 @@ mod tests {
         assert!(idx.check_new_embeds(&new, Preset::Web).is_err());
         // An input file's existing fonts are simply not in the list.
         assert!(idx.check_new_embeds(&[], Preset::Web).is_ok());
-        assert!(idx.check_new_embeds(&["Locked".to_string()], Preset::Print).is_err());
+        assert!(idx
+            .check_new_embeds(&["Locked".to_string()], Preset::Print)
+            .is_err());
     }
 }

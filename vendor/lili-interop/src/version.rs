@@ -33,7 +33,9 @@ impl Version {
 }
 
 impl PartialOrd for Version {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> { Some(self.cmp(other)) }
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
 }
 
 impl Ord for Version {
@@ -65,8 +67,14 @@ pub fn is_newer(candidate: &str, current: &str) -> bool {
 
 /// Coverage check for a key's `entVer` ("0.2" covers up to 0.2.x).
 pub fn covered_by_ent_ver(app_version: &str, ent_ver: &str) -> bool {
-    let app = match Version::parse(app_version) { Some(v) => v, None => return false };
-    let ent = match Version::parse(ent_ver) { Some(v) => v, None => return false };
+    let app = match Version::parse(app_version) {
+        Some(v) => v,
+        None => return false,
+    };
+    let ent = match Version::parse(ent_ver) {
+        Some(v) => v,
+        None => return false,
+    };
     let app_minor = (app.nums[0], app.nums[1]);
     let ent_minor = (ent.nums[0], ent.nums[1]);
     app_minor <= ent_minor

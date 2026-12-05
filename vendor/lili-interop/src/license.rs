@@ -107,7 +107,12 @@ pub fn verify_key(key: &str, pubkey_b64url: &str) -> Result<Entitlement, License
     let payload: Value = serde_json::from_slice(&raw)
         .map_err(|e| LicenseError::Malformed(format!("payload JSON: {e}")))?;
 
-    let s = |k: &str| payload.get(k).and_then(|v| v.as_str()).map(|v| v.to_string());
+    let s = |k: &str| {
+        payload
+            .get(k)
+            .and_then(|v| v.as_str())
+            .map(|v| v.to_string())
+    };
 
     let machines = match payload.get("machines") {
         Some(Value::Array(items)) => items
@@ -139,7 +144,10 @@ pub fn verify_key(key: &str, pubkey_b64url: &str) -> Result<Entitlement, License
         machines,
         devices: payload.get("devices").and_then(|v| v.as_u64()),
         embedding,
-        web: payload.get("web").and_then(|v| v.as_bool()).unwrap_or(false),
+        web: payload
+            .get("web")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
         payload,
     })
 }
@@ -180,7 +188,10 @@ mod empty_pubkey_tests {
         for key in ["LILI1.eyJhIjoxfQ.c2ln", "", "not a key", "LILI1.."] {
             let got = check_key_for(key, "", "lilipdf", "0.1.0", "2026-12-04", None);
             assert!(
-                matches!(got, Err(LicenseError::BadSignature) | Err(LicenseError::Malformed(_))),
+                matches!(
+                    got,
+                    Err(LicenseError::BadSignature) | Err(LicenseError::Malformed(_))
+                ),
                 "{key:?} must not verify against an empty pubkey, got {got:?}"
             );
         }
@@ -189,7 +200,12 @@ mod empty_pubkey_tests {
 
 impl Entitlement {
     /// Can this key run `app_version` on `machine` on date `today` (YYYY-MM-DD)?
-    pub fn check(&self, app_version: &str, today: &str, machine: Option<&str>) -> Result<(), LicenseError> {
+    pub fn check(
+        &self,
+        app_version: &str,
+        today: &str,
+        machine: Option<&str>,
+    ) -> Result<(), LicenseError> {
         if let Some(exp) = &self.exp {
             if exp.as_str() < today {
                 return Err(LicenseError::Expired(exp.clone()));
@@ -197,7 +213,9 @@ impl Entitlement {
         }
         if let Some(ent_ver) = &self.ent_ver {
             if !covered_by_ent_ver(app_version, ent_ver) {
-                return Err(LicenseError::OutOfCoverage { ent_ver: ent_ver.clone() });
+                return Err(LicenseError::OutOfCoverage {
+                    ent_ver: ent_ver.clone(),
+                });
             }
         }
         if !self.machines.is_empty() {
@@ -280,13 +298,25 @@ mod tests {
             "tier": "personal", "exp": "2027-01-01", "entVer": "0.2", "machines": ["AAAA"]
         }));
         let e = verify_key(&key, &pubkey).unwrap();
-        assert_eq!(e.check("0.2.0", "2028-01-01", Some("AAAA")), Err(LicenseError::Expired("2027-01-01".into())));
-        assert!(matches!(e.check("0.3.0", "2026-12-04", Some("AAAA")), Err(LicenseError::OutOfCoverage { .. })));
-        assert_eq!(e.check("0.2.0", "2026-12-04", Some("ZZZZ")), Err(LicenseError::WrongMachine));
+        assert_eq!(
+            e.check("0.2.0", "2028-01-01", Some("AAAA")),
+            Err(LicenseError::Expired("2027-01-01".into()))
+        );
+        assert!(matches!(
+            e.check("0.3.0", "2026-12-04", Some("AAAA")),
+            Err(LicenseError::OutOfCoverage { .. })
+        ));
+        assert_eq!(
+            e.check("0.2.0", "2026-12-04", Some("ZZZZ")),
+            Err(LicenseError::WrongMachine)
+        );
 
         let mut bad = key.clone();
         bad.push('A');
-        assert!(matches!(verify_key(&bad, &pubkey), Err(LicenseError::BadSignature) | Err(LicenseError::Malformed(_))));
+        assert!(matches!(
+            verify_key(&bad, &pubkey),
+            Err(LicenseError::BadSignature) | Err(LicenseError::Malformed(_))
+        ));
     }
 
     #[test]
@@ -297,6 +327,9 @@ mod tests {
         }));
         let e = verify_key(&key, &pubkey).unwrap();
         assert_eq!(e.kind, "font");
-        assert_eq!(e.font_terms(), (Some(2), vec!["print".to_string(), "app".to_string()], false));
+        assert_eq!(
+            e.font_terms(),
+            (Some(2), vec!["print".to_string(), "app".to_string()], false)
+        );
     }
 }

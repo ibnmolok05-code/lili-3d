@@ -120,7 +120,11 @@ pub enum HandoffError {
     MissingOutput,
     Url(String),
     Missing(String),
-    HashMismatch { path: String, expected: String, got: String },
+    HashMismatch {
+        path: String,
+        expected: String,
+        got: String,
+    },
 }
 
 impl HandoffError {
@@ -162,10 +166,16 @@ impl Envelope {
     /// failed envelope needs `result` and `intent` from the envelope itself.
     /// `EnvelopeError::answer` is the whole failure path in one call.
     pub fn open(path: &Path) -> Result<Envelope, EnvelopeError> {
-        let env = Envelope::parse(path).map_err(|error| EnvelopeError { error, envelope: None })?;
+        let env = Envelope::parse(path).map_err(|error| EnvelopeError {
+            error,
+            envelope: None,
+        })?;
         match env.verify() {
             Ok(()) => Ok(env),
-            Err(error) => Err(EnvelopeError { error, envelope: Some(env) }),
+            Err(error) => Err(EnvelopeError {
+                error,
+                envelope: Some(env),
+            }),
         }
     }
 
@@ -188,7 +198,8 @@ impl Envelope {
 
     pub fn write_atomic(&self, path: &Path) -> Result<(), HandoffError> {
         let tmp = path.with_extension("json.tmp");
-        let body = serde_json::to_vec_pretty(self).map_err(|e| HandoffError::Json(e.to_string()))?;
+        let body =
+            serde_json::to_vec_pretty(self).map_err(|e| HandoffError::Json(e.to_string()))?;
         std::fs::write(&tmp, body).map_err(|e| HandoffError::Io(e.to_string()))?;
         std::fs::rename(&tmp, path).map_err(|e| HandoffError::Io(e.to_string()))
     }
@@ -227,7 +238,10 @@ impl Envelope {
     }
 
     pub fn primary(&self) -> Option<&FileRef> {
-        self.files.iter().find(|f| f.role == "primary").or_else(|| self.files.first())
+        self.files
+            .iter()
+            .find(|f| f.role == "primary")
+            .or_else(|| self.files.first())
     }
 }
 
@@ -354,7 +368,9 @@ impl FailureCode {
     /// in that case nothing is written at all.
     pub fn for_handoff_error(err: &HandoffError) -> Option<FailureCode> {
         match err {
-            HandoffError::Json(_) | HandoffError::UnsupportedVersion(_) | HandoffError::MissingOutput => None,
+            HandoffError::Json(_)
+            | HandoffError::UnsupportedVersion(_)
+            | HandoffError::MissingOutput => None,
             HandoffError::HashMismatch { .. } => Some(FailureCode::ChecksumMismatch),
             HandoffError::Missing(_) | HandoffError::Url(_) => Some(FailureCode::UnsupportedInput),
             HandoffError::Io(_) => Some(FailureCode::EngineError),
@@ -436,7 +452,8 @@ impl RunResult {
 
     pub fn write_atomic(&self, path: &Path) -> Result<(), HandoffError> {
         let tmp = path.with_extension("json.tmp");
-        let body = serde_json::to_vec_pretty(self).map_err(|e| HandoffError::Json(e.to_string()))?;
+        let body =
+            serde_json::to_vec_pretty(self).map_err(|e| HandoffError::Json(e.to_string()))?;
         std::fs::write(&tmp, body).map_err(|e| HandoffError::Io(e.to_string()))?;
         std::fs::rename(&tmp, path).map_err(|e| HandoffError::Io(e.to_string()))
     }
@@ -513,9 +530,20 @@ mod tests {
                 "output {empty:?} must be refused as a missing output"
             );
             assert_eq!(error.exit(), Exit::BadArgs);
-            assert_eq!(error.exit() as i32, 2, "a request with no output is malformed: exit 2");
-            assert_eq!(FailureCode::for_handoff_error(&error), None, "and nothing is written");
-            assert!(!target.exists(), "nothing may be written when verify refuses");
+            assert_eq!(
+                error.exit() as i32,
+                2,
+                "a request with no output is malformed: exit 2"
+            );
+            assert_eq!(
+                FailureCode::for_handoff_error(&error),
+                None,
+                "and nothing is written"
+            );
+            assert!(
+                !target.exists(),
+                "nothing may be written when verify refuses"
+            );
         }
     }
 
@@ -586,7 +614,10 @@ mod tests {
         back.extra.insert("future_field".into(), json!(true));
         back.write_atomic(&path).unwrap();
         let reread = std::fs::read_to_string(&path).unwrap();
-        assert!(reread.contains("future_field"), "unknown fields survive a write");
+        assert!(
+            reread.contains("future_field"),
+            "unknown fields survive a write"
+        );
         Envelope::open(&path).unwrap();
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -604,11 +635,25 @@ mod tests {
         v["handoff"] = json!(2);
         std::fs::write(&path, serde_json::to_vec_pretty(&v).unwrap()).unwrap();
 
-        assert!(Envelope::read(&path).is_ok(), "read parses an envelope it should not accept");
+        assert!(
+            Envelope::read(&path).is_ok(),
+            "read parses an envelope it should not accept"
+        );
         let err = Envelope::open(&path).unwrap_err();
-        assert_eq!(err.error, HandoffError::UnsupportedVersion(2), "open refuses the same file");
-        assert!(err.envelope.is_some(), "it parsed, so the app knows where a result would go");
-        assert_eq!(err.answer("lili.apps.pdf").unwrap(), None, "an unsupported version is not answered");
+        assert_eq!(
+            err.error,
+            HandoffError::UnsupportedVersion(2),
+            "open refuses the same file"
+        );
+        assert!(
+            err.envelope.is_some(),
+            "it parsed, so the app knows where a result would go"
+        );
+        assert_eq!(
+            err.answer("lili.apps.pdf").unwrap(),
+            None,
+            "an unsupported version is not answered"
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -617,12 +662,25 @@ mod tests {
         let dir = temp("bad");
 
         let mut url = base();
-        url.files = vec![FileRef { role: "primary".into(), path: "https://x/y.pdf".into(), mime: None, sha256: None }];
-        assert_eq!(url.verify(), Err(HandoffError::Url("https://x/y.pdf".into())));
+        url.files = vec![FileRef {
+            role: "primary".into(),
+            path: "https://x/y.pdf".into(),
+            mime: None,
+            sha256: None,
+        }];
+        assert_eq!(
+            url.verify(),
+            Err(HandoffError::Url("https://x/y.pdf".into()))
+        );
         assert_eq!(url.verify().unwrap_err().exit(), Exit::FileMissing);
 
         let mut missing = base();
-        missing.files = vec![FileRef { role: "primary".into(), path: dir.join("nope.pdf").display().to_string(), mime: None, sha256: None }];
+        missing.files = vec![FileRef {
+            role: "primary".into(),
+            path: dir.join("nope.pdf").display().to_string(),
+            mime: None,
+            sha256: None,
+        }];
         assert!(matches!(missing.verify(), Err(HandoffError::Missing(_))));
 
         let file = dir.join("b.pdf");
@@ -634,7 +692,10 @@ mod tests {
             mime: None,
             sha256: Some("0".repeat(64)),
         }];
-        assert!(matches!(bad.verify(), Err(HandoffError::HashMismatch { .. })));
+        assert!(matches!(
+            bad.verify(),
+            Err(HandoffError::HashMismatch { .. })
+        ));
 
         let mut v2 = base();
         v2.handoff = 2;
@@ -676,7 +737,10 @@ mod result_file_tests {
 
     #[test]
     fn an_envelope_that_is_not_ours_leaves_nothing() {
-        for err in [HandoffError::Json("bad".into()), HandoffError::UnsupportedVersion(2)] {
+        for err in [
+            HandoffError::Json("bad".into()),
+            HandoffError::UnsupportedVersion(2),
+        ] {
             assert!(
                 RunResult::for_handoff_error(&err, Intent::Ocr, "lili.apps.pdf", "lili.apps.hub")
                     .is_none(),
@@ -687,7 +751,10 @@ mod result_file_tests {
 
     #[test]
     fn corrupt_and_encrypted_are_their_own_codes() {
-        for (code, name) in [(FailureCode::CorruptInput, "corrupt_input"), (FailureCode::EncryptedInput, "encrypted_input")] {
+        for (code, name) in [
+            (FailureCode::CorruptInput, "corrupt_input"),
+            (FailureCode::EncryptedInput, "encrypted_input"),
+        ] {
             assert_eq!(code.as_str(), name);
             let json = serde_json::to_string(&code).unwrap();
             assert_eq!(json, format!("\"{name}\""));
@@ -704,7 +771,11 @@ mod result_file_tests {
 
         let bare: RunResult = serde_json::from_str(r#"{"ok": false}"#).unwrap();
         assert_eq!(bare.code, None);
-        assert_eq!(bare.effective_code(), Some(FailureCode::EngineError), "a failure with no code is still a failure");
+        assert_eq!(
+            bare.effective_code(),
+            Some(FailureCode::EngineError),
+            "a failure with no code is still a failure"
+        );
 
         let fine = RunResult::ok();
         assert_eq!(fine.effective_code(), None);
@@ -758,7 +829,11 @@ mod open_and_answer_tests {
         d
     }
 
-    fn write(dir: &std::path::Path, files: Vec<FileRef>, result: Option<String>) -> std::path::PathBuf {
+    fn write(
+        dir: &std::path::Path,
+        files: Vec<FileRef>,
+        result: Option<String>,
+    ) -> std::path::PathBuf {
         let env = Envelope {
             handoff: 1,
             id: "ho-1".into(),
@@ -796,7 +871,10 @@ mod open_and_answer_tests {
             Some(out.display().to_string()),
         );
         let err = Envelope::open(&path).unwrap_err();
-        let answered = err.answer("lili.apps.pdf").unwrap().expect("a bad hash is answered");
+        let answered = err
+            .answer("lili.apps.pdf")
+            .unwrap()
+            .expect("a bad hash is answered");
         assert_eq!(answered, out);
         let r = RunResult::read(&out).unwrap();
         assert_eq!(r.code, Some(FailureCode::ChecksumMismatch));

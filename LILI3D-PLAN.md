@@ -62,3 +62,11 @@ Wake: wakeschedule-01M91X4CW65HB4TQQGT8PQJP1H (every 30 min) — delete when don
 - Next: sample IFC file eyeball; interop adapter crate; fonts pickers; Curic commands; MCP assistant; CI workflow files (untested); branding; defect list.
 - Run 2 continued: vendor/lili-interop v0.1.13 (28 files, sync tool digest) + crates/lili adapter (11 tests) + crates/studio geometry cores (16 tests: chalkline/stretch/extend/section/make2d). Pushed 7890b4a.
 - PARENT FONT DECISION (received run 2, applies): bundle Cairo (default Arabic fallback) + Noto Naskh Arabic (serif/body), both OFL, with license + provenance files, registered in the family font catalog (NOT a private assets folder). Reference implementation: lilidocument (harfrust + unicode-bidi + script fallback; ~/family snapshot lacks it - fetched to /tmp/ldoc). lilidocument pattern: assets/fonts/<Family>/<File>.ttf + OFL.txt per family + ATTRIBUTION.md table. NEXT RUN: fetch Cairo + Noto Naskh Arabic (Google Fonts OFL), add with OFL.txt + ATTRIBUTION row, register in interop FontIndex path, wire egui fallback chain (Arabic script fallback), verify Arabic rendering on Linux + web.
+
+## Run 3 log
+- lili-ui-text crate (bidi for widgets) built, 11 tests green, pushed 3078c981 then 96cc0289.
+- Found ui-egui/src/bidi.rs already had a proven bidi module (visual/screen_order/visual_template/has_rtl, mirroring, placeholders, 6 tests, 18 call sites) - absorbed it into lili-ui-text and made ui-egui/src/bidi.rs a re-export; unicode-bidi dep dropped from ui-egui.
+- Widget rule in crate docs: visual() returns display order (runs reordered, letters reading order), never reorder again; screen_order() for painters with no shaper.
+- egui probe in ~/egui-arabic-probe proves egui shapes Arabic but does not reorder (picture sent).
+- BLOCKED locally: cannot build ui-egui/app (cadmpeg-ir), so in-app proof of the wiring must happen where the app builds.
+- NEXT: parent decision on moving crate into lili-interop as crates/lili-ui-text; then Arabic font bundling (Cairo + Noto Naskh Arabic, OFL, catalog), then Trowel + DIO 2 kernel commands, then studio->UI wiring, MCP last.

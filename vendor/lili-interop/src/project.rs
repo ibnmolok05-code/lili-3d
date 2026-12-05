@@ -119,7 +119,8 @@ impl Project {
     pub fn read(path: &Path) -> Result<Project, ProjectError> {
         let raw = std::fs::read_to_string(path)
             .map_err(|e| ProjectError::Io(format!("{}: {e}", path.display())))?;
-        let p: Project = serde_json::from_str(&raw).map_err(|e| ProjectError::Json(e.to_string()))?;
+        let p: Project =
+            serde_json::from_str(&raw).map_err(|e| ProjectError::Json(e.to_string()))?;
         if p.lili != 1 {
             return Err(ProjectError::UnsupportedVersion(p.lili));
         }
@@ -134,7 +135,8 @@ impl Project {
             std::fs::create_dir_all(parent).map_err(|e| ProjectError::Io(e.to_string()))?;
         }
         let tmp = path.with_extension("lili.tmp");
-        let body = serde_json::to_vec_pretty(self).map_err(|e| ProjectError::Json(e.to_string()))?;
+        let body =
+            serde_json::to_vec_pretty(self).map_err(|e| ProjectError::Json(e.to_string()))?;
         std::fs::write(&tmp, body).map_err(|e| ProjectError::Io(e.to_string()))?;
         std::fs::rename(&tmp, path).map_err(|e| ProjectError::Io(e.to_string()))
     }
@@ -239,12 +241,18 @@ mod tests {
         p.write_atomic(&path).unwrap();
 
         let text = std::fs::read_to_string(&path).unwrap();
-        assert!(text.contains("future_top_level"), "unknown top-level field survives");
+        assert!(
+            text.contains("future_top_level"),
+            "unknown top-level field survives"
+        );
         let back = Project::read(&path).unwrap();
         assert_eq!(back.outputs[0].path, "out/print.pdf");
         assert!(back.outputs[0].sha256.is_some());
         assert_eq!(back.chain[0].step, 1);
-        assert_eq!(back.output_for(&dir, "print-pdf").unwrap(), dir.join("out/print.pdf"));
+        assert_eq!(
+            back.output_for(&dir, "print-pdf").unwrap(),
+            dir.join("out/print.pdf")
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -252,10 +260,24 @@ mod tests {
     fn rejects_other_versions_and_empty_ids() {
         let dir = temp("bad");
         let path = dir.join("x.lili");
-        std::fs::write(&path, r#"{"lili":2,"id":"p","kind":"book","title":"t","owner_product":"o","created_by":"c"}"#).unwrap();
-        assert_eq!(Project::read(&path).unwrap_err(), ProjectError::UnsupportedVersion(2));
-        std::fs::write(&path, r#"{"lili":1,"id":" ","kind":"book","title":"t","owner_product":"o","created_by":"c"}"#).unwrap();
-        assert!(matches!(Project::read(&path), Err(ProjectError::Invalid(_))));
+        std::fs::write(
+            &path,
+            r#"{"lili":2,"id":"p","kind":"book","title":"t","owner_product":"o","created_by":"c"}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            Project::read(&path).unwrap_err(),
+            ProjectError::UnsupportedVersion(2)
+        );
+        std::fs::write(
+            &path,
+            r#"{"lili":1,"id":" ","kind":"book","title":"t","owner_product":"o","created_by":"c"}"#,
+        )
+        .unwrap();
+        assert!(matches!(
+            Project::read(&path),
+            Err(ProjectError::Invalid(_))
+        ));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

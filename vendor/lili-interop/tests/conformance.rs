@@ -48,13 +48,25 @@ fn argv_matches_fixtures() {
             let a = got.unwrap_or_else(|e| panic!("{name}: unexpected error {e:?}"));
             let s = |k: &str| expect[k].as_str().map(|v| v.to_string());
             if let Some(v) = s("open") {
-                assert_eq!(a.open.as_ref().map(|p| p.display().to_string()), Some(v), "{name}: open");
+                assert_eq!(
+                    a.open.as_ref().map(|p| p.display().to_string()),
+                    Some(v),
+                    "{name}: open"
+                );
             }
             if let Some(v) = s("export") {
-                assert_eq!(a.export.as_ref().map(|p| p.display().to_string()), Some(v), "{name}: export");
+                assert_eq!(
+                    a.export.as_ref().map(|p| p.display().to_string()),
+                    Some(v),
+                    "{name}: export"
+                );
             }
             if let Some(v) = s("handoff") {
-                assert_eq!(a.handoff.as_ref().map(|p| p.display().to_string()), Some(v), "{name}: handoff");
+                assert_eq!(
+                    a.handoff.as_ref().map(|p| p.display().to_string()),
+                    Some(v),
+                    "{name}: handoff"
+                );
             }
             if let Some(v) = s("export_preset") {
                 assert_eq!(a.export_preset, Preset::parse(&v), "{name}: preset");
@@ -70,8 +82,16 @@ fn argv_matches_fixtures() {
                 };
                 assert_eq!(a.theme, Some(t), "{name}: theme");
             }
-            assert_eq!(a.quiet, expect["quiet"].as_bool().unwrap_or(false), "{name}: quiet");
-            assert_eq!(a.new_window, expect["new_window"].as_bool().unwrap_or(false), "{name}: new_window");
+            assert_eq!(
+                a.quiet,
+                expect["quiet"].as_bool().unwrap_or(false),
+                "{name}: quiet"
+            );
+            assert_eq!(
+                a.new_window,
+                expect["new_window"].as_bool().unwrap_or(false),
+                "{name}: new_window"
+            );
             if let Some(p) = expect["page"].as_u64() {
                 assert_eq!(a.page, Some(p as u32), "{name}: page");
             }
@@ -79,8 +99,12 @@ fn argv_matches_fixtures() {
             let err = got.expect_err(&format!("{name}: expected an error"));
             let flag = expect["flag"].as_str().unwrap_or("");
             match expect["error"].as_str().unwrap() {
-                "unknown-flag" => assert_eq!(err, ArgError::UnknownFlag(flag.to_string()), "{name}"),
-                "missing-value" => assert_eq!(err, ArgError::MissingValue(flag.to_string()), "{name}"),
+                "unknown-flag" => {
+                    assert_eq!(err, ArgError::UnknownFlag(flag.to_string()), "{name}")
+                }
+                "missing-value" => {
+                    assert_eq!(err, ArgError::MissingValue(flag.to_string()), "{name}")
+                }
                 "bad-value" => assert!(matches!(err, ArgError::BadValue { .. }), "{name}: {err:?}"),
                 other => panic!("{name}: unknown expected error {other}"),
             }
@@ -111,8 +135,17 @@ fn presets_match_fixtures() {
     let f = read("presets.json");
     for (name, rights) in f.as_object().unwrap() {
         let preset = Preset::parse(name).unwrap_or_else(|| panic!("preset {name}"));
-        let expected: Vec<&str> = rights.as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-        let got: Vec<&str> = preset.required_embedding().iter().map(|t| t.as_str()).collect();
+        let expected: Vec<&str> = rights
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap())
+            .collect();
+        let got: Vec<&str> = preset
+            .required_embedding()
+            .iter()
+            .map(|t| t.as_str())
+            .collect();
         assert_eq!(got, expected, "{name}");
     }
 }
@@ -130,7 +163,10 @@ fn fonts_match_fixtures() {
             let preset = Preset::parse(case["preset"].as_str().unwrap()).unwrap();
             index.check_embedded(declared, embedded, preset)
         } else if let Some(new) = case["newly_embedded"].as_array() {
-            let families: Vec<String> = new.iter().map(|v| v.as_str().unwrap().to_string()).collect();
+            let families: Vec<String> = new
+                .iter()
+                .map(|v| v.as_str().unwrap().to_string())
+                .collect();
             let preset = Preset::parse(case["preset"].as_str().unwrap()).unwrap();
             index.check_new_embeds(&families, preset)
         } else {
@@ -145,7 +181,10 @@ fn fonts_match_fixtures() {
         match (allowed, result) {
             (true, Ok(())) => {}
             (false, Err(err)) => match case["error"].as_str().unwrap() {
-                "not-permitted" => assert!(matches!(err, EmbedDenied::NotPermitted { .. }), "{name}: {err:?}"),
+                "not-permitted" => assert!(
+                    matches!(err, EmbedDenied::NotPermitted { .. }),
+                    "{name}: {err:?}"
+                ),
                 other => panic!("{name}: unexpected error kind {other}"),
             },
             (true, Err(err)) => panic!("{name}: expected allowed, got {err:?}"),
@@ -226,7 +265,10 @@ fn unknown_fields_survive_everywhere_and_none_appear_unasked() {
     let mtext = std::fs::read_to_string(&min).unwrap();
     for key in f["minimal_forbidden_keys"].as_array().unwrap() {
         let key = key.as_str().unwrap();
-        assert!(!mtext.contains(key), "{key} appeared in a project that never had it: {mtext}");
+        assert!(
+            !mtext.contains(key),
+            "{key} appeared in a project that never had it: {mtext}"
+        );
     }
 }
 
@@ -239,7 +281,10 @@ fn project_matches_fixtures() {
 
     let mut p = Project::read(&path).unwrap();
     let expect = &f["expect"];
-    assert_eq!(format!("{:?}", p.kind).to_lowercase(), expect["kind"].as_str().unwrap());
+    assert_eq!(
+        format!("{:?}", p.kind).to_lowercase(),
+        expect["kind"].as_str().unwrap()
+    );
 
     std::fs::create_dir_all(dir.join("out")).unwrap();
     std::fs::write(dir.join("out/print.pdf"), b"%PDF").unwrap();
@@ -250,10 +295,16 @@ fn project_matches_fixtures() {
 
     let text = std::fs::read_to_string(&path).unwrap();
     let unknown = expect["unknown_field_preserved"].as_str().unwrap();
-    assert!(text.contains(unknown), "unknown field {unknown} must survive");
+    assert!(
+        text.contains(unknown),
+        "unknown field {unknown} must survive"
+    );
 
     let back = Project::read(&path).unwrap();
-    assert_eq!(back.outputs[0].path, expect["output_path_relative"].as_str().unwrap());
+    assert_eq!(
+        back.outputs[0].path,
+        expect["output_path_relative"].as_str().unwrap()
+    );
     assert!(back.outputs[0].sha256.is_some());
     assert_eq!(back.chain.len(), 0);
 
@@ -262,11 +313,25 @@ fn project_matches_fixtures() {
     }
 
     let bad = dir.join("v2.lili");
-    std::fs::write(&bad, serde_json::to_vec(&f["reject"]["unsupported_version"]).unwrap()).unwrap();
-    assert_eq!(Project::read(&bad).unwrap_err(), ProjectError::UnsupportedVersion(2));
+    std::fs::write(
+        &bad,
+        serde_json::to_vec(&f["reject"]["unsupported_version"]).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(
+        Project::read(&bad).unwrap_err(),
+        ProjectError::UnsupportedVersion(2)
+    );
     let empty = dir.join("empty.lili");
-    std::fs::write(&empty, serde_json::to_vec(&f["reject"]["empty_id"]).unwrap()).unwrap();
-    assert!(matches!(Project::read(&empty), Err(ProjectError::Invalid(_))));
+    std::fs::write(
+        &empty,
+        serde_json::to_vec(&f["reject"]["empty_id"]).unwrap(),
+    )
+    .unwrap();
+    assert!(matches!(
+        Project::read(&empty),
+        Err(ProjectError::Invalid(_))
+    ));
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -284,10 +349,17 @@ fn result_file_matches_fixtures() {
     assert_eq!(r.to.as_deref(), Some("lili.apps.hub"));
     let path = dir.join("result.json");
     r.write_atomic(&path).unwrap();
-    assert_eq!(RunResult::read(&path).unwrap().code, Some(FailureCode::ChecksumMismatch));
+    assert_eq!(
+        RunResult::read(&path).unwrap().code,
+        Some(FailureCode::ChecksumMismatch)
+    );
 
     let future: RunResult = serde_json::from_value(f["unknown_code"].clone()).unwrap();
-    assert_eq!(future.code, Some(FailureCode::EngineError), "a future code is still a failure");
+    assert_eq!(
+        future.code,
+        Some(FailureCode::EngineError),
+        "a future code is still a failure"
+    );
     assert_eq!(future.effective_code(), Some(FailureCode::EngineError));
 
     let codes: Vec<String> = f["codes"]
@@ -315,7 +387,10 @@ fn result_file_matches_fixtures() {
         };
         let r = RunResult::for_handoff_error(&err, Intent::Ocr, "lili.apps.pdf", "lili.apps.hub")
             .unwrap_or_else(|| panic!("{err:?} must be answered"));
-        assert_eq!(r.code.map(FailureCode::as_str), Some(case["code"].as_str().unwrap()));
+        assert_eq!(
+            r.code.map(FailureCode::as_str),
+            Some(case["code"].as_str().unwrap())
+        );
         assert_eq!(r.intent, Some(Intent::Ocr));
     }
 
@@ -326,7 +401,8 @@ fn result_file_matches_fixtures() {
             other => panic!("unknown fixture error {other}"),
         };
         assert!(
-            RunResult::for_handoff_error(&err, Intent::Ocr, "lili.apps.pdf", "lili.apps.hub").is_none(),
+            RunResult::for_handoff_error(&err, Intent::Ocr, "lili.apps.pdf", "lili.apps.hub")
+                .is_none(),
             "{err:?} must not be answered"
         );
     }

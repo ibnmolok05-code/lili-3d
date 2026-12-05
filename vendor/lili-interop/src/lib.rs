@@ -30,7 +30,7 @@ pub mod project;
 pub mod sig;
 pub mod version;
 
-pub use argv::{parse_args, Args, ArgError};
+pub use argv::{parse_args, ArgError, Args};
 pub use exit::Exit;
 pub use fonts::{EmbedDenied, EmbedTarget, FontFamily, FontIndex};
 pub use handoff::{Envelope, EnvelopeError, FailureCode, FileRef, HandoffError, Intent, RunResult};

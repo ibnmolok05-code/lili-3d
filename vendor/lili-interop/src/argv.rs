@@ -48,7 +48,11 @@ where
     S: AsRef<str>,
 {
     let mut out = Args::default();
-    let mut it = args.into_iter().map(|s| s.as_ref().to_string()).collect::<Vec<_>>().into_iter();
+    let mut it = args
+        .into_iter()
+        .map(|s| s.as_ref().to_string())
+        .collect::<Vec<_>>()
+        .into_iter();
     while let Some(arg) = it.next() {
         let (flag, inline) = match arg.split_once('=') {
             Some((f, v)) if f.starts_with("--") => (f.to_string(), Some(v.to_string())),
@@ -58,7 +62,8 @@ where
             if let Some(v) = inline.clone() {
                 return Ok(v);
             }
-            it.next().ok_or_else(|| ArgError::MissingValue(name.to_string()))
+            it.next()
+                .ok_or_else(|| ArgError::MissingValue(name.to_string()))
         };
         match flag.as_str() {
             "--open" => out.open = Some(PathBuf::from(value("open")?)),
@@ -67,11 +72,15 @@ where
             "--handoff" => out.handoff = Some(PathBuf::from(value("handoff")?)),
             "--page" => {
                 let raw = value("page")?;
-                let n: u32 = raw
-                    .parse()
-                    .map_err(|_| ArgError::BadValue { flag: "page".into(), value: raw.clone() })?;
+                let n: u32 = raw.parse().map_err(|_| ArgError::BadValue {
+                    flag: "page".into(),
+                    value: raw.clone(),
+                })?;
                 if n == 0 {
-                    return Err(ArgError::BadValue { flag: "page".into(), value: "0".into() });
+                    return Err(ArgError::BadValue {
+                        flag: "page".into(),
+                        value: "0".into(),
+                    });
                 }
                 out.page = Some(n);
             }
@@ -85,7 +94,10 @@ where
             "--lang" => {
                 let raw = value("lang")?;
                 if raw != "ar" && raw != "en" {
-                    return Err(ArgError::BadValue { flag: "lang".into(), value: raw });
+                    return Err(ArgError::BadValue {
+                        flag: "lang".into(),
+                        value: raw,
+                    });
                 }
                 out.lang = Some(raw);
             }
@@ -95,7 +107,12 @@ where
                     "system" => Theme::System,
                     "light" => Theme::Light,
                     "dark" => Theme::Dark,
-                    _ => return Err(ArgError::BadValue { flag: "theme".into(), value: raw }),
+                    _ => {
+                        return Err(ArgError::BadValue {
+                            flag: "theme".into(),
+                            value: raw,
+                        })
+                    }
                 });
             }
             "--new-window" => out.new_window = true,
@@ -103,7 +120,9 @@ where
             other => {
                 // Unknown flags are an error: a typo must not silently open the
                 // wrong file.
-                return Err(ArgError::UnknownFlag(other.trim_start_matches('-').to_string()));
+                return Err(ArgError::UnknownFlag(
+                    other.trim_start_matches('-').to_string(),
+                ));
             }
         }
     }
@@ -139,15 +158,27 @@ mod tests {
 
     #[test]
     fn rejects_typos_and_bad_values() {
-        assert_eq!(parse_args(["--opne", "x"]), Err(ArgError::UnknownFlag("opne".into())));
+        assert_eq!(
+            parse_args(["--opne", "x"]),
+            Err(ArgError::UnknownFlag("opne".into()))
+        );
         assert_eq!(
             parse_args(["--page", "0"]),
-            Err(ArgError::BadValue { flag: "page".into(), value: "0".into() })
+            Err(ArgError::BadValue {
+                flag: "page".into(),
+                value: "0".into()
+            })
         );
         assert_eq!(
             parse_args(["--export-preset", "pdf"]),
-            Err(ArgError::BadValue { flag: "export-preset".into(), value: "pdf".into() })
+            Err(ArgError::BadValue {
+                flag: "export-preset".into(),
+                value: "pdf".into()
+            })
         );
-        assert_eq!(parse_args(["--open"]), Err(ArgError::MissingValue("open".into())));
+        assert_eq!(
+            parse_args(["--open"]),
+            Err(ArgError::MissingValue("open".into()))
+        );
     }
 }

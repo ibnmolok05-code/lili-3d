@@ -9,7 +9,7 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-lili-ui-text = { path = "../ui-text" }
+lili-ui-text = { path = "../../vendor/lili-interop/crates/lili-ui-text" }
 sketcore-record = { workspace = true }
 sketcraft-engine = { workspace = true }
 egui = { workspace = true }

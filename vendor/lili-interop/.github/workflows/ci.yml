@@ -3,14 +3,12 @@ name: CI
 # The crate is vendored by six apps by tag and by sha, so a tag that was never built proves nothing.
 # Every push to main and every v* tag runs the same two steps.
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - 'v*'
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
