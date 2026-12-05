@@ -23,7 +23,8 @@ Each of these was found by a test or by reading output, not by a user report.
 
 - **The desktop app has never been compiled.** `cadmpeg-ir` and `solidcore` cannot build outside a
   Windows toolchain, so the GUI, the engine and the kernel are unverified. Everything checked here
-  is a standalone crate: `sketcraft-studio`, `sketcraft-ifc`, `sketcraft-lili`.
+  is a standalone crate: `sketcraft-studio`, `sketcraft-ifc`, `sketcraft-lili`. How to build it and
+  what to look at first: [first-run.md](first-run.md).
 - **No runtime defect list exists yet.** One needs a machine where the app builds and runs. The
   first build on Hassan's machine is what produces it.
 - **`PUBKEY_B64URL` is empty**, so no key can be verified and the app runs read-only licensed. This
