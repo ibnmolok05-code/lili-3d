@@ -101,12 +101,78 @@ fn ray_triangle(from: P3, dir: P3, a: P3, b: P3, c: P3) -> Option<f64> {
     Some(dot(e2, q) * inv)
 }
 
+/// A drawing placed on a sheet: the projected edges scaled and moved to where they belong, with
+/// the rectangle they occupy so the caller can lay out the sheet around them.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Placed {
+    pub edges: Vec<ProjectedEdge>,
+    pub bounds: [P2; 2],
+    pub scale: f64,
+}
+
+/// Scale a projection and move its lower-left corner to `origin`.
+///
+/// Make-2D hands linework to a sheet or a DXF file, and both want it at a size and a place, not at
+/// the model's own coordinates. `scale` is the drawing scale (0.5 for 1:2); hidden edges keep their
+/// flag so a drawing can still show them dashed.
+pub fn place(edges: &[ProjectedEdge], origin: P2, scale: f64) -> Option<Placed> {
+    if edges.is_empty() || !(scale > 0.0) {
+        return None;
+    }
+    let mut min = [f64::INFINITY; 2];
+    let mut max = [f64::NEG_INFINITY; 2];
+    for edge in edges {
+        for point in [edge.a, edge.b] {
+            for i in 0..2 {
+                min[i] = min[i].min(point[i]);
+                max[i] = max[i].max(point[i]);
+            }
+        }
+    }
+    let placed: Vec<ProjectedEdge> = edges
+        .iter()
+        .map(|edge| ProjectedEdge {
+            a: [
+                origin[0] + (edge.a[0] - min[0]) * scale,
+                origin[1] + (edge.a[1] - min[1]) * scale,
+            ],
+            b: [
+                origin[0] + (edge.b[0] - min[0]) * scale,
+                origin[1] + (edge.b[1] - min[1]) * scale,
+            ],
+            visible: edge.visible,
+        })
+        .collect();
+    let bounds = [
+        origin,
+        [origin[0] + (max[0] - min[0]) * scale, origin[1] + (max[1] - min[1]) * scale],
+    ];
+    Some(Placed { edges: placed, bounds, scale })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     fn ground_frame() -> Frame {
         Frame::on_plane(crate::Plane::new([0.0, 0.0, 0.0], [0.0, 0.0, 1.0]))
+    }
+
+    #[test]
+    fn a_placed_drawing_sits_at_the_origin_at_the_drawing_scale() {
+        let edges = vec![
+            ProjectedEdge { a: [100.0, 200.0], b: [200.0, 200.0], visible: true },
+            ProjectedEdge { a: [200.0, 200.0], b: [200.0, 300.0], visible: false },
+        ];
+        let placed = place(&edges, [10.0, 10.0], 0.5).unwrap();
+        // The lower-left corner moves to the origin; everything else keeps its shape at half size.
+        assert_eq!(placed.edges[0].a, [10.0, 10.0]);
+        assert_eq!(placed.edges[0].b, [60.0, 10.0]);
+        assert_eq!(placed.edges[1].b, [60.0, 60.0]);
+        assert!(!placed.edges[1].visible, "hidden edges stay hidden");
+        assert_eq!(placed.bounds, [[10.0, 10.0], [60.0, 60.0]]);
+        assert!(place(&[], [0.0, 0.0], 1.0).is_none());
+        assert!(place(&edges, [0.0, 0.0], 0.0).is_none());
     }
 
     #[test]
