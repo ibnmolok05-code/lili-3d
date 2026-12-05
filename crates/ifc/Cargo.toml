@@ -1,0 +1,10 @@
+[package]
+name = "sketcraft-ifc"
+description = "IFC (ISO 16739, STEP Part 21) export: IFC2X3 and IFC4, for the Lili BIM bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true

@@ -141,6 +141,10 @@ const BREP_IMPORT: &[OptionSpec] = &[UP_Z, STEP_NAMES];
 const STL_ENCODING: OptionSpec =
     OptionSpec { param: "format", label: "Encoding", kind: OptionKind::Choice { choices: &[("stl", "Binary"), ("stla", "ASCII")], default: 0 } };
 
+/// `ifc` writes IFC4, `ifc2x3` the older schema (see `file.export`).
+const IFC_SCHEMA: OptionSpec =
+    OptionSpec { param: "format", label: "Schema", kind: OptionKind::Choice { choices: &[("ifc", "IFC4"), ("ifc2x3", "IFC2X3")], default: 0 } };
+
 const URDF_OPTIONS: &[OptionSpec] = &[
     OptionSpec { param: "mesh_prefix", label: "Mesh file prefix", kind: OptionKind::Text { default: "", hint: "package://robot/meshes/" } },
     OptionSpec { param: "effort", label: "Joint effort", kind: OptionKind::Number { default: 1000.0, min: 0.0, max: 1e9, unit: "" } },
@@ -216,6 +220,14 @@ pub static FORMATS: &[FormatSpec] = &[
         role: Role::Artifact,
         import: Some(ImportSpec { target: ImportTarget::Brep, options: BREP_IMPORT, native_only: true }),
         export: None,
+    },
+    FormatSpec {
+        id: "ifc",
+        label: "IFC (BIM)",
+        extensions: &["ifc"],
+        role: Role::Artifact,
+        import: None,
+        export: Some(ExportSpec { command: "file.export", format: None, options: &[IFC_SCHEMA], scope: ExportScope::Bodies, lossless: false }),
     },
     FormatSpec {
         id: "stl",

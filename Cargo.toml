@@ -27,6 +27,7 @@ sketcraft-render = { path = "crates/render" }
 sketcraft-gpu = { path = "crates/gpu" }
 sketcraft-doc = { path = "crates/doc" }
 sketcraft-io = { path = "crates/io" }
+sketcraft-ifc = { path = "crates/ifc" }
 sketcraft-engine = { path = "crates/engine" }
 sketcraft-ui-egui = { path = "crates/ui-egui" }
 sketcraft-mcp = { path = "crates/mcp" }

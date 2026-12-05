@@ -393,6 +393,10 @@ pub enum Format {
     Obj,
     Step,
     Iges,
+    /// IFC4 (the BIM exchange Lili BIM reads), as a STEP Part 21 file.
+    Ifc4,
+    /// IFC2X3, for readers that have not moved to IFC4.
+    Ifc2x3,
     ThreeMf,
     /// 3MF whose triangles carry their B-rep face, at full precision, for meshing and analysis
     /// tools (docs/formats/3mf-face-tags.md). Chosen by name only; a
@@ -414,6 +418,8 @@ impl Format {
             "obj" => Format::Obj,
             "step" | "stp" => Format::Step,
             "igs" | "iges" => Format::Iges,
+            "ifc" => Format::Ifc4,
+            "ifc2x3" => Format::Ifc2x3,
             "3mf" => Format::ThreeMf,
             "3mf-tagged" => Format::ThreeMfTagged,
             "urdf" => Format::Urdf,
@@ -828,6 +834,40 @@ pub fn export_with_parts(
             let index = |n: &String| sel.iter().position(|b| &b.name == n);
             let parts: Vec<(String, Vec<usize>)> = parts.iter().map(|(p, names)| (p.clone(), names.iter().filter_map(index).collect())).collect();
             write_3mf_parts(&objs, &parts, &threemf_metadata(meta))?
+        }
+        Format::Ifc4 | Format::Ifc2x3 => {
+            // The BIM bridge: every body an element, its colour a surface style, so Lili BIM
+            // reads the model as it was shown. A single default storey; storeys arrive with
+            // the levels work.
+            let meshes: Vec<sketcraft_ifc::Mesh> = per_body(&sel, |b| {
+                let m = export_mesh_at(&b.body, quality)?;
+                Ok(sketcraft_ifc::Mesh {
+                    points: m.positions.iter().map(|p| [f64::from(p.x), f64::from(p.y), f64::from(p.z)]).collect(),
+                    faces: m.triangles.iter().map(|t| vec![t[0] as usize, t[1] as usize, t[2] as usize]).collect(),
+                })
+            })?;
+            let elements: Vec<sketcraft_ifc::Element> = sel
+                .iter()
+                .zip(meshes)
+                .map(|(b, mesh)| sketcraft_ifc::Element {
+                    name: b.name.clone(),
+                    class: sketcraft_ifc::IfcClass::Proxy,
+                    mesh,
+                    storey: None,
+                    placement: None,
+                    color: b.body.color().map(|c| c.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)),
+                    material: None,
+                })
+                .collect();
+            let model = sketcraft_ifc::Model {
+                name: name.to_string(),
+                author: meta.author().unwrap_or_default().to_string(),
+                organization: meta.organization().unwrap_or_default().to_string(),
+                elements,
+                ..Default::default()
+            };
+            let schema = if format == Format::Ifc2x3 { sketcraft_ifc::Schema::Ifc2x3 } else { sketcraft_ifc::Schema::Ifc4 };
+            sketcraft_ifc::write(&model, schema).into_bytes()
         }
         Format::Design => return Err(IoError::Format("sc (save the document instead)".into())),
         Format::Urdf => return Err(IoError::Format("urdf (an assembly package; use file.export)".into())),
