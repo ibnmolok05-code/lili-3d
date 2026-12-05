@@ -354,6 +354,13 @@ fn near(a: P3, b: P3) -> f64 {
     dot(d, d).sqrt()
 }
 
+/// Pick Zone, end to end: slice a plane through the model's faces and hand back the closed
+/// boundaries that result, ready to push or pull with the trowel. This is the tool that turns a
+/// plane through a whole assembly into one usable boundary.
+pub fn pick_zone(plane: Plane, faces: &[Vec<P3>]) -> Vec<Vec<P3>> {
+    loops_from(&slice(plane, faces), 1e-6)
+}
+
 /// Pick Zone: the closed loops a plane's slice segments make, which is what the tool hands to the
 /// trowel once it has sliced a plane through the whole model. Segments that do not close a loop are
 /// dropped: an open chain cannot be pushed or pulled.
@@ -504,6 +511,17 @@ mod tests {
         for (a, b) in segs {
             assert!((a[2] - 5.0).abs() < 1e-9 && (b[2] - 5.0).abs() < 1e-9, "{a:?} {b:?}");
         }
+    }
+
+    #[test]
+    fn pick_zone_turns_a_box_into_one_boundary() {
+        // The six faces of a 10 mm box, sliced at z = 5: the walls cut into one square loop.
+        let b = Bounds { min: [0.0, 0.0, 0.0], max: [10.0, 10.0, 10.0] };
+        let faces = box_faces(&b, [0.0; 6]);
+        let loops = pick_zone(Plane::new([0.0, 0.0, 5.0], [0.0, 0.0, 1.0]), &faces);
+        assert_eq!(loops.len(), 1, "{loops:?}");
+        assert_eq!(loops[0].len(), 4);
+        assert!(loops[0].iter().all(|p| (p[2] - 5.0).abs() < 1e-9));
     }
 
     #[test]
