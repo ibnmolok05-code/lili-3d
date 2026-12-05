@@ -8,6 +8,19 @@
 //! text by the rule that draws it. A line with right-to-left characters (Arabic, Hebrew…) is ordered by the
 //! Unicode bidirectional algorithm and shaped with the font's own rules, so letters join and marks sit where the font
 //! puts them; every other line is set glyph by glyph, as it always was.
+//!
+//! # Why this file does its own ordering and shaping
+//!
+//! The family crate `lili-ui-text` is the one implementation of *interface* bidi: layer names,
+//! command lines, palettes, tab and file names. Engine text is not that, and must not be swapped for
+//! it. An engine owns shaping, and the geometry that depends on it: a glyph's outline becomes the
+//! profile that closes into faces and gets extruded, so the order and the shaping are part of the
+//! model, not a display detail.
+//!
+//! A sibling app's own bidi layer does visual runs, per-character levels, bracket mirroring, Arabic
+//! joining and presentation forms for faces that carry no Arabic OpenType features. `lili-ui-text`
+//! has none of that, so replacing this code with it would break Arabic in exactly the fonts least
+//! likely to be tested. Keep the two layers apart; share the UI one, never this one.
 
 use serde::{Deserialize, Serialize};
 use sketcore_record::Vec2;
