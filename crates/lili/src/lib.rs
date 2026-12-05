@@ -10,6 +10,8 @@ pub mod fonts;
 pub mod handoff;
 pub mod license;
 pub mod project;
+#[cfg(test)]
+mod robustness;
 
 pub use lili_interop::{Exit, Preset};
 
