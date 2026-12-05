@@ -26,8 +26,10 @@ Each of these was found by a test or by reading output, not by a user report.
   is a standalone crate: `sketcraft-studio`, `sketcraft-ifc`, `sketcraft-lili`.
 - **No runtime defect list exists yet.** One needs a machine where the app builds and runs. The
   first build on Hassan's machine is what produces it.
-- **`PUBKEY_B64URL` is empty**, so the LiliKeys check verifies nothing and the app is read-only
-  licensed until LiliKeys mints Lili3D's keypair.
+- **`PUBKEY_B64URL` is empty**, so no key can be verified and the app runs read-only licensed. This
+  fails closed rather than open, and the activation path now says exactly that instead of reporting
+  a bad signature: a build with no public key cannot tell a good key from a bad one, and blaming the
+  user's key would be a lie that looks like a verdict. Closed by LiliKeys minting Lili3D's keypair.
 - **The GitHub Actions workflows are written but have never run** (Actions is disabled on the
   account), so no CI claim is made anywhere.
 - **The kernel command layer is parked** on branch `studio-kernel-commands`, written and never

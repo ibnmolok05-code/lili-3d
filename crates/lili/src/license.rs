@@ -44,6 +44,13 @@ pub fn configured_key() -> Option<String> {
     if key.is_empty() { None } else { Some(key) }
 }
 
+/// Whether this build carries Lili3D's public key at all. Until LiliKeys mints the keypair the
+/// constant is empty, and a check that can never accept a key is not a check: the status below says
+/// so in as many words rather than blaming the user's key.
+pub fn verification_configured() -> bool {
+    !PUBKEY_B64URL.trim().is_empty()
+}
+
 /// Check the configured key for Lili3D at `app_version` on `today` (`YYYY-MM-DD`), `machine` the
 /// machine code where one is bound. Fails closed: with the public key still unconfigured (the
 /// product is a LiliKeys placeholder), every key is unlicensed, and no key is.
@@ -56,8 +63,17 @@ pub fn status_with_key(key: Option<&str>, app_version: &str, today: &str, machin
     let Some(key) = key else {
         return Status::Unlicensed("no key configured".into());
     };
+    // A key for another product is wrong whatever this build can verify, so that is said first.
     if !key.starts_with(&format!("{KEY_PREFIX}.")) {
         return Status::Unlicensed(format!("not a {PRODUCT} key"));
+    }
+    if !verification_configured() {
+        // Fail closed and say the real reason. A good key and a bad one are indistinguishable in a
+        // build with no public key, so reporting a signature failure here would be a lie that
+        // looks like a verdict.
+        return Status::Unlicensed(
+            "this build carries no Lili3D public key yet, so no key can be verified; the app runs read-only".into(),
+        );
     }
     match check_key_for(key, PUBKEY_B64URL, PRODUCT, app_version, today, machine) {
         Ok(ent) => return Status::Licensed(ent.tier.clone()),
@@ -99,6 +115,18 @@ mod tests {
     fn a_wrong_prefix_is_unlicensed() {
         let got = status_with_key(Some("LILI1.eyJ0aWVyIjoic3R1ZGlvIn0.c2ln"), "0.1.0", "2026-12-05", None);
         assert!(matches!(got, Status::Unlicensed(_)));
+    }
+
+    #[test]
+    fn an_unconfigured_build_says_so_instead_of_blaming_the_key() {
+        assert!(!verification_configured(), "the shipped constant should still be empty");
+        match status_with_key(Some("L3D1.eyJ0aWVyIjoic3R1ZGlvIn0.c2ln"), "0.1.0", "2026-12-05", None) {
+            Status::Unlicensed(reason) => assert!(
+                reason.contains("no Lili3D public key"),
+                "the reason should name the missing key, got: {reason}"
+            ),
+            other => panic!("expected Unlicensed, got {other:?}"),
+        }
     }
 
     #[test]
