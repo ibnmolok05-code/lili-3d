@@ -154,6 +154,38 @@ pub fn hole(plane: Plane, loops: &[Vec<P3>], index: usize) -> Option<Vec<P3>> {
     areas.get(index).map(|(_, loop_)| (*loop_).clone())
 }
 
+/// A boundary and its holes as 2D segments on the face's own frame: what a kernel's
+/// extrude takes. `outer` runs the way the face's border runs, each hole the other way, which is
+/// the winding a region needs to be read as a face with holes rather than as overlapping loops.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Region2D {
+    pub outer: Vec<crate::Seg2>,
+    pub holes: Vec<Vec<crate::Seg2>>,
+}
+
+/// Project a boundary and its holes onto `plane`'s frame, closing each loop.
+pub fn region(plane: Plane, outer: &[P3], holes: &[Vec<P3>]) -> Option<Region2D> {
+    let frame = crate::Frame::on_plane(plane);
+    let closed = |points: &[P3], clockwise: bool| -> Option<Vec<crate::Seg2>> {
+        if points.len() < 3 {
+            return None;
+        }
+        let mut flat: Vec<crate::P2> = points.iter().map(|&p| frame.to_2d(p)).collect();
+        if clockwise {
+            flat.reverse();
+        }
+        let mut segs = Vec::with_capacity(flat.len());
+        for i in 0..flat.len() {
+            segs.push((flat[i], flat[(i + 1) % flat.len()]));
+        }
+        Some(segs)
+    };
+    Some(Region2D {
+        outer: closed(outer, false)?,
+        holes: holes.iter().map(|h| closed(h, true)).collect::<Option<Vec<_>>>()?,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -214,6 +246,22 @@ mod tests {
         // The top cap runs the other way round, so the volume's normals face out.
         assert_eq!(faces[1][0], [0.0, 100.0, 25.0]);
         assert_eq!(faces[2], vec![[0.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 0.0, 25.0], [0.0, 0.0, 25.0]]);
+    }
+
+    #[test]
+    fn a_region_projects_onto_the_face_frame_and_closes() {
+        let small = vec![[40.0, 40.0, 0.0], [60.0, 40.0, 0.0], [60.0, 60.0, 0.0], [40.0, 60.0, 0.0]];
+        let flat = region(face(), &square(), &[small.clone()]).unwrap();
+        assert_eq!(flat.outer.len(), 4);
+        assert_eq!(flat.holes.len(), 1);
+        // Each loop closes: the last segment ends where the first begins.
+        assert_eq!(flat.outer[3].1, flat.outer[0].0);
+        assert_eq!(flat.holes[0][3].1, flat.holes[0][0].0);
+        // The hole winds the other way, so the region reads it as a hole.
+        let frame = crate::Frame::on_plane(face());
+        assert_eq!(flat.outer[0].0, frame.to_2d([0.0, 0.0, 0.0]));
+        assert_eq!(flat.holes[0][0].0, frame.to_2d([40.0, 60.0, 0.0]));
+        assert!(region(face(), &[[0.0, 0.0, 0.0]], &[]).is_none());
     }
 
     #[test]
