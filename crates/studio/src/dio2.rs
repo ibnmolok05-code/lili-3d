@@ -349,6 +349,40 @@ pub fn slice(plane: Plane, faces: &[Vec<P3>]) -> Vec<Seg3> {
     out
 }
 
+fn near(a: P3, b: P3) -> f64 {
+    let d = sub(a, b);
+    dot(d, d).sqrt()
+}
+
+/// Pick Zone: the closed loops a plane's slice segments make, which is what the tool hands to the
+/// trowel once it has sliced a plane through the whole model. Segments that do not close a loop are
+/// dropped: an open chain cannot be pushed or pulled.
+pub fn loops_from(segments: &[Seg3], tolerance: f64) -> Vec<Vec<P3>> {
+    let mut unused: Vec<Seg3> = segments.to_vec();
+    let mut loops = Vec::new();
+    while let Some((start, mut end)) = unused.pop() {
+        let mut path = vec![start, end];
+        loop {
+            if near(start, end) <= tolerance {
+                path.pop(); // the closing point repeats the first
+                if path.len() >= 3 {
+                    loops.push(path);
+                }
+                break;
+            }
+            let Some(index) = unused.iter().position(|(a, b)| {
+                near(*a, end) <= tolerance || near(*b, end) <= tolerance
+            }) else {
+                break; // an open chain: nothing to push or pull
+            };
+            let (a, b) = unused.swap_remove(index);
+            end = if near(a, end) <= tolerance { b } else { a };
+            path.push(end);
+        }
+    }
+    loops
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -470,6 +504,25 @@ mod tests {
         for (a, b) in segs {
             assert!((a[2] - 5.0).abs() < 1e-9 && (b[2] - 5.0).abs() < 1e-9, "{a:?} {b:?}");
         }
+    }
+
+    #[test]
+    fn slice_segments_close_into_the_loops_a_trowel_can_use() {
+        // A square cut into four separate segments, handed over in the order a slice finds them.
+        let square = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [10.0, 10.0, 0.0], [0.0, 10.0, 0.0]];
+        let segs: Vec<Seg3> = (0..4).map(|i| (square[i], square[(i + 1) % 4])).collect();
+        let loops = loops_from(&segs, 1e-6);
+        assert_eq!(loops.len(), 1);
+        assert_eq!(loops[0].len(), 4);
+
+        // A chain that never closes is dropped rather than handed on as a broken boundary.
+        let open = vec![([0.0, 0.0, 0.0], [1.0, 0.0, 0.0]), ([1.0, 0.0, 0.0], [2.0, 0.0, 0.0])];
+        assert!(loops_from(&open, 1e-6).is_empty());
+
+        // Two separate loops stay separate.
+        let far = [[100.0, 0.0, 0.0], [110.0, 0.0, 0.0], [110.0, 10.0, 0.0], [100.0, 10.0, 0.0]];
+        let both: Vec<Seg3> = segs.iter().copied().chain((0..4).map(|i| (far[i], far[(i + 1) % 4]))).collect();
+        assert_eq!(loops_from(&both, 1e-6).len(), 2);
     }
 
     #[test]
