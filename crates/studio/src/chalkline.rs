@@ -60,6 +60,121 @@ pub fn angled_line(plane: Plane, reference: Seg3, point: P3, angle: f64, length:
     (point, add(point, scale(turned, length)))
 }
 
+/// A whole boundary offset by `distance`: positive moves it into the face's interior, negative
+/// away from it. Corners are mitred — each new corner is where the two offset edges would meet —
+/// so a square comes back a square with sharp corners, which is what the offset tool and the
+/// trowel's Enable Offset both need.
+///
+/// `None` when the boundary is not a closed loop of three or more points, or when the offset would
+/// turn the loop inside out (a distance past the loop's own size).
+pub fn offset_loop(plane: Plane, boundary: &[P3], distance: f64) -> Option<Vec<P3>> {
+    if boundary.len() < 3 {
+        return None;
+    }
+    let frame = crate::Frame::on_plane(plane);
+    let mut flat: Vec<crate::P2> = boundary.iter().map(|&p| frame.to_2d(p)).collect();
+    // Work counter-clockwise, so the interior is always to the left of each edge, then put the
+    // loop back the way it came in.
+    let reversed = signed_area(&flat) < 0.0;
+    if reversed {
+        flat.reverse();
+    }
+    let n = flat.len();
+    let mut corners = Vec::with_capacity(n);
+    for i in 0..n {
+        let prev = flat[(i + n - 1) % n];
+        let here = flat[i];
+        let next = flat[(i + 1) % n];
+        let into = unit(sub2(here, prev));
+        let out = unit(sub2(next, here));
+        let inward_into = [-into[1], into[0]];
+        let inward_out = [-out[1], out[0]];
+        let a = [here[0] + inward_into[0] * distance, here[1] + inward_into[1] * distance];
+        let b = [here[0] + inward_out[0] * distance, here[1] + inward_out[1] * distance];
+        match meet(a, into, b, out) {
+            Some(point) => corners.push(point),
+            // A straight run has no corner to mitre: the offset point is the same on both edges.
+            None => corners.push(a),
+        }
+    }
+    // An offset past the loop's own size collapses it: an edge turns away from the direction it
+    // started in, or the boundary crosses itself. The tool refuses rather than draw that, and so
+    // do we.
+    for i in 0..n {
+        let was = unit(sub2(flat[(i + 1) % n], flat[i]));
+        let now = unit(sub2(corners[(i + 1) % n], corners[i]));
+        if was[0] * now[0] + was[1] * now[1] <= 1e-9 {
+            return None;
+        }
+    }
+    if self_intersects(&corners) {
+        return None;
+    }
+    if reversed {
+        corners.reverse();
+    }
+    Some(corners.iter().map(|&p| frame.to_3d(p)).collect())
+}
+
+fn sub2(a: crate::P2, b: crate::P2) -> crate::P2 {
+    [a[0] - b[0], a[1] - b[1]]
+}
+
+fn unit(v: crate::P2) -> crate::P2 {
+    let length = (v[0] * v[0] + v[1] * v[1]).sqrt();
+    if length < 1e-12 { [0.0, 0.0] } else { [v[0] / length, v[1] / length] }
+}
+
+fn signed_area(points: &[crate::P2]) -> f64 {
+    let mut sum = 0.0;
+    for i in 0..points.len() {
+        let a = points[i];
+        let b = points[(i + 1) % points.len()];
+        sum += a[0] * b[1] - b[0] * a[1];
+    }
+    sum / 2.0
+}
+
+/// Does the closed loop cross itself? Edges that only share an endpoint are not a crossing.
+fn self_intersects(points: &[crate::P2]) -> bool {
+    let n = points.len();
+    if n < 4 {
+        return false;
+    }
+    for i in 0..n {
+        let (a1, a2) = (points[i], points[(i + 1) % n]);
+        for j in (i + 1)..n {
+            if j == i || (j + 1) % n == i || j == (i + 1) % n {
+                continue; // neighbours share a corner by construction
+            }
+            let (b1, b2) = (points[j], points[(j + 1) % n]);
+            if segments_cross(a1, a2, b1, b2) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+fn segments_cross(a1: crate::P2, a2: crate::P2, b1: crate::P2, b2: crate::P2) -> bool {
+    let side = |p: crate::P2, q: crate::P2, r: crate::P2| (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    let d1 = side(b1, b2, a1);
+    let d2 = side(b1, b2, a2);
+    let d3 = side(a1, a2, b1);
+    let d4 = side(a1, a2, b2);
+    ((d1 > 0.0) != (d2 > 0.0)) && ((d3 > 0.0) != (d4 > 0.0))
+}
+
+/// Where two lines meet: one through `a` along `da`, one through `b` along `db`.
+fn meet(a: crate::P2, da: crate::P2, b: crate::P2, db: crate::P2) -> Option<crate::P2> {
+    let denominator = da[0] * db[1] - da[1] * db[0];
+    if denominator.abs() < 1e-9 {
+        return None;
+    }
+    let t = ((b[0] - a[0]) * db[1] - (b[1] - a[1]) * db[0]) / denominator;
+    Some([a[0] + da[0] * t, a[1] + da[1] * t])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -85,6 +200,28 @@ mod tests {
         assert!(dist(l.0, [0.0, 0.5, 0.0]) < 1e-9 && dist(r.0, [0.0, -0.5, 0.0]) < 1e-9);
         let (l, r) = double_line(ground(), edge, 1.0, DoubleRef::LeftLine);
         assert!(dist(l.0, [0.0, 0.0, 0.0]) < 1e-9 && dist(r.0, [0.0, -1.0, 0.0]) < 1e-9);
+    }
+
+    #[test]
+    fn an_offset_loop_keeps_its_corners_sharp() {
+        let square = vec![[0.0, 0.0, 0.0], [100.0, 0.0, 0.0], [100.0, 100.0, 0.0], [0.0, 100.0, 0.0]];
+        let inset = offset_loop(ground(), &square, 10.0).unwrap();
+        assert_eq!(inset.len(), 4);
+        assert!(dist(inset[0], [10.0, 10.0, 0.0]) < 1e-9, "{inset:?}");
+        assert!(dist(inset[2], [90.0, 90.0, 0.0]) < 1e-9, "{inset:?}");
+        // Outward: corners still sharp, just further out.
+        let outset = offset_loop(ground(), &square, -10.0).unwrap();
+        assert!(dist(outset[0], [-10.0, -10.0, 0.0]) < 1e-9, "{outset:?}");
+        // Clockwise input comes back clockwise.
+        let mut cw = square.clone();
+        cw.reverse();
+        let cw_inset = offset_loop(ground(), &cw, 10.0).unwrap();
+        // The first corner of the clockwise loop is (0,100), so its inset corner is (10,90).
+        assert!(dist(cw_inset[0], [10.0, 90.0, 0.0]) < 1e-9, "{cw_inset:?}");
+        assert!(dist(cw_inset[2], [90.0, 10.0, 0.0]) < 1e-9, "{cw_inset:?}");
+        // Too far in: the loop would turn inside out, so there is no answer.
+        assert!(offset_loop(ground(), &square, 60.0).is_none());
+        assert!(offset_loop(ground(), &[[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], 1.0).is_none());
     }
 
     #[test]
