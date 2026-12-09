@@ -2372,6 +2372,67 @@ dependencies = [
 ]
 
 [[package]]
+name = "lili-geom"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "lili-geom-smlib",
+ "lili-geom-step",
+ "log",
+ "rayon",
+ "serde",
+ "serde_json",
+ "solidcore-record",
+ "spade",
+ "thiserror 2.0.21",
+ "web-time",
+]
+
+[[package]]
+name = "lili-geom-core"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "serde",
+ "solidcore-record",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "lili-geom-profile"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "serde_json",
+ "web-time",
+]
+
+[[package]]
+name = "lili-geom-smlib"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "log",
+ "serde_json",
+ "solidcore",
+ "solidcore-record",
+]
+
+[[package]]
+name = "lili-geom-step"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?rev=fde1459ab7703a85c67d237f392a9407dcc66a75#fde1459ab7703a85c67d237f392a9407dcc66a75"
+dependencies = [
+ "lili-geom-core",
+ "lili-geom-profile",
+ "solidcore-record",
+]
+
+[[package]]
 name = "lili-interop"
 version = "0.1.16"
 dependencies = [
@@ -4299,6 +4360,14 @@ dependencies = [
  "spade",
  "thiserror 2.0.21",
  "web-time",
+]
+
+[[package]]
+name = "sketcraft-kernel-pin"
+version = "0.1.0"
+dependencies = [
+ "lili-geom",
+ "solidcore-record",
 ]
 
 [[package]]

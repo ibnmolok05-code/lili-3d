@@ -35,6 +35,11 @@ sketcraft-derive = { path = "crates/derive" }
 sketcore = { git = "https://github.com/tangency-labs/solidcore", rev = "8ddce901671f1cebd9214a31d21895d725e886c8", package = "solidcore" }
 sketcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f", package = "solidcore-record" }
 sketcraft-testkit = { path = "crates/testkit" }
+sketcraft-kernel-pin = { path = "crates/kernel-pin" }
+# The shared Lili kernel, at the same pinned revision LiliCad, LiliBIM and LiliBuilding use.
+# Switching to a vendored copy or a submodule is this one line, not a code change:
+# see docs/kernel-link.md.
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", rev = "fde1459ab7703a85c67d237f392a9407dcc66a75" }
 sketcraft-skp = { path = "crates/skp" }
 
 # foundation
