@@ -10,6 +10,8 @@ pub use lili_ui_text::{has_rtl, screen_order, visual, visual_template};
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+
     /// The app's behaviour, pinned here as well as in the crate: a Latin-only string is untouched,
     /// and an Arabic sentence comes back with its words in display order.
     #[test]
