@@ -8,7 +8,7 @@ kernel. This repository takes it through one pinned revision and checks it with 
 `Cargo.toml`, `[workspace.dependencies]`:
 
 ```toml
-lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", rev = "fde1459ab7703a85c67d237f392a9407dcc66a75" }
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.0" }
 ```
 
 Pinned to a revision, never a branch, so the kernel cannot move under a build. LiliCad, LiliBIM and
