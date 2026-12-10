@@ -36,6 +36,7 @@ mod crashes;
 mod fuzz;
 mod kernel_cases;
 mod kernel_cases_export;
+mod lilim;
 mod logger;
 mod oracle;
 mod preview;
@@ -335,6 +336,13 @@ fn read_session(
     let mut s = Session::default();
     s.param_check = check;
     s.set_validation(validation);
+    // A `.lilim` is the shared model file: its drawing comes in as a sketch, as Insert Drawing does.
+    if lilim::is_lilim(path) {
+        let mut opened = lilim::open(path)?;
+        opened.param_check = check;
+        opened.set_validation(validation);
+        return Ok(opened);
+    }
     if sketcraft_engine::io::is_step_path(path) || sketcraft_engine::io::is_mesh_path(path) || sketcraft_engine::io::is_point_cloud_path(path) {
         s.execute("doc.open", &json!({"path": path})).map_err(|e| e.to_string())?;
         return Ok(s);
