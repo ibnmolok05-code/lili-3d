@@ -1,0 +1,34 @@
+name: Check
+# The whole workspace compiles, on every push to main. The release build (build.yml) runs on a tag
+# only, so until this workflow existed nothing in CI ever proved that sketcraft itself builds: the
+# kernel-pin job builds one crate, and that crate has no product code in it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    # `cargo check --workspace --all-targets`: every crate, every target, no linking. The first run
+    # measures what it takes; the number goes here once it is known, the way lili-bim and lili-cad
+    # record theirs.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # The headers the desktop's window and GL crates build against, as lili-bim's Linux job
+      # installs them. A check does not link, but build scripts still look for these.
+      - name: Linux libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libssl-dev pkg-config
+      - name: cargo check --workspace --all-targets
+        run: cargo check --workspace --all-targets
