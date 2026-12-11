@@ -2372,9 +2372,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "lili-doc"
+version = "0.1.0"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "zip",
+]
+
+[[package]]
 name = "lili-geom"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",
@@ -2393,7 +2404,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-core"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
 dependencies = [
  "serde",
  "solidcore-record",
@@ -2403,7 +2414,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-profile"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
 dependencies = [
  "serde_json",
  "web-time",
@@ -2412,7 +2423,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-smlib"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",
@@ -2425,7 +2436,7 @@ dependencies = [
 [[package]]
 name = "lili-geom-step"
 version = "0.1.0"
-source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.2.0#deb90cd0ee0197a73a3259bf84dc5063ef5d4973"
+source = "git+https://github.com/ibnmolok05-code/lili-geom?tag=v0.3.0#2670e75209f43ca91805858372e2316ca967c282"
 dependencies = [
  "lili-geom-core",
  "lili-geom-profile",
@@ -4219,6 +4230,7 @@ name = "sketcraft-cli"
 version = "0.1.0"
 dependencies = [
  "image",
+ "lili-doc",
  "log",
  "serde_json",
  "sketcraft-engine",
