@@ -4,7 +4,7 @@ name: Test
 # crate's pin test. This is the job that says whether sketcraft's tests pass, and how many.
 on:
   push:
-    branches: [main]
+    branches: [main, ci/test-suite]
   pull_request:
   workflow_dispatch:
 
