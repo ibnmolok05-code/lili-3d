@@ -1,0 +1,35 @@
+name: Test
+# The workspace's own tests, on every push to main. Until this workflow existed nothing in CI ran
+# them: check.yml only compiles (cargo check --workspace --all-targets) and kernel-pin.yml runs one
+# crate's pin test. This is the job that says whether sketcraft's tests pass, and how many.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    # `cargo test --workspace`: every crate's tests. The first run measures what it takes; the
+    # number goes here once it is known, the way lili-bim's and lili-cad's jobs record theirs.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # The headers the desktop's window and GL crates build against, as the check job installs them.
+      - name: Linux libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libssl-dev pkg-config
+      - name: cargo test --workspace
+        run: cargo test --workspace
+      # The pin test on its own, so its line is in this run's log and not only in kernel-pin.yml's.
+      - name: The kernel pin
+        run: cargo test -p sketcraft-kernel-pin -- --nocapture
