@@ -43,7 +43,9 @@ pub fn open(path: &str) -> Result<Session, String> {
                             "id": item.id, "name": item.name, "class": item.class, "layer": item.layer,
                             "inserted": inserted, "inspect": inspect,
                         })),
-                        Err(_) => report.mark(&item.id, Status::Skipped, Some("sketch_not_readable")),
+                        Err(_) => {
+                            report.mark(&item.id, Status::Skipped, Some("sketch_not_readable"));
+                        }
                     },
                     Err(_) => {
                         report.mark(&item.id, Status::Skipped, Some("dxf_not_readable"));
