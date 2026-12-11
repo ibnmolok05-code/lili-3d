@@ -36,10 +36,12 @@ sketcore = { git = "https://github.com/tangency-labs/solidcore", rev = "8ddce901
 sketcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f", package = "solidcore-record" }
 sketcraft-testkit = { path = "crates/testkit" }
 sketcraft-kernel-pin = { path = "crates/kernel-pin" }
-# The shared Lili kernel, at the same pinned revision LiliCad, LiliBIM and LiliBuilding use.
-# Switching to a vendored copy or a submodule is this one line, not a code change:
+# The shared Lili kernel, at the same pinned tag LiliCad, LiliBIM and LiliBuilding use: v0.3.0 (commit 2670e75209f43ca91805858372e2316ca967c282), the commit the kernel went green at (the four fillet tests fixed), which is the first that carries the
+# .lilim crate. Switching to a vendored copy or a submodule is this one line, not a code change:
 # see docs/kernel-link.md.
-lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.0" }
+lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.0" }
+# The shared model file: the zip, the manifest, the semantics and the open report.
+lili-doc = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.0" }
 sketcraft-skp = { path = "crates/skp" }
 
 # foundation

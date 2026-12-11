@@ -34,6 +34,7 @@ sketcraft-gpu = { workspace = true }
 sketcraft-mcp = { workspace = true }
 log = { workspace = true }
 serde_json = { workspace = true }
+lili-doc = { workspace = true }
 
 [dev-dependencies]
 # Snapshot tests decode the pictures to compare them with a tolerance.
