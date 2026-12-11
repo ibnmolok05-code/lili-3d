@@ -28,7 +28,16 @@ jobs:
       # The headers the desktop's window and GL crates build against, as the check job installs them.
       - name: Linux libraries
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libssl-dev pkg-config
+      # The first run died of disk, not of a test: ld exited with a bus error at 83 MB free and rustc then
+      # failed with "No space left on device". The preinstalled toolchains this job does not use are the room,
+      # and debug info is the rest of it.
+      - name: Room to build
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - name: cargo test --workspace
+        env:
+          CARGO_PROFILE_DEV_DEBUG: 0
         run: cargo test --workspace
       # The pin test on its own, so its line is in this run's log and not only in kernel-pin.yml's.
       - name: The kernel pin
