@@ -1,7 +1,9 @@
 # The link to the shared kernel (lili-geom)
 
 Lili3D is one of the Lili apps that sweep profiles into solids, and every one of them uses the same
-kernel. This repository takes it through one pinned revision and checks it with one test.
+kernel. This repository takes it through one pinned revision, and since the cutover it *is* the
+app's geometry: the five crates that used to hold a copy of the kernel are re-exports of it now
+(see [kernel-cutover.md](kernel-cutover.md)).
 
 ## The pinned revision
 
@@ -14,11 +16,11 @@ lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.2.
 Pinned to a revision, never a branch, so the kernel cannot move under a build. LiliCad, LiliBIM and
 LiliBuilding pin the same one.
 
-`crates/kernel-pin` holds no product code: it carries the pin and one test, which builds a 100 x 60
-mm rectangle through the kernel, extrudes it 25 mm and asserts the 150,000 mm3 the analytic volume
-says. When Lili3D starts using the kernel for real, that crate becomes the app's kernel module; this
-repository already carries its own `crates/kernel`, `crates/smlib` and `crates/step`, which the
-shared kernel is meant to replace one at a time.
+`crates/kernel-pin` holds no product code: it carries the pin and the tests that hold the cutover
+down. `tests/kernel_pin.rs` builds a 100 x 60 mm rectangle through the kernel, extrudes it 25 mm and
+asserts the 150,000 mm3 the analytic volume says. `tests/cutover.rs` checks that the app's crate
+names are the kernel's (the same types, the same functions), prints the app's volume and the
+kernel's side by side, and fails if `KERNEL_REV` and `Cargo.lock` disagree about the pinned commit.
 
 ## Switching to a vendored copy or a submodule
 
