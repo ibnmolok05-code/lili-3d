@@ -21,8 +21,6 @@ sketcraft-mesh = { path = "crates/mesh" }
 sketcraft-profile = { path = "crates/profile" }
 sketcraft-sketch = { path = "crates/sketch" }
 sketcraft-kernel = { path = "crates/kernel" }
-sketcraft-smlib = { path = "crates/smlib" }
-sketcraft-step = { path = "crates/step" }
 sketcraft-render = { path = "crates/render" }
 sketcraft-gpu = { path = "crates/gpu" }
 sketcraft-doc = { path = "crates/doc" }
@@ -32,7 +30,6 @@ sketcraft-engine = { path = "crates/engine" }
 sketcraft-ui-egui = { path = "crates/ui-egui" }
 sketcraft-mcp = { path = "crates/mcp" }
 sketcraft-derive = { path = "crates/derive" }
-sketcore = { git = "https://github.com/tangency-labs/solidcore", rev = "8ddce901671f1cebd9214a31d21895d725e886c8", package = "solidcore" }
 sketcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "f5e8e9a29e0c9b7cf6c4040a5bc8878382b3c62f", package = "solidcore-record" }
 sketcraft-testkit = { path = "crates/testkit" }
 sketcraft-kernel-pin = { path = "crates/kernel-pin" }
@@ -40,6 +37,10 @@ sketcraft-kernel-pin = { path = "crates/kernel-pin" }
 # Switching to a vendored copy or a submodule is this one line, not a code change:
 # see docs/kernel-link.md.
 lili-geom = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.1" }
+# The kernel's own crates, taken directly: the crates below used to hold a copy of each of them.
+# See docs/kernel-cutover.md.
+lili-geom-core = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.1" }
+lili-geom-profile = { git = "https://github.com/ibnmolok05-code/lili-geom", tag = "v0.3.1" }
 sketcraft-skp = { path = "crates/skp" }
 
 # foundation
@@ -59,8 +60,6 @@ moxcms = { version = "0.8.1", default-features = false, features = ["extended_ra
 semver = "1"
 
 # constrained Delaunay + Ruppert refinement for trimmed faces (MIT OR Apache-2.0).
-spade = { version = "2.15", default-features = false, features = ["std"] }
-rayon = "1.12"
 
 # packages (3MF)
 zip = { version = "9", default-features = false, features = ["deflate"] }

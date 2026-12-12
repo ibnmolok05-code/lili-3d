@@ -11,5 +11,10 @@ workspace = true
 # Development dependencies only: the crate has no code of its own, so the kernel and its record types
 # are used by the smoke test alone (cargo warned about the unused dependency in run 48447708503).
 [dev-dependencies]
+# The cutover tests (tests/cutover.rs) check the app's crate names against the kernel's directly,
+# so they need both sides: the names the workspace uses and the kernel crate itself.
 lili-geom = { workspace = true }
+lili-geom-core = { workspace = true }
+sketcraft-kernel = { workspace = true }
+sketcraft-geom = { workspace = true }
 sketcore-record = { workspace = true }

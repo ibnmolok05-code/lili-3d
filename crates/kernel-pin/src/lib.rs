@@ -6,5 +6,6 @@
 //! and measure it. When Lili3D starts using the kernel for real, its own kernel module replaces this
 //! crate.
 
-/// The kernel revision this workspace is pinned to, as the root `Cargo.toml` records it.
-pub const KERNEL_REV: &str = "fde1459ab7703a85c67d237f392a9407dcc66a75";
+/// The kernel revision this workspace is pinned to: the commit `Cargo.lock` records for the
+/// `v0.3.1` tag. `tests/cutover.rs` fails if this line and the lock disagree.
+pub const KERNEL_REV: &str = "2264afd0b98ba1931803ac85969ac69e75ae5773";
